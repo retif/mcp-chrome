@@ -443,50 +443,1749 @@
     "message": "页",
     "description": "页面计数单位"
   },
-  "userscriptsManagerTitle": { "message": "脚本管理器", "description": "Options 页标题" },
-  "emergencySwitchLabel": { "message": "紧急开关", "description": "紧急关闭开关" },
-  "createRunSectionTitle": { "message": "创建 / 运行", "description": "创建与运行分区标题" },
-  "nameLabel": { "message": "名称", "description": "名称输入标签" },
-  "runAtLabel": { "message": "运行时机", "description": "runAt 选择标签" },
-  "runAtAuto": { "message": "自动", "description": "runAt auto" },
-  "runAtDocumentStart": { "message": "document_start", "description": "runAt document_start" },
-  "runAtDocumentEnd": { "message": "document_end", "description": "runAt document_end" },
-  "runAtDocumentIdle": { "message": "document_idle", "description": "runAt document_idle" },
-  "worldLabel": { "message": "执行上下文", "description": "world 选择标签" },
-  "worldAuto": { "message": "自动", "description": "world auto" },
-  "worldIsolated": { "message": "隔离 (ISOLATED)", "description": "ISOLATED world" },
-  "worldMain": { "message": "页面 (MAIN)", "description": "MAIN world" },
-  "modeLabel": { "message": "模式", "description": "模式选择标签" },
-  "modeAuto": { "message": "自动", "description": "mode auto" },
-  "modePersistent": { "message": "持久", "description": "mode persistent" },
-  "modeCss": { "message": "仅样式 (CSS)", "description": "mode css" },
-  "modeOnce": { "message": "一次运行 (CDP)", "description": "mode once" },
-  "allFramesLabel": { "message": "全部 frame", "description": "allFrames 复选框" },
-  "persistLabel": { "message": "持久化", "description": "persist 复选框" },
-  "dnrFallbackLabel": { "message": "DNR 回退", "description": "DNR fallback 复选框" },
-  "matchesInputLabel": { "message": "匹配（逗号分隔）", "description": "matches 输入" },
-  "excludesInputLabel": { "message": "排除（逗号分隔）", "description": "excludes 输入" },
-  "tagsInputLabel": { "message": "标签（逗号分隔）", "description": "tags 输入" },
-  "scriptLabel": { "message": "脚本", "description": "脚本文本标签" },
-  "applyButton": { "message": "应用", "description": "应用按钮" },
-  "runOnceButton": { "message": "一次运行（CDP）", "description": "一次运行按钮" },
-  "listSectionTitle": { "message": "脚本列表", "description": "列表分区标题" },
-  "queryLabel": { "message": "搜索", "description": "查询输入标签" },
-  "statusAll": { "message": "全部", "description": "状态-全部" },
-  "statusEnabled": { "message": "启用", "description": "状态-启用" },
-  "statusDisabled": { "message": "禁用", "description": "状态-禁用" },
-  "domainLabel": { "message": "域名", "description": "域名过滤标签" },
-  "exportAllButton": { "message": "导出全部", "description": "导出按钮" },
-  "tableHeaderName": { "message": "名称", "description": "表头-名称" },
-  "tableHeaderWorld": { "message": "执行上下文", "description": "表头-World" },
-  "tableHeaderRunAt": { "message": "运行时机", "description": "表头-RunAt" },
-  "tableHeaderUpdated": { "message": "更新时间", "description": "表头-更新时间" },
-  "deleteButton": { "message": "删除", "description": "删除按钮" },
-  "placeholderOptional": { "message": "可选", "description": "通用可选占位符" },
+  "userscriptsManagerTitle": {
+    "message": "脚本管理器",
+    "description": "Options 页标题"
+  },
+  "emergencySwitchLabel": {
+    "message": "紧急开关",
+    "description": "紧急关闭开关"
+  },
+  "createRunSectionTitle": {
+    "message": "创建 / 运行",
+    "description": "创建与运行分区标题"
+  },
+  "nameLabel": {
+    "message": "名称",
+    "description": "名称输入标签"
+  },
+  "runAtLabel": {
+    "message": "运行时机",
+    "description": "runAt 选择标签"
+  },
+  "runAtAuto": {
+    "message": "自动",
+    "description": "runAt auto"
+  },
+  "runAtDocumentStart": {
+    "message": "document_start",
+    "description": "runAt document_start"
+  },
+  "runAtDocumentEnd": {
+    "message": "document_end",
+    "description": "runAt document_end"
+  },
+  "runAtDocumentIdle": {
+    "message": "document_idle",
+    "description": "runAt document_idle"
+  },
+  "worldLabel": {
+    "message": "执行上下文",
+    "description": "world 选择标签"
+  },
+  "worldAuto": {
+    "message": "自动",
+    "description": "world auto"
+  },
+  "worldIsolated": {
+    "message": "隔离 (ISOLATED)",
+    "description": "ISOLATED world"
+  },
+  "worldMain": {
+    "message": "页面 (MAIN)",
+    "description": "MAIN world"
+  },
+  "modeLabel": {
+    "message": "模式",
+    "description": "模式选择标签"
+  },
+  "modeAuto": {
+    "message": "自动",
+    "description": "mode auto"
+  },
+  "modePersistent": {
+    "message": "持久",
+    "description": "mode persistent"
+  },
+  "modeCss": {
+    "message": "仅样式 (CSS)",
+    "description": "mode css"
+  },
+  "modeOnce": {
+    "message": "一次运行 (CDP)",
+    "description": "mode once"
+  },
+  "allFramesLabel": {
+    "message": "全部 frame",
+    "description": "allFrames 复选框"
+  },
+  "persistLabel": {
+    "message": "持久化",
+    "description": "persist 复选框"
+  },
+  "dnrFallbackLabel": {
+    "message": "DNR 回退",
+    "description": "DNR fallback 复选框"
+  },
+  "matchesInputLabel": {
+    "message": "匹配（逗号分隔）",
+    "description": "matches 输入"
+  },
+  "excludesInputLabel": {
+    "message": "排除（逗号分隔）",
+    "description": "excludes 输入"
+  },
+  "tagsInputLabel": {
+    "message": "标签（逗号分隔）",
+    "description": "tags 输入"
+  },
+  "scriptLabel": {
+    "message": "脚本",
+    "description": "脚本文本标签"
+  },
+  "applyButton": {
+    "message": "应用",
+    "description": "应用按钮"
+  },
+  "runOnceButton": {
+    "message": "一次运行（CDP）",
+    "description": "一次运行按钮"
+  },
+  "listSectionTitle": {
+    "message": "脚本列表",
+    "description": "列表分区标题"
+  },
+  "queryLabel": {
+    "message": "搜索",
+    "description": "查询输入标签"
+  },
+  "statusAll": {
+    "message": "全部",
+    "description": "状态-全部"
+  },
+  "statusEnabled": {
+    "message": "启用",
+    "description": "状态-启用"
+  },
+  "statusDisabled": {
+    "message": "禁用",
+    "description": "状态-禁用"
+  },
+  "domainLabel": {
+    "message": "域名",
+    "description": "域名过滤标签"
+  },
+  "exportAllButton": {
+    "message": "导出全部",
+    "description": "导出按钮"
+  },
+  "tableHeaderName": {
+    "message": "名称",
+    "description": "表头-名称"
+  },
+  "tableHeaderWorld": {
+    "message": "执行上下文",
+    "description": "表头-World"
+  },
+  "tableHeaderRunAt": {
+    "message": "运行时机",
+    "description": "表头-RunAt"
+  },
+  "tableHeaderUpdated": {
+    "message": "更新时间",
+    "description": "表头-更新时间"
+  },
+  "deleteButton": {
+    "message": "删除",
+    "description": "删除按钮"
+  },
+  "placeholderOptional": {
+    "message": "可选",
+    "description": "通用可选占位符"
+  },
   "placeholderMatchesExample": {
     "message": "例如：https://*.example.com/*",
     "description": "匹配示例占位符"
   },
-  "placeholderScriptHint": { "message": "在此粘贴 JS/CSS/TM", "description": "脚本文本域占位符" },
-  "placeholderDomainHint": { "message": "example.com", "description": "域名筛选占位符" }
+  "placeholderScriptHint": {
+    "message": "在此粘贴 JS/CSS/TM",
+    "description": "脚本文本域占位符"
+  },
+  "placeholderDomainHint": {
+    "message": "example.com",
+    "description": "域名筛选占位符"
+  },
+  "bld_deleteEdge": {
+    "message": "删除边",
+    "description": "Edge property panel delete button tooltip"
+  },
+  "bld_noEdgeSelected": {
+    "message": "未选择边",
+    "description": "Edge property panel empty state"
+  },
+  "bld_kveVariableName": {
+    "message": "变量名",
+    "description": "Key-value editor variable name input placeholder"
+  },
+  "bld_kveResultPath": {
+    "message": "结果路径（如 data.items[0].id）",
+    "description": "Key-value editor result path input placeholder"
+  },
+  "bld_kveDelete": {
+    "message": "删",
+    "description": "Key-value editor delete row button"
+  },
+  "bld_kveAddMapping": {
+    "message": "添加映射",
+    "description": "Key-value editor add mapping button"
+  },
+  "bld_ifCaseLabel": {
+    "message": "条件$INDEX$",
+    "description": "If-node branch case label fallback",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_nodeTypeTrigger": {
+    "message": "触发器",
+    "description": "Node type label: trigger"
+  },
+  "bld_nodeTypeClick": {
+    "message": "点击",
+    "description": "Node type label: click"
+  },
+  "bld_nodeTypeFill": {
+    "message": "填充",
+    "description": "Node type label: fill"
+  },
+  "bld_nodeTypeNavigate": {
+    "message": "导航",
+    "description": "Node type label: navigate"
+  },
+  "bld_nodeTypeWait": {
+    "message": "等待",
+    "description": "Node type label: wait"
+  },
+  "bld_nodeTypeExtract": {
+    "message": "提取",
+    "description": "Node type label: extract"
+  },
+  "bld_nodeTypeScript": {
+    "message": "脚本",
+    "description": "Node type label: script"
+  },
+  "bld_nodeTypeIf": {
+    "message": "条件",
+    "description": "Node type label: if/condition"
+  },
+  "bld_nodeTypeForeach": {
+    "message": "循环",
+    "description": "Node type label: foreach loop"
+  },
+  "bld_nodeTypeAssert": {
+    "message": "断言",
+    "description": "Node type label: assert"
+  },
+  "bld_nodeTypeKey": {
+    "message": "键盘",
+    "description": "Node type label: keyboard"
+  },
+  "bld_nodeTypeDrag": {
+    "message": "拖拽",
+    "description": "Node type label: drag"
+  },
+  "bld_nodeTypeDblclick": {
+    "message": "双击",
+    "description": "Node type label: double click"
+  },
+  "bld_nodeTypeOpenTab": {
+    "message": "打开标签",
+    "description": "Node type label: open tab"
+  },
+  "bld_nodeTypeSwitchTab": {
+    "message": "切换标签",
+    "description": "Node type label: switch tab"
+  },
+  "bld_nodeTypeCloseTab": {
+    "message": "关闭标签",
+    "description": "Node type label: close tab"
+  },
+  "bld_nodeTypeDelay": {
+    "message": "延迟",
+    "description": "Node type label: delay"
+  },
+  "bld_nodeTypeScroll": {
+    "message": "滚动",
+    "description": "Node type label: scroll"
+  },
+  "bld_nodeTypeWhile": {
+    "message": "循环",
+    "description": "Node type label: while loop"
+  },
+  "bld_valMissingTargetSelector": {
+    "message": "缺少目标选择器候选",
+    "description": "Node validation error: no target selector"
+  },
+  "bld_valMissingInputValue": {
+    "message": "缺少输入值",
+    "description": "Node validation error: fill node missing value"
+  },
+  "bld_valMissingWaitCondition": {
+    "message": "缺少等待条件",
+    "description": "Node validation error: wait condition"
+  },
+  "bld_valMissingAssertCondition": {
+    "message": "缺少断言条件",
+    "description": "Node validation error: assert condition"
+  },
+  "bld_valMissingUrl": {
+    "message": "缺少 URL",
+    "description": "Node validation error: navigate URL"
+  },
+  "bld_valHttpMissingUrl": {
+    "message": "HTTP: 缺少 URL",
+    "description": "Node validation error: HTTP URL"
+  },
+  "bld_valAssignInvalidPath": {
+    "message": "Assign: 路径非法 $PATH$",
+    "description": "Node validation error: invalid assign path",
+    "placeholders": {
+      "PATH": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_valExtractMissingSaveAs": {
+    "message": "Extract: 需填写保存变量名",
+    "description": "Node validation error: extract saveAs"
+  },
+  "bld_valExtractMissingSelectorOrJs": {
+    "message": "Extract: 需提供 selector 或 js",
+    "description": "Node validation error: extract selector or js"
+  },
+  "bld_valSwitchTabMissingTarget": {
+    "message": "SwitchTab: 需提供 tabId 或 URL/标题包含",
+    "description": "Node validation error: switch tab target"
+  },
+  "bld_valMissingEventType": {
+    "message": "需提供事件类型",
+    "description": "Node validation error: trigger event type"
+  },
+  "bld_valNeedAtLeastOneBranch": {
+    "message": "需添加至少一个条件分支",
+    "description": "Node validation error: if branches"
+  },
+  "bld_valBranchMissingExpr": {
+    "message": "分支$INDEX$: 需填写条件表达式",
+    "description": "Node validation error: if branch expr",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_valMissingAttributeName": {
+    "message": "需提供属性名",
+    "description": "Node validation error: set attribute name"
+  },
+  "bld_valMissingElementSelector": {
+    "message": "需提供元素选择器",
+    "description": "Node validation error: loop elements selector"
+  },
+  "bld_valMissingSubflowId": {
+    "message": "需提供子流 ID",
+    "description": "Node validation error: loop elements subflow id"
+  },
+  "bld_valMissingFlowToExecute": {
+    "message": "需选择要执行的工作流",
+    "description": "Node validation error: execute flow id"
+  },
+  "bld_valScriptMissingCode": {
+    "message": "Script: 配置了保存/映射但缺少代码",
+    "description": "Node validation error: script code"
+  },
+  "bld_noSelectorConfigured": {
+    "message": "未配置选择器",
+    "description": "Node subtitle when click/fill has no selector"
+  },
+  "bld_ifBranchCount": {
+    "message": "if/else 分支数 $COUNT$",
+    "description": "If node subtitle showing branch count",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_cannotConnectToSelf": {
+    "message": "不能连接到自身",
+    "description": "Toast when connecting a node to itself"
+  },
+  "bld_maxInboundEdges": {
+    "message": "该节点最多允许 $MAX$ 条入边",
+    "description": "Toast for max inbound edges",
+    "placeholders": {
+      "MAX": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_maxOutboundEdges": {
+    "message": "该节点最多允许 $MAX$ 条出边",
+    "description": "Toast for max outbound edges",
+    "placeholders": {
+      "MAX": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_elkLayoutUnavailable": {
+    "message": "ELK 自动布局不可用，已使用备用布局",
+    "description": "Toast when ELK auto-layout fails"
+  },
+  "bld_nodeProperties": {
+    "message": "节点属性",
+    "description": "Property panel header title"
+  },
+  "bld_deleteNode": {
+    "message": "删除节点",
+    "description": "Property panel delete node button tooltip"
+  },
+  "bld_nodeName": {
+    "message": "节点名称",
+    "description": "Property panel node name label"
+  },
+  "bld_nodeNamePlaceholder": {
+    "message": "输入节点名称",
+    "description": "Property panel node name input placeholder"
+  },
+  "bld_generalSettings": {
+    "message": "通用设置",
+    "description": "Property panel general settings section title"
+  },
+  "bld_timeoutMs": {
+    "message": "超时 (ms)",
+    "description": "Property panel timeout field label"
+  },
+  "bld_timeoutPlaceholder": {
+    "message": "默认使用全局超时",
+    "description": "Property panel timeout input placeholder"
+  },
+  "bld_screenshotOnFail": {
+    "message": "失败时截图",
+    "description": "Property panel screenshot-on-fail checkbox label"
+  },
+  "bld_configError": {
+    "message": "配置错误",
+    "description": "Property panel error box title"
+  },
+  "bld_emptySelectNode": {
+    "message": "选择一个节点",
+    "description": "Property panel empty state line 1"
+  },
+  "bld_emptyViewEditProps": {
+    "message": "查看和编辑属性",
+    "description": "Property panel empty state line 2"
+  },
+  "bld_promptNewSubflowId": {
+    "message": "请输入新子流ID",
+    "description": "Prompt text when creating a subflow"
+  },
+  "prop_add": {
+    "message": "新增",
+    "description": "Generic add button"
+  },
+  "prop_remove": {
+    "message": "删除",
+    "description": "Generic remove button"
+  },
+  "prop_delete": {
+    "message": "删除",
+    "description": "Generic delete action/tooltip"
+  },
+  "prop_assert_condition": {
+    "message": "断言条件 (JSON)",
+    "description": "Assert node: condition field label"
+  },
+  "prop_assert_failStrategy": {
+    "message": "失败策略",
+    "description": "Assert node: failure strategy field label"
+  },
+  "prop_closeTab_byUrl": {
+    "message": "按 URL 关闭（可选）",
+    "description": "CloseTab node: close-by-URL field label"
+  },
+  "prop_closeTab_urlPlaceholder": {
+    "message": "子串匹配 URL",
+    "description": "CloseTab node: URL input placeholder"
+  },
+  "prop_closeTab_tabIds": {
+    "message": "Tab IDs（JSON 数组，可选）",
+    "description": "CloseTab node: tab IDs field label"
+  },
+  "prop_delay_ms": {
+    "message": "延迟 (ms)",
+    "description": "Delay node: delay field label"
+  },
+  "prop_drag_startSelector": {
+    "message": "起点选择器",
+    "description": "Drag node: start selector editor title"
+  },
+  "prop_drag_endSelector": {
+    "message": "终点选择器",
+    "description": "Drag node: end selector editor title"
+  },
+  "prop_drag_pathHint": {
+    "message": "提示：路径（path）通常在录制时自动生成，手动创建时可留空。",
+    "description": "Drag node: path hint text"
+  },
+  "prop_execFlow_targetFlow": {
+    "message": "目标工作流",
+    "description": "ExecuteFlow node: target workflow field label"
+  },
+  "prop_execFlow_pleaseSelect": {
+    "message": "请选择",
+    "description": "ExecuteFlow node: select placeholder option"
+  },
+  "prop_execFlow_inline": {
+    "message": "内联执行（共享上下文变量）",
+    "description": "ExecuteFlow node: inline execution checkbox label"
+  },
+  "prop_execFlow_args": {
+    "message": "传参 (JSON)",
+    "description": "ExecuteFlow node: arguments field label"
+  },
+  "prop_extract_selector": {
+    "message": "元素选择器（可选）",
+    "description": "Extract node: selector field label"
+  },
+  "prop_extract_selectorPlaceholder": {
+    "message": "CSS 选择器",
+    "description": "Extract node: selector input placeholder"
+  },
+  "prop_extract_attr": {
+    "message": "属性",
+    "description": "Extract node: attribute field label"
+  },
+  "prop_extract_attrPlaceholder": {
+    "message": "text/textContent 或属性名",
+    "description": "Extract node: attribute input placeholder"
+  },
+  "prop_extract_customJs": {
+    "message": "自定义 JS（返回值）",
+    "description": "Extract node: custom JS field label"
+  },
+  "prop_extract_saveAs": {
+    "message": "保存为变量",
+    "description": "Extract node: save-as field label"
+  },
+  "prop_extract_varNamePlaceholder": {
+    "message": "变量名",
+    "description": "Extract node: variable name input placeholder"
+  },
+  "prop_fill_value": {
+    "message": "输入值",
+    "description": "Fill node: input value field label"
+  },
+  "prop_fill_valuePlaceholder": {
+    "message": "支持 {变量名} 格式",
+    "description": "Fill node: value input placeholder"
+  },
+  "prop_foreach_listVar": {
+    "message": "列表变量",
+    "description": "Foreach node: list variable field label"
+  },
+  "prop_foreach_itemVar": {
+    "message": "循环项变量名",
+    "description": "Foreach node: item variable field label"
+  },
+  "prop_foreach_itemVarPlaceholder": {
+    "message": "默认 item",
+    "description": "Foreach node: item variable input placeholder"
+  },
+  "prop_foreach_subflowId": {
+    "message": "子流 ID",
+    "description": "Foreach node: subflow ID field label"
+  },
+  "prop_foreach_subflowPlaceholder": {
+    "message": "选择或新建子流",
+    "description": "Foreach node: subflow input placeholder"
+  },
+  "prop_foreach_newSubflow": {
+    "message": "新建子流",
+    "description": "Foreach node: create subflow button"
+  },
+  "prop_foreach_promptSubflowId": {
+    "message": "请输入新子流ID",
+    "description": "Foreach node: prompt for new subflow ID"
+  },
+  "prop_fromSpec_notFound": {
+    "message": "未找到节点规范",
+    "description": "FromSpec node: missing spec title"
+  },
+  "prop_fromSpec_fallback": {
+    "message": "该节点尚未提供 NodeSpec，已回退到默认属性面板。",
+    "description": "FromSpec node: fallback help text"
+  },
+  "prop_download_filenameContains": {
+    "message": "文件名包含（可选）",
+    "description": "HandleDownload node: filename-contains field label"
+  },
+  "prop_download_filenamePlaceholder": {
+    "message": "子串匹配文件名或URL",
+    "description": "HandleDownload node: filename input placeholder"
+  },
+  "prop_download_timeout": {
+    "message": "超时(ms)",
+    "description": "HandleDownload node: timeout field label"
+  },
+  "prop_download_timeoutPlaceholder": {
+    "message": "默认 60000",
+    "description": "HandleDownload node: timeout input placeholder"
+  },
+  "prop_download_waitForComplete": {
+    "message": "等待下载完成",
+    "description": "HandleDownload node: wait-for-complete checkbox label"
+  },
+  "prop_download_saveAs": {
+    "message": "保存到变量",
+    "description": "HandleDownload node: save-to-variable field label"
+  },
+  "prop_download_saveAsPlaceholder": {
+    "message": "默认 download",
+    "description": "HandleDownload node: save-as input placeholder"
+  },
+  "prop_http_method": {
+    "message": "请求方法",
+    "description": "HTTP node: request method field label"
+  },
+  "prop_http_url": {
+    "message": "URL 地址",
+    "description": "HTTP node: URL field label"
+  },
+  "prop_http_formData": {
+    "message": "FormData (JSON，可选，提供时覆盖 Body)",
+    "description": "HTTP node: FormData field label"
+  },
+  "prop_http_formDataHint": {
+    "message": "支持简洁数组形式：[[\"file\",\"url:https://...\",\"a.png\"],[\"metadata\",\"value\"]]",
+    "description": "HTTP node: FormData format hint"
+  },
+  "prop_if_hint": {
+    "message": "使用表达式定义分支，支持变量与常见比较运算符。",
+    "description": "If node: branch hint text"
+  },
+  "prop_if_branchNamePlaceholder": {
+    "message": "分支名称（可选）",
+    "description": "If node: branch name input placeholder"
+  },
+  "prop_if_insertVar": {
+    "message": "插入变量",
+    "description": "If node: insert variable dropdown placeholder"
+  },
+  "prop_if_operator": {
+    "message": "运算符",
+    "description": "If node: operator dropdown placeholder"
+  },
+  "prop_if_elseBranch": {
+    "message": "Else 分支（无需表达式，将匹配以上条件都不成立时）",
+    "description": "If node: else branch description"
+  },
+  "prop_formRenderer_config": {
+    "message": "配置",
+    "description": "FormRenderer: config section title"
+  },
+  "prop_formRenderer_configError": {
+    "message": "⚠️ 配置错误",
+    "description": "FormRenderer: config error title"
+  },
+  "prop_formRenderer_required": {
+    "message": "$LABEL$ 必填",
+    "description": "FormRenderer: required-field validation message",
+    "placeholders": {
+      "LABEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "prop_formRenderer_jsonError": {
+    "message": "JSON 格式错误",
+    "description": "FormRenderer: JSON parse error message"
+  },
+  "prop_formRenderer_jsonPlaceholder": {
+    "message": "输入 JSON",
+    "description": "FormRenderer: JSON textarea placeholder"
+  },
+  "prop_key_keySequence": {
+    "message": "按键序列",
+    "description": "Key node: key sequence field label"
+  },
+  "prop_key_keysPlaceholder": {
+    "message": "如 Backspace Enter 或 cmd+a",
+    "description": "Key node: key sequence input placeholder"
+  },
+  "prop_loop_elementSelector": {
+    "message": "元素选择器",
+    "description": "Loop elements: element selector label"
+  },
+  "prop_loop_cssSelector": {
+    "message": "CSS 选择器",
+    "description": "Loop elements: selector placeholder"
+  },
+  "prop_loop_listVarName": {
+    "message": "列表变量名",
+    "description": "Loop elements: list variable name label"
+  },
+  "prop_loop_defaultElements": {
+    "message": "默认 elements",
+    "description": "Loop elements: list var placeholder"
+  },
+  "prop_loop_itemVarName": {
+    "message": "循环项变量名",
+    "description": "Loop elements: item variable name label"
+  },
+  "prop_loop_defaultItem": {
+    "message": "默认 item",
+    "description": "Loop elements: item var placeholder"
+  },
+  "prop_loop_subflowId": {
+    "message": "子流 ID",
+    "description": "Loop elements: subflow ID label"
+  },
+  "prop_loop_subflowPlaceholder": {
+    "message": "选择或新建子流",
+    "description": "Loop elements: subflow ID placeholder"
+  },
+  "prop_loop_newSubflow": {
+    "message": "新建子流",
+    "description": "Loop elements: create subflow button"
+  },
+  "prop_loop_promptSubflowId": {
+    "message": "请输入新子流ID",
+    "description": "Loop elements: prompt for new subflow ID"
+  },
+  "prop_navigate_urlLabel": {
+    "message": "URL 地址",
+    "description": "Navigate node: URL field label"
+  },
+  "prop_openTab_urlLabel": {
+    "message": "URL 地址（可选）",
+    "description": "Open tab: URL field label"
+  },
+  "prop_openTab_newWindow": {
+    "message": "新窗口",
+    "description": "Open tab: new window checkbox"
+  },
+  "prop_screenshot_selectorLabel": {
+    "message": "元素选择器（可选）",
+    "description": "Screenshot: selector label"
+  },
+  "prop_screenshot_selectorPlaceholder": {
+    "message": "为空则截取可视区或全页",
+    "description": "Screenshot: selector placeholder"
+  },
+  "prop_screenshot_fullPage": {
+    "message": "全页截图",
+    "description": "Screenshot: full page checkbox"
+  },
+  "prop_screenshot_saveAs": {
+    "message": "保存为变量",
+    "description": "Screenshot: save as variable label"
+  },
+  "prop_screenshot_saveAsPlaceholder": {
+    "message": "变量名，例如 shot",
+    "description": "Screenshot: save as variable placeholder"
+  },
+  "prop_script_code": {
+    "message": "代码",
+    "description": "Script node: code label"
+  },
+  "prop_script_world": {
+    "message": "执行环境",
+    "description": "Script node: execution world label"
+  },
+  "prop_script_when": {
+    "message": "执行时机",
+    "description": "Script node: execution timing label"
+  },
+  "prop_script_saveAs": {
+    "message": "保存为变量（可选）",
+    "description": "Script node: save as variable label"
+  },
+  "prop_script_varName": {
+    "message": "变量名",
+    "description": "Script node: variable name placeholder"
+  },
+  "prop_script_assign": {
+    "message": "结果字段映射",
+    "description": "Script node: result field mapping label"
+  },
+  "prop_scroll_mode": {
+    "message": "模式",
+    "description": "Scroll node: mode label"
+  },
+  "prop_scroll_modeElement": {
+    "message": "滚动到元素",
+    "description": "Scroll mode: element"
+  },
+  "prop_scroll_modeOffset": {
+    "message": "窗口偏移",
+    "description": "Scroll mode: window offset"
+  },
+  "prop_scroll_modeContainer": {
+    "message": "容器偏移",
+    "description": "Scroll mode: container offset"
+  },
+  "prop_scroll_targetElement": {
+    "message": "目标元素",
+    "description": "Scroll node: target element selector title"
+  },
+  "prop_scroll_offsetX": {
+    "message": "偏移 X",
+    "description": "Scroll node: offset X label"
+  },
+  "prop_scroll_offsetY": {
+    "message": "偏移 Y",
+    "description": "Scroll node: offset Y label"
+  },
+  "prop_scroll_containerSelector": {
+    "message": "容器选择器",
+    "description": "Scroll node: container selector title"
+  },
+  "prop_scroll_containerHint": {
+    "message": "容器需支持 scrollTo(top,left)",
+    "description": "Scroll node: container hint"
+  },
+  "prop_setAttr_name": {
+    "message": "属性名",
+    "description": "Set attribute: name label"
+  },
+  "prop_setAttr_namePlaceholder": {
+    "message": "如 value/src/disabled 等",
+    "description": "Set attribute: name placeholder"
+  },
+  "prop_setAttr_value": {
+    "message": "属性值（留空并勾选删除则移除）",
+    "description": "Set attribute: value label"
+  },
+  "prop_setAttr_valuePlaceholder": {
+    "message": "属性值",
+    "description": "Set attribute: value placeholder"
+  },
+  "prop_setAttr_remove": {
+    "message": "删除属性",
+    "description": "Set attribute: remove checkbox"
+  },
+  "prop_switchFrame_urlContainsLabel": {
+    "message": "按 URL 包含匹配（优先）",
+    "description": "Switch frame: URL contains label"
+  },
+  "prop_switchFrame_urlContainsPlaceholder": {
+    "message": "frame URL 包含的字符串",
+    "description": "Switch frame: URL contains placeholder"
+  },
+  "prop_switchFrame_indexLabel": {
+    "message": "按索引匹配（从 0 起，仅子 frame）",
+    "description": "Switch frame: index label"
+  },
+  "prop_switchFrame_indexPlaceholder": {
+    "message": "索引数字",
+    "description": "Switch frame: index placeholder"
+  },
+  "prop_switchFrame_hint": {
+    "message": "同源/可注入 frame 可用；留空则回到顶级页面",
+    "description": "Switch frame: hint"
+  },
+  "prop_switchTab_tabIdLabel": {
+    "message": "Tab ID（可选）",
+    "description": "Switch tab: tab ID label"
+  },
+  "prop_switchTab_numberPlaceholder": {
+    "message": "数字",
+    "description": "Switch tab: numeric placeholder"
+  },
+  "prop_switchTab_urlContainsLabel": {
+    "message": "URL 包含（可选）",
+    "description": "Switch tab: URL contains label"
+  },
+  "prop_switchTab_substringPlaceholder": {
+    "message": "子串匹配",
+    "description": "Switch tab: substring placeholder"
+  },
+  "prop_switchTab_titleContainsLabel": {
+    "message": "标题包含（可选）",
+    "description": "Switch tab: title contains label"
+  },
+  "prop_switchTab_needOne": {
+    "message": "需提供 tabId 或 URL/标题包含",
+    "description": "Switch tab: validation message"
+  },
+  "prop_trigger_enable": {
+    "message": "启用触发器",
+    "description": "Trigger: enable checkbox"
+  },
+  "prop_trigger_descLabel": {
+    "message": "描述（可选）",
+    "description": "Trigger: description label"
+  },
+  "prop_trigger_descPlaceholder": {
+    "message": "说明此触发器的用途",
+    "description": "Trigger: description placeholder"
+  },
+  "prop_trigger_modeTitle": {
+    "message": "触发方式",
+    "description": "Trigger: mode section title"
+  },
+  "prop_trigger_modeManual": {
+    "message": "手动",
+    "description": "Trigger mode: manual"
+  },
+  "prop_trigger_modeUrl": {
+    "message": "访问 URL",
+    "description": "Trigger mode: visit URL"
+  },
+  "prop_trigger_modeContextMenu": {
+    "message": "右键菜单",
+    "description": "Trigger mode: context menu"
+  },
+  "prop_trigger_modeCommand": {
+    "message": "快捷键",
+    "description": "Trigger mode: keyboard shortcut"
+  },
+  "prop_trigger_modeDom": {
+    "message": "DOM 变化",
+    "description": "Trigger mode: DOM change"
+  },
+  "prop_trigger_modeSchedule": {
+    "message": "定时",
+    "description": "Trigger mode: schedule"
+  },
+  "prop_trigger_urlMatchTitle": {
+    "message": "访问 URL 匹配",
+    "description": "Trigger: URL match section title"
+  },
+  "prop_trigger_urlKindUrl": {
+    "message": "前缀 URL",
+    "description": "Trigger URL rule kind: URL prefix"
+  },
+  "prop_trigger_urlKindDomain": {
+    "message": "域名包含",
+    "description": "Trigger URL rule kind: domain contains"
+  },
+  "prop_trigger_urlKindPath": {
+    "message": "路径前缀",
+    "description": "Trigger URL rule kind: path prefix"
+  },
+  "prop_trigger_urlRulePlaceholder": {
+    "message": "例如 https://example.com/app",
+    "description": "Trigger: URL rule value placeholder"
+  },
+  "prop_trigger_addRule": {
+    "message": "+ 添加匹配",
+    "description": "Trigger: add URL rule button"
+  },
+  "prop_trigger_contextMenuTitle": {
+    "message": "右键菜单",
+    "description": "Trigger: context menu section title"
+  },
+  "prop_trigger_menuTitleLabel": {
+    "message": "标题",
+    "description": "Trigger: context menu title label"
+  },
+  "prop_trigger_menuTitlePlaceholder": {
+    "message": "菜单标题",
+    "description": "Trigger: context menu title placeholder"
+  },
+  "prop_trigger_menuScope": {
+    "message": "作用范围",
+    "description": "Trigger: context menu scope label"
+  },
+  "prop_trigger_commandTitle": {
+    "message": "快捷键",
+    "description": "Trigger: command section title"
+  },
+  "prop_trigger_commandKeyLabel": {
+    "message": "命令键（需预先在 manifest commands 中声明）",
+    "description": "Trigger: command key label"
+  },
+  "prop_trigger_commandKeyPlaceholder": {
+    "message": "例如 run_quick_trigger_1",
+    "description": "Trigger: command key placeholder"
+  },
+  "prop_trigger_commandHint": {
+    "message": "提示：Chrome 扩展快捷键需要在 manifest 里固定声明，无法运行时动态添加。",
+    "description": "Trigger: command hint"
+  },
+  "prop_trigger_domTitle": {
+    "message": "DOM 变化",
+    "description": "Trigger: DOM section title"
+  },
+  "prop_trigger_domSelector": {
+    "message": "选择器",
+    "description": "Trigger: DOM selector label"
+  },
+  "prop_trigger_domAppear": {
+    "message": "出现时触发",
+    "description": "Trigger: DOM appear checkbox"
+  },
+  "prop_trigger_domOnce": {
+    "message": "仅触发一次",
+    "description": "Trigger: DOM once checkbox"
+  },
+  "prop_trigger_domDebounce": {
+    "message": "去抖(ms)",
+    "description": "Trigger: DOM debounce label"
+  },
+  "prop_trigger_scheduleTitle": {
+    "message": "定时",
+    "description": "Trigger: schedule section title"
+  },
+  "prop_trigger_scheduleInterval": {
+    "message": "间隔(分钟)",
+    "description": "Trigger schedule type: interval"
+  },
+  "prop_trigger_scheduleDaily": {
+    "message": "每天(HH:mm)",
+    "description": "Trigger schedule type: daily"
+  },
+  "prop_trigger_scheduleOnce": {
+    "message": "一次(ISO时间)",
+    "description": "Trigger schedule type: once"
+  },
+  "prop_trigger_scheduleWhenPlaceholder": {
+    "message": "5 或 09:00 或 2025-01-01T10:00:00",
+    "description": "Trigger: schedule when placeholder"
+  },
+  "prop_trigger_scheduleEnable": {
+    "message": "启用",
+    "description": "Trigger: schedule enable checkbox"
+  },
+  "prop_trigger_addSchedule": {
+    "message": "+ 添加定时",
+    "description": "Trigger: add schedule button"
+  },
+  "prop_trigger_summary": {
+    "message": "说明： 触发器会在保存工作流时同步到后台触发表（URL/右键/快捷键/DOM）和计划任务（间隔/每天/一次）。",
+    "description": "Trigger: summary note"
+  },
+  "prop_trigger_defaultMenuTitle": {
+    "message": "运行工作流",
+    "description": "Trigger: default context menu title"
+  },
+  "prop_triggerEvent_typeLabel": {
+    "message": "事件类型",
+    "description": "Trigger event: event type label"
+  },
+  "prop_triggerEvent_typePlaceholder": {
+    "message": "如 input/change/mouseover",
+    "description": "Trigger event: event type placeholder"
+  },
+  "prop_triggerEvent_bubbles": {
+    "message": "冒泡",
+    "description": "Trigger event: bubbles checkbox"
+  },
+  "prop_triggerEvent_cancelable": {
+    "message": "可取消",
+    "description": "Trigger event: cancelable checkbox"
+  },
+  "prop_wait_conditionLabel": {
+    "message": "等待条件 (JSON)",
+    "description": "Wait node: condition label"
+  },
+  "prop_while_conditionLabel": {
+    "message": "条件 (JSON)",
+    "description": "While node: condition label"
+  },
+  "prop_while_subflowId": {
+    "message": "子流 ID",
+    "description": "While node: subflow ID label"
+  },
+  "prop_while_subflowPlaceholder": {
+    "message": "选择或新建子流",
+    "description": "While node: subflow ID placeholder"
+  },
+  "prop_while_newSubflow": {
+    "message": "新建子流",
+    "description": "While node: create subflow button"
+  },
+  "prop_while_maxIterations": {
+    "message": "最大迭代次数（可选）",
+    "description": "While node: max iterations label"
+  },
+  "prop_while_promptSubflowId": {
+    "message": "请输入新子流ID",
+    "description": "While node: prompt for new subflow ID"
+  },
+  "prop_selector_title": {
+    "message": "选择器",
+    "description": "Selector editor: default section title"
+  },
+  "prop_selector_pickFromPage": {
+    "message": "从页面选择",
+    "description": "Selector editor: pick from page button"
+  },
+  "prop_selector_valuePlaceholder": {
+    "message": "选择器值",
+    "description": "Selector editor: value placeholder"
+  },
+  "prop_selector_addSelector": {
+    "message": "+ 添加选择器",
+    "description": "Selector editor: add selector button"
+  },
+  "prop_fieldSelector_pickTitle": {
+    "message": "从页面拾取",
+    "description": "Field selector widget: pick button tooltip"
+  },
+  "prop_fieldSelector_pick": {
+    "message": "拾取",
+    "description": "Field selector widget: pick button label"
+  },
+  "prop_fieldSelector_help": {
+    "message": "可输入 CSS 选择器，或点击“拾取”在页面中选择元素",
+    "description": "Field selector widget: help text"
+  },
+  "prop_fieldSelector_errNoTab": {
+    "message": "未找到活动页签",
+    "description": "Field selector widget: no active tab error"
+  },
+  "prop_fieldSelector_errPickFailed": {
+    "message": "拾取失败",
+    "description": "Field selector widget: pick failed error"
+  },
+  "prop_fieldSelector_errNoSelector": {
+    "message": "未生成有效选择器，请手动输入",
+    "description": "Field selector widget: no selector error"
+  },
+  "prop_fieldExpr_parseError": {
+    "message": "表达式解析错误",
+    "description": "Field expression widget: parse error"
+  },
+  "prop_fieldKeySeq_help": {
+    "message": "示例：Backspace Enter 或 cmd+a",
+    "description": "Field key sequence widget: help text"
+  },
+  "prop_fieldKeySeq_placeholder": {
+    "message": "Backspace Enter 或 cmd+a",
+    "description": "Field key sequence widget: input placeholder"
+  },
+  "popup_quickToolsTitle": {
+    "message": "快捷工具",
+    "description": "Popup quick tools section title"
+  },
+  "popup_recordingComingSoon": {
+    "message": "录制功能开发中",
+    "description": "Tooltip for not-yet-available recording buttons"
+  },
+  "popup_enablePageEditTooltip": {
+    "message": "开启页面编辑模式",
+    "description": "Tooltip for web editor toggle button"
+  },
+  "popup_enableElementMarkerTooltip": {
+    "message": "开启元素标注",
+    "description": "Tooltip for element marker toggle button"
+  },
+  "popup_managementTitle": {
+    "message": "管理入口",
+    "description": "Popup management entries section title"
+  },
+  "popup_agentTitle": {
+    "message": "智能助手",
+    "description": "Agent sidepanel entry title"
+  },
+  "popup_agentDesc": {
+    "message": "AI Agent 对话与任务",
+    "description": "Agent sidepanel entry description"
+  },
+  "popup_workflowTitle": {
+    "message": "工作流管理",
+    "description": "Workflow entry title"
+  },
+  "popup_workflowDesc": {
+    "message": "录制与回放自动化流程",
+    "description": "Workflow entry description"
+  },
+  "popup_elementMarkerTitle": {
+    "message": "元素标注管理",
+    "description": "Element marker management entry title"
+  },
+  "popup_elementMarkerDesc": {
+    "message": "管理页面元素标注",
+    "description": "Element marker management entry description"
+  },
+  "popup_localModelTitle": {
+    "message": "本地模型",
+    "description": "Local model page entry title"
+  },
+  "popup_localModelDesc": {
+    "message": "语义引擎与模型管理",
+    "description": "Local model page entry description"
+  },
+  "popup_comingSoonToast": {
+    "message": "$FEATURE$ 功能开发中，敬请期待",
+    "description": "Coming-soon toast text",
+    "placeholders": {
+      "FEATURE": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_featureRecordReplay": {
+    "message": "录制回放",
+    "description": "Feature name shown in coming-soon toast"
+  },
+  "popup_unknownError": {
+    "message": "未知错误",
+    "description": "Generic fallback error message"
+  },
+  "popup_saveButton": {
+    "message": "保存",
+    "description": "Generic save button"
+  },
+  "popup_deleteButton": {
+    "message": "删除",
+    "description": "Generic delete button"
+  },
+  "popup_backButton": {
+    "message": "返回",
+    "description": "Back button label"
+  },
+  "popup_backToHome": {
+    "message": "返回首页",
+    "description": "Tooltip for back-to-home button"
+  },
+  "popup_scheduleTitle": {
+    "message": "定时执行",
+    "description": "Schedule dialog title"
+  },
+  "popup_scheduleEnableLabel": {
+    "message": "启用",
+    "description": "Schedule dialog enable row label"
+  },
+  "popup_scheduleEnableTimer": {
+    "message": "启用定时",
+    "description": "Schedule dialog enable-timer checkbox label"
+  },
+  "popup_scheduleTypeLabel": {
+    "message": "类型",
+    "description": "Schedule dialog type row label"
+  },
+  "popup_scheduleTypeInterval": {
+    "message": "每隔 N 分钟",
+    "description": "Schedule type option: interval"
+  },
+  "popup_scheduleTypeDaily": {
+    "message": "每天固定时间",
+    "description": "Schedule type option: daily"
+  },
+  "popup_scheduleTypeOnce": {
+    "message": "只执行一次",
+    "description": "Schedule type option: once"
+  },
+  "popup_scheduleIntervalLabel": {
+    "message": "间隔(分钟)",
+    "description": "Schedule interval input label"
+  },
+  "popup_scheduleDailyTimeLabel": {
+    "message": "时间(HH:mm)",
+    "description": "Schedule daily time input label"
+  },
+  "popup_scheduleDailyTimePlaceholder": {
+    "message": "例如 09:30",
+    "description": "Schedule daily time input placeholder"
+  },
+  "popup_scheduleOnceTimeLabel": {
+    "message": "时间(ISO)",
+    "description": "Schedule one-time input label"
+  },
+  "popup_scheduleOnceTimePlaceholder": {
+    "message": "例如 2025-10-05T10:00:00",
+    "description": "Schedule one-time input placeholder"
+  },
+  "popup_scheduleArgsLabel": {
+    "message": "参数(JSON)",
+    "description": "Schedule arguments input label"
+  },
+  "popup_scheduleExistingTitle": {
+    "message": "已有计划",
+    "description": "Existing schedules section title"
+  },
+  "popup_scheduleDescInterval": {
+    "message": "每 $MINUTES$ 分钟",
+    "description": "Schedule summary for interval type",
+    "placeholders": {
+      "MINUTES": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_scheduleDescDaily": {
+    "message": "每天 $TIME$",
+    "description": "Schedule summary for daily type",
+    "placeholders": {
+      "TIME": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_scheduleDescOnce": {
+    "message": "一次 $TIME$",
+    "description": "Schedule summary for one-time type",
+    "placeholders": {
+      "TIME": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_markerCurrentPage": {
+    "message": "当前页面",
+    "description": "Element marker current page label"
+  },
+  "popup_markerMarkedElements": {
+    "message": "已标注元素",
+    "description": "Element marker annotated-count label"
+  },
+  "popup_markerAddTitle": {
+    "message": "新增标注",
+    "description": "Element marker add-annotation section title"
+  },
+  "popup_markerNamePlaceholder": {
+    "message": "名称，如 登录按钮",
+    "description": "Element marker name input placeholder"
+  },
+  "popup_markerMatchPrefix": {
+    "message": "路径前缀",
+    "description": "Element marker match type: path prefix"
+  },
+  "popup_markerMatchExact": {
+    "message": "精确匹配",
+    "description": "Element marker match type: exact"
+  },
+  "popup_markerMatchHost": {
+    "message": "域名",
+    "description": "Element marker match type: host"
+  },
+  "popup_markerSelectorPlaceholder": {
+    "message": "CSS 选择器",
+    "description": "Element marker selector input placeholder"
+  },
+  "popup_markerClearButton": {
+    "message": "清空",
+    "description": "Element marker form clear button"
+  },
+  "popup_markerValidateButton": {
+    "message": "验证",
+    "description": "Element marker validate button"
+  },
+  "popup_markerEditButton": {
+    "message": "编辑",
+    "description": "Element marker edit button"
+  },
+  "side_searchMarkerPlaceholder": {
+    "message": "搜索标注名称、选择器...",
+    "description": "Marker search input placeholder"
+  },
+  "side_addMarker": {
+    "message": "新增标注",
+    "description": "Add marker button/title"
+  },
+  "side_editMarker": {
+    "message": "编辑标注",
+    "description": "Edit marker modal title"
+  },
+  "side_nameLabel": {
+    "message": "名称",
+    "description": "Marker name field label"
+  },
+  "side_nameExample": {
+    "message": "例如: 登录按钮",
+    "description": "Marker name placeholder"
+  },
+  "side_selectorTypeLabel": {
+    "message": "选择器类型",
+    "description": "Selector type field label"
+  },
+  "side_matchTypeLabel": {
+    "message": "匹配类型",
+    "description": "Match type field label"
+  },
+  "side_matchPrefix": {
+    "message": "路径前缀",
+    "description": "Match type option: path prefix"
+  },
+  "side_matchExact": {
+    "message": "精确匹配",
+    "description": "Match type option: exact"
+  },
+  "side_matchHost": {
+    "message": "域名",
+    "description": "Match type option: host/domain"
+  },
+  "side_selectorLabel": {
+    "message": "选择器",
+    "description": "Selector field label"
+  },
+  "side_selectorPlaceholder": {
+    "message": "CSS 选择器或 XPath",
+    "description": "Selector textarea placeholder"
+  },
+  "side_cancel": {
+    "message": "取消",
+    "description": "Cancel button"
+  },
+  "side_update": {
+    "message": "更新",
+    "description": "Update button"
+  },
+  "side_save": {
+    "message": "保存",
+    "description": "Save button"
+  },
+  "side_statsFiltered": {
+    "message": "筛选出 $N$ 个标注（共 $TOTAL$ 个，$DOMAINS$ 个域名）",
+    "description": "Marker stats when searching",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "DOMAINS": {
+        "content": "$3"
+      }
+    }
+  },
+  "side_statsTotal": {
+    "message": "共 $TOTAL$ 个标注，$DOMAINS$ 个域名",
+    "description": "Marker stats total",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      },
+      "DOMAINS": {
+        "content": "$2"
+      }
+    }
+  },
+  "side_markerCount": {
+    "message": "$N$ 个标注",
+    "description": "Per-domain marker count",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_verify": {
+    "message": "验证",
+    "description": "Validate marker action title"
+  },
+  "side_edit": {
+    "message": "编辑",
+    "description": "Edit marker action title"
+  },
+  "side_delete": {
+    "message": "删除",
+    "description": "Delete marker action title"
+  },
+  "side_noMatch": {
+    "message": "未找到匹配的标注",
+    "description": "Empty search result"
+  },
+  "side_clearSearch": {
+    "message": "清除搜索",
+    "description": "Clear search button"
+  },
+  "side_noMarkers": {
+    "message": "暂无标注元素",
+    "description": "Empty marker list state"
+  },
+  "side_localFile": {
+    "message": "(本地文件)",
+    "description": "Fallback domain label for local files"
+  },
+  "side_unknownUrl": {
+    "message": "(未知URL)",
+    "description": "Fallback URL label"
+  },
+  "side_triggerCreateNotImpl": {
+    "message": "V3 Trigger 管理尚未实现，暂时无法创建触发器",
+    "description": "Alert: trigger create not implemented"
+  },
+  "side_triggerEditNotImpl": {
+    "message": "V3 Trigger 管理尚未实现，暂时无法编辑触发器",
+    "description": "Alert: trigger edit not implemented"
+  },
+  "side_builderEditNotImpl": {
+    "message": "V3 Builder 尚未实现，暂时无法编辑工作流",
+    "description": "Alert: builder edit not implemented"
+  },
+  "side_builderCreateNotImpl": {
+    "message": "V3 Builder 尚未实现，暂时无法创建工作流",
+    "description": "Alert: builder create not implemented"
+  },
+  "side_confirmDeleteFlow": {
+    "message": "确认删除该工作流？此操作不可恢复",
+    "description": "Confirm delete workflow"
+  },
+  "side_confirmDeleteMarker": {
+    "message": "确定要删除标注 \"$NAME$\" 吗?",
+    "description": "Confirm delete marker",
+    "placeholders": {
+      "NAME": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_navToggleTitle": {
+    "message": "切换页面（可拖拽移动，双击重置位置）",
+    "description": "Navigator trigger button tooltip"
+  },
+  "side_navSwitchPage": {
+    "message": "切换页面",
+    "description": "Navigator menu header title"
+  },
+  "side_navAgentTitle": {
+    "message": "智能助手",
+    "description": "Navigator item: agent chat title"
+  },
+  "side_navAgentDesc": {
+    "message": "AI Agent 对话与任务",
+    "description": "Navigator item: agent chat description"
+  },
+  "side_navWorkflowTitle": {
+    "message": "工作流管理",
+    "description": "Navigator item: workflows title"
+  },
+  "side_navWorkflowDesc": {
+    "message": "录制与回放自动化流程",
+    "description": "Navigator item: workflows description"
+  },
+  "side_navMarkerTitle": {
+    "message": "元素标注管理",
+    "description": "Navigator item: element markers title"
+  },
+  "side_navMarkerDesc": {
+    "message": "管理页面元素标注",
+    "description": "Navigator item: element markers description"
+  },
+  "side_wfStatusLabel": {
+    "message": "状态",
+    "description": "Workflow run status label"
+  },
+  "side_wfDurationLabel": {
+    "message": "耗时",
+    "description": "Workflow run duration label"
+  },
+  "side_wfStatusQueued": {
+    "message": "排队中",
+    "description": "Workflow run status: queued"
+  },
+  "side_wfStatusRunning": {
+    "message": "运行中",
+    "description": "Workflow run status: running"
+  },
+  "side_wfStatusPaused": {
+    "message": "已暂停",
+    "description": "Workflow run status: paused"
+  },
+  "side_wfStatusSucceeded": {
+    "message": "成功",
+    "description": "Workflow run status: succeeded"
+  },
+  "side_wfStatusFailed": {
+    "message": "失败",
+    "description": "Workflow run status: failed"
+  },
+  "side_wfStatusCanceled": {
+    "message": "已取消",
+    "description": "Workflow run status: canceled"
+  },
+  "side_confirmCreateDir": {
+    "message": "目录 \"$PATH$\" 不存在，是否创建？\n\nThe directory \"$PATH$\" does not exist. Create it?",
+    "description": "Confirm prompt to create a missing project directory",
+    "placeholders": {
+      "PATH": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_confirmSwitchProject": {
+    "message": "目录 \"$PATH$\" 已存在对应的项目：$NAME$\n\n是否切换到该项目？\n\nA project already exists for \"$PATH$\": $NAME$\nSwitch to that project?",
+    "description": "Confirm prompt to switch to an existing project",
+    "placeholders": {
+      "PATH": {
+        "content": "$1"
+      },
+      "NAME": {
+        "content": "$2"
+      }
+    }
+  },
+  "side_loadingShouldBeCalm": {
+    "message": "本来应该从从容容游刃有余",
+    "description": "Random loading text"
+  },
+  "side_loadingNowFrantic": {
+    "message": "现在是匆匆忙忙连滚带爬",
+    "description": "Random loading text"
+  },
+  "side_loadingDontRush": {
+    "message": "我知道你很急，但是先别急",
+    "description": "Random loading text"
+  },
+  "side_loadingPaddling": {
+    "message": "在知识的海洋里狗刨",
+    "description": "Random loading text"
+  },
+  "side_loadingLetBulletFly": {
+    "message": "让子弹再飞一会儿",
+    "description": "Random loading text"
+  },
+  "side_loadingHandcrafting": {
+    "message": "正在为您手搓答案",
+    "description": "Random loading text"
+  },
+  "side_loadingMonstersGathering": {
+    "message": "浪浪山小妖怪集结中",
+    "description": "Random loading text"
+  },
+  "side_loadingDontPush": {
+    "message": "别催，已经在写了（新建文件夹）",
+    "description": "Random loading text"
+  },
+  "side_loadingSweatingThinking": {
+    "message": "正在汗流浃背地思考中",
+    "description": "Random loading text"
+  },
+  "side_loadingCpuBurning": {
+    "message": "CPU 都要给我干烧了",
+    "description": "Random loading text"
+  },
+  "side_loadingSlowRoast": {
+    "message": "村咖慢焙，精华需要时间",
+    "description": "Random loading text"
+  },
+  "side_loadingFlippingPancake": {
+    "message": "知识煎饼翻面中",
+    "description": "Random loading text"
+  },
+  "side_loadingToastMyself": {
+    "message": "敬自己一杯，马上好",
+    "description": "Random loading text"
+  },
+  "side_loadingInspirationOven": {
+    "message": "正在把灵感放入烤箱",
+    "description": "Random loading text"
+  },
+  "side_loadingLetAnswerSteep": {
+    "message": "让答案再泡一会儿",
+    "description": "Random loading text"
+  },
+  "side_loadingEmotionalValue": {
+    "message": "情绪价值拉满中",
+    "description": "Random loading text"
+  },
+  "side_loadingWeavingSweater": {
+    "message": "正在为您编织语言的毛衣",
+    "description": "Random loading text"
+  },
+  "side_loadingNeuronsDancing": {
+    "message": "神经元蹦迪中",
+    "description": "Random loading text"
+  },
+  "side_loadingOwlThinking": {
+    "message": "熬夜的猫头鹰在思考",
+    "description": "Random loading text"
+  },
+  "side_loadingColoringAnswer": {
+    "message": "给答案上色中",
+    "description": "Random loading text"
+  },
+  "side_loadingFlippingKnowledge": {
+    "message": "正在疯狂翻阅知识库",
+    "description": "Random loading text"
+  },
+  "side_loadingBrainCircus": {
+    "message": "大脑马戏团开演",
+    "description": "Random loading text"
+  },
+  "side_loadingPinchingBits": {
+    "message": "正在把 0 和 1 捏在一起",
+    "description": "Random loading text"
+  },
+  "side_loadingBigMove": {
+    "message": "正在憋个大招",
+    "description": "Random loading text"
+  },
+  "side_loadingWipingMagnifier": {
+    "message": "放大镜有点起雾，擦擦",
+    "description": "Random loading text"
+  },
+  "side_loadingAbsurdRequest": {
+    "message": "试图理解这个离谱的需求",
+    "description": "Random loading text"
+  },
+  "side_loadingCastingSpell": {
+    "message": "正在施法，莫打扰",
+    "description": "Random loading text"
+  },
+  "side_loadingWakingSilicon": {
+    "message": "唤醒硅基朋友",
+    "description": "Random loading text"
+  },
+  "side_loadingCyberWisdom": {
+    "message": "正在连接赛博空间的智慧",
+    "description": "Random loading text"
+  },
+  "side_loadingDeducing": {
+    "message": "道友请留步，正在推演",
+    "description": "Random loading text"
+  },
+  "side_loadingKnowledgeBlackHole": {
+    "message": "穿越知识黑洞",
+    "description": "Random loading text"
+  },
+  "side_loadingParsingIntent": {
+    "message": "正在反向解析人类意图",
+    "description": "Random loading text"
+  },
+  "side_loadingCrystalBall": {
+    "message": "水晶球有点模糊，拍两下",
+    "description": "Random loading text"
+  },
+  "side_loadingFasterThanReporter": {
+    "message": "代码跑得比记者还快",
+    "description": "Random loading text"
+  },
+  "side_loadingManagerOnline": {
+    "message": "主理人已上线，请稍候",
+    "description": "Random loading text"
+  },
+  "side_loadingRushingOver": {
+    "message": "快马加鞭赶来中",
+    "description": "Random loading text"
+  },
+  "side_loadingMovingKnowledge": {
+    "message": "正在光速搬运知识",
+    "description": "Random loading text"
+  },
+  "side_loadingLastPuzzlePiece": {
+    "message": "拼图最后一块",
+    "description": "Random loading text"
+  },
+  "side_loadingAnswerWrapping": {
+    "message": "答案即将杀青",
+    "description": "Random loading text"
+  },
+  "side_loadingLaunchCountdown": {
+    "message": "发射倒计时",
+    "description": "Random loading text"
+  },
+  "side_loadingTargetLocking": {
+    "message": "目标锁定中",
+    "description": "Random loading text"
+  }
 }

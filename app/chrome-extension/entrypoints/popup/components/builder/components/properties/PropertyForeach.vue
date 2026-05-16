@@ -1,7 +1,7 @@
 <template>
   <div class="form-section">
     <div class="form-group">
-      <label class="form-label">列表变量</label>
+      <label class="form-label">{{ getMessage('prop_foreach_listVar') }}</label>
       <input
         class="form-input"
         v-model="(node as any).config.listVar"
@@ -9,17 +9,23 @@
       />
     </div>
     <div class="form-group">
-      <label class="form-label">循环项变量名</label>
-      <input class="form-input" v-model="(node as any).config.itemVar" placeholder="默认 item" />
+      <label class="form-label">{{ getMessage('prop_foreach_itemVar') }}</label>
+      <input
+        class="form-input"
+        v-model="(node as any).config.itemVar"
+        :placeholder="getMessage('prop_foreach_itemVarPlaceholder')"
+      />
     </div>
     <div class="form-group">
-      <label class="form-label">子流 ID</label>
+      <label class="form-label">{{ getMessage('prop_foreach_subflowId') }}</label>
       <input
         class="form-input"
         v-model="(node as any).config.subflowId"
-        placeholder="选择或新建子流"
+        :placeholder="getMessage('prop_foreach_subflowPlaceholder')"
       />
-      <button class="btn-sm" style="margin-top: 8px" @click="onCreateSubflow">新建子流</button>
+      <button class="btn-sm" style="margin-top: 8px" @click="onCreateSubflow">
+        {{ getMessage('prop_foreach_newSubflow') }}
+      </button>
     </div>
   </div>
 </template>
@@ -27,12 +33,13 @@
 <script lang="ts" setup>
 /* eslint-disable vue/no-mutating-props */
 import type { NodeBase } from '@/entrypoints/background/record-replay/types';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{ node: NodeBase }>();
 const emit = defineEmits<{ (e: 'create-subflow', id: string): void }>();
 
 function onCreateSubflow() {
-  const id = prompt('请输入新子流ID');
+  const id = prompt(getMessage('prop_foreach_promptSubflowId'));
   if (!id) return;
   emit('create-subflow', id);
   const n = props.node as any;

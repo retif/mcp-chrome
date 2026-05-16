@@ -1,7 +1,7 @@
 <template>
   <div class="form-section">
     <div class="form-group" data-field="navigate.url">
-      <label class="form-label">URL 地址</label>
+      <label class="form-label">{{ getMessage('prop_navigate_urlLabel') }}</label>
       <input
         class="form-input"
         v-model="(node as any).config.url"
@@ -14,6 +14,7 @@
 <script lang="ts" setup>
 /* eslint-disable vue/no-mutating-props */
 import type { NodeBase } from '@/entrypoints/background/record-replay/types';
+import { getMessage } from '@/utils/i18n';
 defineProps<{ node: NodeBase }>();
 </script>
 

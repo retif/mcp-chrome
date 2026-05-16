@@ -1,0 +1,110 @@
+{
+  "side_searchMarkerPlaceholder": {
+    "en": "Search annotation name, selector...",
+    "zh": "搜索标注名称、选择器...",
+    "desc": "Marker search input placeholder"
+  },
+  "side_addMarker": { "en": "Add Annotation", "zh": "新增标注", "desc": "Add marker button/title" },
+  "side_editMarker": {
+    "en": "Edit Annotation",
+    "zh": "编辑标注",
+    "desc": "Edit marker modal title"
+  },
+  "side_nameLabel": { "en": "Name", "zh": "名称", "desc": "Marker name field label" },
+  "side_nameExample": {
+    "en": "e.g. Login button",
+    "zh": "例如: 登录按钮",
+    "desc": "Marker name placeholder"
+  },
+  "side_selectorTypeLabel": {
+    "en": "Selector Type",
+    "zh": "选择器类型",
+    "desc": "Selector type field label"
+  },
+  "side_matchTypeLabel": { "en": "Match Type", "zh": "匹配类型", "desc": "Match type field label" },
+  "side_matchPrefix": {
+    "en": "Path Prefix",
+    "zh": "路径前缀",
+    "desc": "Match type option: path prefix"
+  },
+  "side_matchExact": { "en": "Exact Match", "zh": "精确匹配", "desc": "Match type option: exact" },
+  "side_matchHost": { "en": "Domain", "zh": "域名", "desc": "Match type option: host/domain" },
+  "side_selectorLabel": { "en": "Selector", "zh": "选择器", "desc": "Selector field label" },
+  "side_selectorPlaceholder": {
+    "en": "CSS selector or XPath",
+    "zh": "CSS 选择器或 XPath",
+    "desc": "Selector textarea placeholder"
+  },
+  "side_cancel": { "en": "Cancel", "zh": "取消", "desc": "Cancel button" },
+  "side_update": { "en": "Update", "zh": "更新", "desc": "Update button" },
+  "side_save": { "en": "Save", "zh": "保存", "desc": "Save button" },
+  "side_statsFiltered": {
+    "en": "Filtered $N$ annotations (of $TOTAL$ total, $DOMAINS$ domains)",
+    "zh": "筛选出 $N$ 个标注（共 $TOTAL$ 个，$DOMAINS$ 个域名）",
+    "desc": "Marker stats when searching",
+    "placeholders": ["N", "TOTAL", "DOMAINS"]
+  },
+  "side_statsTotal": {
+    "en": "$TOTAL$ annotations, $DOMAINS$ domains",
+    "zh": "共 $TOTAL$ 个标注，$DOMAINS$ 个域名",
+    "desc": "Marker stats total",
+    "placeholders": ["TOTAL", "DOMAINS"]
+  },
+  "side_markerCount": {
+    "en": "$N$ annotations",
+    "zh": "$N$ 个标注",
+    "desc": "Per-domain marker count",
+    "placeholders": ["N"]
+  },
+  "side_verify": { "en": "Validate", "zh": "验证", "desc": "Validate marker action title" },
+  "side_edit": { "en": "Edit", "zh": "编辑", "desc": "Edit marker action title" },
+  "side_delete": { "en": "Delete", "zh": "删除", "desc": "Delete marker action title" },
+  "side_noMatch": {
+    "en": "No matching annotations found",
+    "zh": "未找到匹配的标注",
+    "desc": "Empty search result"
+  },
+  "side_clearSearch": { "en": "Clear search", "zh": "清除搜索", "desc": "Clear search button" },
+  "side_noMarkers": {
+    "en": "No annotated elements yet",
+    "zh": "暂无标注元素",
+    "desc": "Empty marker list state"
+  },
+  "side_localFile": {
+    "en": "(local file)",
+    "zh": "(本地文件)",
+    "desc": "Fallback domain label for local files"
+  },
+  "side_unknownUrl": { "en": "(unknown URL)", "zh": "(未知URL)", "desc": "Fallback URL label" },
+  "side_triggerCreateNotImpl": {
+    "en": "V3 Trigger management is not yet implemented; cannot create triggers for now",
+    "zh": "V3 Trigger 管理尚未实现，暂时无法创建触发器",
+    "desc": "Alert: trigger create not implemented"
+  },
+  "side_triggerEditNotImpl": {
+    "en": "V3 Trigger management is not yet implemented; cannot edit triggers for now",
+    "zh": "V3 Trigger 管理尚未实现，暂时无法编辑触发器",
+    "desc": "Alert: trigger edit not implemented"
+  },
+  "side_builderEditNotImpl": {
+    "en": "V3 Builder is not yet implemented; cannot edit workflows for now",
+    "zh": "V3 Builder 尚未实现，暂时无法编辑工作流",
+    "desc": "Alert: builder edit not implemented"
+  },
+  "side_builderCreateNotImpl": {
+    "en": "V3 Builder is not yet implemented; cannot create workflows for now",
+    "zh": "V3 Builder 尚未实现，暂时无法创建工作流",
+    "desc": "Alert: builder create not implemented"
+  },
+  "side_confirmDeleteFlow": {
+    "en": "Delete this workflow? This action cannot be undone",
+    "zh": "确认删除该工作流？此操作不可恢复",
+    "desc": "Confirm delete workflow"
+  },
+  "side_confirmDeleteMarker": {
+    "en": "Delete annotation \"$NAME$\"?",
+    "zh": "确定要删除标注 \"$NAME$\" 吗?",
+    "desc": "Confirm delete marker",
+    "placeholders": ["NAME"]
+  }
+}

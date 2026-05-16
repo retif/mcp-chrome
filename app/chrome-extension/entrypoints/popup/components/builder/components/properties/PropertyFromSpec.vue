@@ -1,16 +1,17 @@
 <template>
   <PropertyFormRenderer v-if="node && hasSpec" :node="node" :variables="variables" />
   <div v-else class="form-section">
-    <div class="section-title">未找到节点规范</div>
-    <div class="help">该节点尚未提供 NodeSpec，已回退到默认属性面板。</div>
+    <div class="section-title">{{ getMessage('prop_fromSpec_notFound') }}</div>
+    <div class="help">{{ getMessage('prop_fromSpec_fallback') }}</div>
   </div>
-  <!-- 将通用字段留给外层 PropertyPanel 渲染（timeoutMs/screenshotOnFail等） -->
+  <!-- Leave common fields for the outer PropertyPanel to render (timeoutMs/screenshotOnFail, etc.) -->
 </template>
 
 <script lang="ts" setup>
 import { computed } from 'vue';
 import PropertyFormRenderer from './PropertyFormRenderer.vue';
 import { getNodeSpec } from '@/entrypoints/popup/components/builder/model/node-spec-registry';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   node: any;

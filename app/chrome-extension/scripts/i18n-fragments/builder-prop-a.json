@@ -1,0 +1,275 @@
+{
+  "prop_add": { "en": "Add", "zh": "新增", "desc": "Generic add button" },
+  "prop_remove": { "en": "Remove", "zh": "删除", "desc": "Generic remove button" },
+  "prop_delete": { "en": "Delete", "zh": "删除", "desc": "Generic delete action/tooltip" },
+
+  "prop_assert_condition": {
+    "en": "Assertion condition (JSON)",
+    "zh": "断言条件 (JSON)",
+    "desc": "Assert node: condition field label"
+  },
+  "prop_assert_failStrategy": {
+    "en": "Failure strategy",
+    "zh": "失败策略",
+    "desc": "Assert node: failure strategy field label"
+  },
+
+  "prop_closeTab_byUrl": {
+    "en": "Close by URL (optional)",
+    "zh": "按 URL 关闭（可选）",
+    "desc": "CloseTab node: close-by-URL field label"
+  },
+  "prop_closeTab_urlPlaceholder": {
+    "en": "Substring match URL",
+    "zh": "子串匹配 URL",
+    "desc": "CloseTab node: URL input placeholder"
+  },
+  "prop_closeTab_tabIds": {
+    "en": "Tab IDs (JSON array, optional)",
+    "zh": "Tab IDs（JSON 数组，可选）",
+    "desc": "CloseTab node: tab IDs field label"
+  },
+
+  "prop_delay_ms": {
+    "en": "Delay (ms)",
+    "zh": "延迟 (ms)",
+    "desc": "Delay node: delay field label"
+  },
+
+  "prop_drag_startSelector": {
+    "en": "Start selector",
+    "zh": "起点选择器",
+    "desc": "Drag node: start selector editor title"
+  },
+  "prop_drag_endSelector": {
+    "en": "End selector",
+    "zh": "终点选择器",
+    "desc": "Drag node: end selector editor title"
+  },
+  "prop_drag_pathHint": {
+    "en": "Tip: the path is usually auto-generated during recording; it can be left empty when created manually.",
+    "zh": "提示：路径（path）通常在录制时自动生成，手动创建时可留空。",
+    "desc": "Drag node: path hint text"
+  },
+
+  "prop_execFlow_targetFlow": {
+    "en": "Target workflow",
+    "zh": "目标工作流",
+    "desc": "ExecuteFlow node: target workflow field label"
+  },
+  "prop_execFlow_pleaseSelect": {
+    "en": "Please select",
+    "zh": "请选择",
+    "desc": "ExecuteFlow node: select placeholder option"
+  },
+  "prop_execFlow_inline": {
+    "en": "Inline execution (shared context variables)",
+    "zh": "内联执行（共享上下文变量）",
+    "desc": "ExecuteFlow node: inline execution checkbox label"
+  },
+  "prop_execFlow_args": {
+    "en": "Arguments (JSON)",
+    "zh": "传参 (JSON)",
+    "desc": "ExecuteFlow node: arguments field label"
+  },
+
+  "prop_extract_selector": {
+    "en": "Element selector (optional)",
+    "zh": "元素选择器（可选）",
+    "desc": "Extract node: selector field label"
+  },
+  "prop_extract_selectorPlaceholder": {
+    "en": "CSS selector",
+    "zh": "CSS 选择器",
+    "desc": "Extract node: selector input placeholder"
+  },
+  "prop_extract_attr": {
+    "en": "Attribute",
+    "zh": "属性",
+    "desc": "Extract node: attribute field label"
+  },
+  "prop_extract_attrPlaceholder": {
+    "en": "text/textContent or attribute name",
+    "zh": "text/textContent 或属性名",
+    "desc": "Extract node: attribute input placeholder"
+  },
+  "prop_extract_customJs": {
+    "en": "Custom JS (return value)",
+    "zh": "自定义 JS（返回值）",
+    "desc": "Extract node: custom JS field label"
+  },
+  "prop_extract_saveAs": {
+    "en": "Save as variable",
+    "zh": "保存为变量",
+    "desc": "Extract node: save-as field label"
+  },
+  "prop_extract_varNamePlaceholder": {
+    "en": "Variable name",
+    "zh": "变量名",
+    "desc": "Extract node: variable name input placeholder"
+  },
+
+  "prop_fill_value": {
+    "en": "Input value",
+    "zh": "输入值",
+    "desc": "Fill node: input value field label"
+  },
+  "prop_fill_valuePlaceholder": {
+    "en": "Supports {variableName} format",
+    "zh": "支持 {变量名} 格式",
+    "desc": "Fill node: value input placeholder"
+  },
+
+  "prop_foreach_listVar": {
+    "en": "List variable",
+    "zh": "列表变量",
+    "desc": "Foreach node: list variable field label"
+  },
+  "prop_foreach_itemVar": {
+    "en": "Loop item variable name",
+    "zh": "循环项变量名",
+    "desc": "Foreach node: item variable field label"
+  },
+  "prop_foreach_itemVarPlaceholder": {
+    "en": "Defaults to item",
+    "zh": "默认 item",
+    "desc": "Foreach node: item variable input placeholder"
+  },
+  "prop_foreach_subflowId": {
+    "en": "Subflow ID",
+    "zh": "子流 ID",
+    "desc": "Foreach node: subflow ID field label"
+  },
+  "prop_foreach_subflowPlaceholder": {
+    "en": "Select or create a subflow",
+    "zh": "选择或新建子流",
+    "desc": "Foreach node: subflow input placeholder"
+  },
+  "prop_foreach_newSubflow": {
+    "en": "New subflow",
+    "zh": "新建子流",
+    "desc": "Foreach node: create subflow button"
+  },
+  "prop_foreach_promptSubflowId": {
+    "en": "Enter new subflow ID",
+    "zh": "请输入新子流ID",
+    "desc": "Foreach node: prompt for new subflow ID"
+  },
+
+  "prop_fromSpec_notFound": {
+    "en": "Node spec not found",
+    "zh": "未找到节点规范",
+    "desc": "FromSpec node: missing spec title"
+  },
+  "prop_fromSpec_fallback": {
+    "en": "This node does not provide a NodeSpec yet; falling back to the default properties panel.",
+    "zh": "该节点尚未提供 NodeSpec，已回退到默认属性面板。",
+    "desc": "FromSpec node: fallback help text"
+  },
+
+  "prop_download_filenameContains": {
+    "en": "Filename contains (optional)",
+    "zh": "文件名包含（可选）",
+    "desc": "HandleDownload node: filename-contains field label"
+  },
+  "prop_download_filenamePlaceholder": {
+    "en": "Substring match filename or URL",
+    "zh": "子串匹配文件名或URL",
+    "desc": "HandleDownload node: filename input placeholder"
+  },
+  "prop_download_timeout": {
+    "en": "Timeout (ms)",
+    "zh": "超时(ms)",
+    "desc": "HandleDownload node: timeout field label"
+  },
+  "prop_download_timeoutPlaceholder": {
+    "en": "Defaults to 60000",
+    "zh": "默认 60000",
+    "desc": "HandleDownload node: timeout input placeholder"
+  },
+  "prop_download_waitForComplete": {
+    "en": "Wait for download to complete",
+    "zh": "等待下载完成",
+    "desc": "HandleDownload node: wait-for-complete checkbox label"
+  },
+  "prop_download_saveAs": {
+    "en": "Save to variable",
+    "zh": "保存到变量",
+    "desc": "HandleDownload node: save-to-variable field label"
+  },
+  "prop_download_saveAsPlaceholder": {
+    "en": "Defaults to download",
+    "zh": "默认 download",
+    "desc": "HandleDownload node: save-as input placeholder"
+  },
+
+  "prop_http_method": {
+    "en": "Request method",
+    "zh": "请求方法",
+    "desc": "HTTP node: request method field label"
+  },
+  "prop_http_url": { "en": "URL", "zh": "URL 地址", "desc": "HTTP node: URL field label" },
+  "prop_http_formData": {
+    "en": "FormData (JSON, optional, overrides Body when provided)",
+    "zh": "FormData (JSON，可选，提供时覆盖 Body)",
+    "desc": "HTTP node: FormData field label"
+  },
+  "prop_http_formDataHint": {
+    "en": "Supports compact array form: [[\"file\",\"url:https://...\",\"a.png\"],[\"metadata\",\"value\"]]",
+    "zh": "支持简洁数组形式：[[\"file\",\"url:https://...\",\"a.png\"],[\"metadata\",\"value\"]]",
+    "desc": "HTTP node: FormData format hint"
+  },
+
+  "prop_if_hint": {
+    "en": "Define branches with expressions; supports variables and common comparison operators.",
+    "zh": "使用表达式定义分支，支持变量与常见比较运算符。",
+    "desc": "If node: branch hint text"
+  },
+  "prop_if_branchNamePlaceholder": {
+    "en": "Branch name (optional)",
+    "zh": "分支名称（可选）",
+    "desc": "If node: branch name input placeholder"
+  },
+  "prop_if_insertVar": {
+    "en": "Insert variable",
+    "zh": "插入变量",
+    "desc": "If node: insert variable dropdown placeholder"
+  },
+  "prop_if_operator": {
+    "en": "Operator",
+    "zh": "运算符",
+    "desc": "If node: operator dropdown placeholder"
+  },
+  "prop_if_elseBranch": {
+    "en": "Else branch (no expression needed; matches when none of the above conditions are met)",
+    "zh": "Else 分支（无需表达式，将匹配以上条件都不成立时）",
+    "desc": "If node: else branch description"
+  },
+
+  "prop_formRenderer_config": {
+    "en": "Configuration",
+    "zh": "配置",
+    "desc": "FormRenderer: config section title"
+  },
+  "prop_formRenderer_configError": {
+    "en": "⚠️ Configuration error",
+    "zh": "⚠️ 配置错误",
+    "desc": "FormRenderer: config error title"
+  },
+  "prop_formRenderer_required": {
+    "en": "$LABEL$ is required",
+    "zh": "$LABEL$ 必填",
+    "desc": "FormRenderer: required-field validation message",
+    "placeholders": ["LABEL"]
+  },
+  "prop_formRenderer_jsonError": {
+    "en": "Invalid JSON format",
+    "zh": "JSON 格式错误",
+    "desc": "FormRenderer: JSON parse error message"
+  },
+  "prop_formRenderer_jsonPlaceholder": {
+    "en": "Enter JSON",
+    "zh": "输入 JSON",
+    "desc": "FormRenderer: JSON textarea placeholder"
+  }
+}

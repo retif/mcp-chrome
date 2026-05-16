@@ -2,6 +2,7 @@
 // Note: comments in English
 
 import type { NodeBase } from '@/entrypoints/background/record-replay/types';
+import { getMessage } from '@/utils/i18n';
 import { summarizeNode as summarize } from '../../model/transforms';
 import ILucideMousePointerClick from '~icons/lucide/mouse-pointer-click';
 import ILucideEdit3 from '~icons/lucide/edit-3';
@@ -87,26 +88,26 @@ export function iconComp(t?: string) {
 
 export function getTypeLabel(type?: string) {
   const labels: Record<string, string> = {
-    trigger: '触发器',
-    click: '点击',
-    fill: '填充',
-    navigate: '导航',
-    wait: '等待',
-    extract: '提取',
+    trigger: getMessage('bld_nodeTypeTrigger'),
+    click: getMessage('bld_nodeTypeClick'),
+    fill: getMessage('bld_nodeTypeFill'),
+    navigate: getMessage('bld_nodeTypeNavigate'),
+    wait: getMessage('bld_nodeTypeWait'),
+    extract: getMessage('bld_nodeTypeExtract'),
     http: 'HTTP',
-    script: '脚本',
-    if: '条件',
-    foreach: '循环',
-    assert: '断言',
-    key: '键盘',
-    drag: '拖拽',
-    dblclick: '双击',
-    openTab: '打开标签',
-    switchTab: '切换标签',
-    closeTab: '关闭标签',
-    delay: '延迟',
-    scroll: '滚动',
-    while: '循环',
+    script: getMessage('bld_nodeTypeScript'),
+    if: getMessage('bld_nodeTypeIf'),
+    foreach: getMessage('bld_nodeTypeForeach'),
+    assert: getMessage('bld_nodeTypeAssert'),
+    key: getMessage('bld_nodeTypeKey'),
+    drag: getMessage('bld_nodeTypeDrag'),
+    dblclick: getMessage('bld_nodeTypeDblclick'),
+    openTab: getMessage('bld_nodeTypeOpenTab'),
+    switchTab: getMessage('bld_nodeTypeSwitchTab'),
+    closeTab: getMessage('bld_nodeTypeCloseTab'),
+    delay: getMessage('bld_nodeTypeDelay'),
+    scroll: getMessage('bld_nodeTypeScroll'),
+    while: getMessage('bld_nodeTypeWhile'),
   };
   return labels[String(type || '')] || type || '';
 }

@@ -1,0 +1,282 @@
+{
+  "side_navToggleTitle": {
+    "en": "Switch page (drag to move, double-click to reset position)",
+    "zh": "切换页面（可拖拽移动，双击重置位置）",
+    "desc": "Navigator trigger button tooltip"
+  },
+  "side_navSwitchPage": {
+    "en": "Switch Page",
+    "zh": "切换页面",
+    "desc": "Navigator menu header title"
+  },
+  "side_navAgentTitle": {
+    "en": "Smart Assistant",
+    "zh": "智能助手",
+    "desc": "Navigator item: agent chat title"
+  },
+  "side_navAgentDesc": {
+    "en": "AI Agent chat and tasks",
+    "zh": "AI Agent 对话与任务",
+    "desc": "Navigator item: agent chat description"
+  },
+  "side_navWorkflowTitle": {
+    "en": "Workflow Management",
+    "zh": "工作流管理",
+    "desc": "Navigator item: workflows title"
+  },
+  "side_navWorkflowDesc": {
+    "en": "Record and replay automation flows",
+    "zh": "录制与回放自动化流程",
+    "desc": "Navigator item: workflows description"
+  },
+  "side_navMarkerTitle": {
+    "en": "Element Annotation Management",
+    "zh": "元素标注管理",
+    "desc": "Navigator item: element markers title"
+  },
+  "side_navMarkerDesc": {
+    "en": "Manage page element annotations",
+    "zh": "管理页面元素标注",
+    "desc": "Navigator item: element markers description"
+  },
+
+  "side_wfStatusLabel": { "en": "Status", "zh": "状态", "desc": "Workflow run status label" },
+  "side_wfDurationLabel": { "en": "Duration", "zh": "耗时", "desc": "Workflow run duration label" },
+  "side_wfStatusQueued": { "en": "Queued", "zh": "排队中", "desc": "Workflow run status: queued" },
+  "side_wfStatusRunning": {
+    "en": "Running",
+    "zh": "运行中",
+    "desc": "Workflow run status: running"
+  },
+  "side_wfStatusPaused": { "en": "Paused", "zh": "已暂停", "desc": "Workflow run status: paused" },
+  "side_wfStatusSucceeded": {
+    "en": "Succeeded",
+    "zh": "成功",
+    "desc": "Workflow run status: succeeded"
+  },
+  "side_wfStatusFailed": { "en": "Failed", "zh": "失败", "desc": "Workflow run status: failed" },
+  "side_wfStatusCanceled": {
+    "en": "Canceled",
+    "zh": "已取消",
+    "desc": "Workflow run status: canceled"
+  },
+
+  "side_confirmCreateDir": {
+    "en": "The directory \"$PATH$\" does not exist. Create it?",
+    "zh": "目录 \"$PATH$\" 不存在，是否创建？\n\nThe directory \"$PATH$\" does not exist. Create it?",
+    "desc": "Confirm prompt to create a missing project directory",
+    "placeholders": ["PATH"]
+  },
+  "side_confirmSwitchProject": {
+    "en": "A project already exists for \"$PATH$\": $NAME$. Switch to that project?",
+    "zh": "目录 \"$PATH$\" 已存在对应的项目：$NAME$\n\n是否切换到该项目？\n\nA project already exists for \"$PATH$\": $NAME$\nSwitch to that project?",
+    "desc": "Confirm prompt to switch to an existing project",
+    "placeholders": ["PATH", "NAME"]
+  },
+
+  "side_loadingShouldBeCalm": {
+    "en": "Should be calm and graceful by now",
+    "zh": "本来应该从从容容游刃有余",
+    "desc": "Random loading text"
+  },
+  "side_loadingNowFrantic": {
+    "en": "Now scrambling and stumbling instead",
+    "zh": "现在是匆匆忙忙连滚带爬",
+    "desc": "Random loading text"
+  },
+  "side_loadingDontRush": {
+    "en": "I know you're in a hurry, but hold on",
+    "zh": "我知道你很急，但是先别急",
+    "desc": "Random loading text"
+  },
+  "side_loadingPaddling": {
+    "en": "Doggy-paddling through the sea of knowledge",
+    "zh": "在知识的海洋里狗刨",
+    "desc": "Random loading text"
+  },
+  "side_loadingLetBulletFly": {
+    "en": "Let the bullet fly a while longer",
+    "zh": "让子弹再飞一会儿",
+    "desc": "Random loading text"
+  },
+  "side_loadingHandcrafting": {
+    "en": "Hand-crafting your answer",
+    "zh": "正在为您手搓答案",
+    "desc": "Random loading text"
+  },
+  "side_loadingMonstersGathering": {
+    "en": "Langlang Mountain goblins assembling",
+    "zh": "浪浪山小妖怪集结中",
+    "desc": "Random loading text"
+  },
+  "side_loadingDontPush": {
+    "en": "Don't rush me, I'm on it (creating new folder)",
+    "zh": "别催，已经在写了（新建文件夹）",
+    "desc": "Random loading text"
+  },
+  "side_loadingSweatingThinking": {
+    "en": "Thinking so hard I'm breaking a sweat",
+    "zh": "正在汗流浃背地思考中",
+    "desc": "Random loading text"
+  },
+  "side_loadingCpuBurning": {
+    "en": "My CPU is about to burn out",
+    "zh": "CPU 都要给我干烧了",
+    "desc": "Random loading text"
+  },
+  "side_loadingSlowRoast": {
+    "en": "Slow-roasting; the good stuff takes time",
+    "zh": "村咖慢焙，精华需要时间",
+    "desc": "Random loading text"
+  },
+  "side_loadingFlippingPancake": {
+    "en": "Flipping the knowledge pancake",
+    "zh": "知识煎饼翻面中",
+    "desc": "Random loading text"
+  },
+  "side_loadingToastMyself": {
+    "en": "A toast to myself, ready soon",
+    "zh": "敬自己一杯，马上好",
+    "desc": "Random loading text"
+  },
+  "side_loadingInspirationOven": {
+    "en": "Putting inspiration in the oven",
+    "zh": "正在把灵感放入烤箱",
+    "desc": "Random loading text"
+  },
+  "side_loadingLetAnswerSteep": {
+    "en": "Letting the answer steep a little longer",
+    "zh": "让答案再泡一会儿",
+    "desc": "Random loading text"
+  },
+  "side_loadingEmotionalValue": {
+    "en": "Maxing out emotional value",
+    "zh": "情绪价值拉满中",
+    "desc": "Random loading text"
+  },
+  "side_loadingWeavingSweater": {
+    "en": "Knitting you a sweater of language",
+    "zh": "正在为您编织语言的毛衣",
+    "desc": "Random loading text"
+  },
+  "side_loadingNeuronsDancing": {
+    "en": "Neurons hitting the dance floor",
+    "zh": "神经元蹦迪中",
+    "desc": "Random loading text"
+  },
+  "side_loadingOwlThinking": {
+    "en": "The night owl is thinking",
+    "zh": "熬夜的猫头鹰在思考",
+    "desc": "Random loading text"
+  },
+  "side_loadingColoringAnswer": {
+    "en": "Coloring in the answer",
+    "zh": "给答案上色中",
+    "desc": "Random loading text"
+  },
+  "side_loadingFlippingKnowledge": {
+    "en": "Frantically flipping through the knowledge base",
+    "zh": "正在疯狂翻阅知识库",
+    "desc": "Random loading text"
+  },
+  "side_loadingBrainCircus": {
+    "en": "The brain circus is now playing",
+    "zh": "大脑马戏团开演",
+    "desc": "Random loading text"
+  },
+  "side_loadingPinchingBits": {
+    "en": "Pinching 0s and 1s together",
+    "zh": "正在把 0 和 1 捏在一起",
+    "desc": "Random loading text"
+  },
+  "side_loadingBigMove": {
+    "en": "Charging up a big move",
+    "zh": "正在憋个大招",
+    "desc": "Random loading text"
+  },
+  "side_loadingWipingMagnifier": {
+    "en": "Magnifier's a bit foggy, wiping it",
+    "zh": "放大镜有点起雾，擦擦",
+    "desc": "Random loading text"
+  },
+  "side_loadingAbsurdRequest": {
+    "en": "Trying to make sense of this absurd request",
+    "zh": "试图理解这个离谱的需求",
+    "desc": "Random loading text"
+  },
+  "side_loadingCastingSpell": {
+    "en": "Casting a spell, do not disturb",
+    "zh": "正在施法，莫打扰",
+    "desc": "Random loading text"
+  },
+  "side_loadingWakingSilicon": {
+    "en": "Waking up my silicon friend",
+    "zh": "唤醒硅基朋友",
+    "desc": "Random loading text"
+  },
+  "side_loadingCyberWisdom": {
+    "en": "Connecting to the wisdom of cyberspace",
+    "zh": "正在连接赛博空间的智慧",
+    "desc": "Random loading text"
+  },
+  "side_loadingDeducing": {
+    "en": "Hold on, fellow traveler, I'm deducing",
+    "zh": "道友请留步，正在推演",
+    "desc": "Random loading text"
+  },
+  "side_loadingKnowledgeBlackHole": {
+    "en": "Crossing the knowledge black hole",
+    "zh": "穿越知识黑洞",
+    "desc": "Random loading text"
+  },
+  "side_loadingParsingIntent": {
+    "en": "Reverse-parsing human intent",
+    "zh": "正在反向解析人类意图",
+    "desc": "Random loading text"
+  },
+  "side_loadingCrystalBall": {
+    "en": "Crystal ball's a bit blurry, give it a tap",
+    "zh": "水晶球有点模糊，拍两下",
+    "desc": "Random loading text"
+  },
+  "side_loadingFasterThanReporter": {
+    "en": "Code runs faster than a reporter",
+    "zh": "代码跑得比记者还快",
+    "desc": "Random loading text"
+  },
+  "side_loadingManagerOnline": {
+    "en": "The maestro is online, please wait",
+    "zh": "主理人已上线，请稍候",
+    "desc": "Random loading text"
+  },
+  "side_loadingRushingOver": {
+    "en": "Rushing over at full speed",
+    "zh": "快马加鞭赶来中",
+    "desc": "Random loading text"
+  },
+  "side_loadingMovingKnowledge": {
+    "en": "Transporting knowledge at light speed",
+    "zh": "正在光速搬运知识",
+    "desc": "Random loading text"
+  },
+  "side_loadingLastPuzzlePiece": {
+    "en": "The last piece of the puzzle",
+    "zh": "拼图最后一块",
+    "desc": "Random loading text"
+  },
+  "side_loadingAnswerWrapping": {
+    "en": "The answer is about to wrap up",
+    "zh": "答案即将杀青",
+    "desc": "Random loading text"
+  },
+  "side_loadingLaunchCountdown": {
+    "en": "Launch countdown",
+    "zh": "发射倒计时",
+    "desc": "Random loading text"
+  },
+  "side_loadingTargetLocking": {
+    "en": "Locking onto target",
+    "zh": "目标锁定中",
+    "desc": "Random loading text"
+  }
+}

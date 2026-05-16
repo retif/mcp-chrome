@@ -3,20 +3,25 @@
     <SelectorEditor :node="node" :allowPick="true" />
     <div class="form-section">
       <div class="form-group">
-        <label class="form-label">属性名</label>
+        <label class="form-label">{{ getMessage('prop_setAttr_name') }}</label>
         <input
           class="form-input"
           v-model="(node as any).config.name"
-          placeholder="如 value/src/disabled 等"
+          :placeholder="getMessage('prop_setAttr_namePlaceholder')"
         />
       </div>
       <div class="form-group">
-        <label class="form-label">属性值（留空并勾选删除则移除）</label>
-        <input class="form-input" v-model="(node as any).config.value" placeholder="属性值" />
+        <label class="form-label">{{ getMessage('prop_setAttr_value') }}</label>
+        <input
+          class="form-input"
+          v-model="(node as any).config.value"
+          :placeholder="getMessage('prop_setAttr_valuePlaceholder')"
+        />
       </div>
       <div class="form-group checkbox-group">
         <label class="checkbox-label"
-          ><input type="checkbox" v-model="(node as any).config.remove" /> 删除属性</label
+          ><input type="checkbox" v-model="(node as any).config.remove" />
+          {{ getMessage('prop_setAttr_remove') }}</label
         >
       </div>
     </div>
@@ -27,6 +32,7 @@
 /* eslint-disable vue/no-mutating-props */
 import type { NodeBase } from '@/entrypoints/background/record-replay/types';
 import SelectorEditor from './SelectorEditor.vue';
+import { getMessage } from '@/utils/i18n';
 
 defineProps<{ node: NodeBase }>();
 </script>

@@ -1,7 +1,7 @@
 <template>
   <div class="form-section">
     <div class="form-group">
-      <label class="form-label">等待条件 (JSON)</label>
+      <label class="form-label">{{ getMessage('prop_wait_conditionLabel') }}</label>
       <textarea
         class="form-textarea"
         v-model="waitJson"
@@ -16,6 +16,7 @@
 /* eslint-disable vue/no-mutating-props */
 import { computed } from 'vue';
 import type { NodeBase } from '@/entrypoints/background/record-replay/types';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{ node: NodeBase }>();
 

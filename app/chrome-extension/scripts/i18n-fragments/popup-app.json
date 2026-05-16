@@ -1,0 +1,83 @@
+{
+  "popup_quickToolsTitle": {
+    "en": "Quick Tools",
+    "zh": "快捷工具",
+    "desc": "Popup quick tools section title"
+  },
+  "popup_recordingComingSoon": {
+    "en": "Recording feature in development",
+    "zh": "录制功能开发中",
+    "desc": "Tooltip for not-yet-available recording buttons"
+  },
+  "popup_enablePageEditTooltip": {
+    "en": "Enable page edit mode",
+    "zh": "开启页面编辑模式",
+    "desc": "Tooltip for web editor toggle button"
+  },
+  "popup_enableElementMarkerTooltip": {
+    "en": "Enable element annotation",
+    "zh": "开启元素标注",
+    "desc": "Tooltip for element marker toggle button"
+  },
+  "popup_managementTitle": {
+    "en": "Management",
+    "zh": "管理入口",
+    "desc": "Popup management entries section title"
+  },
+  "popup_agentTitle": {
+    "en": "Smart Assistant",
+    "zh": "智能助手",
+    "desc": "Agent sidepanel entry title"
+  },
+  "popup_agentDesc": {
+    "en": "AI agent chat & tasks",
+    "zh": "AI Agent 对话与任务",
+    "desc": "Agent sidepanel entry description"
+  },
+  "popup_workflowTitle": {
+    "en": "Workflow Management",
+    "zh": "工作流管理",
+    "desc": "Workflow entry title"
+  },
+  "popup_workflowDesc": {
+    "en": "Record & replay automation flows",
+    "zh": "录制与回放自动化流程",
+    "desc": "Workflow entry description"
+  },
+  "popup_elementMarkerTitle": {
+    "en": "Element Annotation Management",
+    "zh": "元素标注管理",
+    "desc": "Element marker management entry title"
+  },
+  "popup_elementMarkerDesc": {
+    "en": "Manage page element annotations",
+    "zh": "管理页面元素标注",
+    "desc": "Element marker management entry description"
+  },
+  "popup_localModelTitle": {
+    "en": "Local Model",
+    "zh": "本地模型",
+    "desc": "Local model page entry title"
+  },
+  "popup_localModelDesc": {
+    "en": "Semantic engine & model management",
+    "zh": "语义引擎与模型管理",
+    "desc": "Local model page entry description"
+  },
+  "popup_comingSoonToast": {
+    "en": "$FEATURE$ feature is in development, stay tuned",
+    "zh": "$FEATURE$ 功能开发中，敬请期待",
+    "desc": "Coming-soon toast text",
+    "placeholder": "FEATURE"
+  },
+  "popup_featureRecordReplay": {
+    "en": "Record & Replay",
+    "zh": "录制回放",
+    "desc": "Feature name shown in coming-soon toast"
+  },
+  "popup_unknownError": {
+    "en": "Unknown error",
+    "zh": "未知错误",
+    "desc": "Generic fallback error message"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "popup_saveButton": { "en": "Save", "zh": "保存", "desc": "Generic save button" },
+  "popup_deleteButton": { "en": "Delete", "zh": "删除", "desc": "Generic delete button" },
+  "popup_backButton": { "en": "Back", "zh": "返回", "desc": "Back button label" },
+  "popup_backToHome": {
+    "en": "Back to home",
+    "zh": "返回首页",
+    "desc": "Tooltip for back-to-home button"
+  },
+  "popup_localModelTitle": {
+    "en": "Local Model",
+    "zh": "本地模型",
+    "desc": "Local model page title"
+  },
+  "popup_scheduleTitle": {
+    "en": "Scheduled Execution",
+    "zh": "定时执行",
+    "desc": "Schedule dialog title"
+  },
+  "popup_scheduleEnableLabel": {
+    "en": "Enable",
+    "zh": "启用",
+    "desc": "Schedule dialog enable row label"
+  },
+  "popup_scheduleEnableTimer": {
+    "en": "Enable schedule",
+    "zh": "启用定时",
+    "desc": "Schedule dialog enable-timer checkbox label"
+  },
+  "popup_scheduleTypeLabel": {
+    "en": "Type",
+    "zh": "类型",
+    "desc": "Schedule dialog type row label"
+  },
+  "popup_scheduleTypeInterval": {
+    "en": "Every N minutes",
+    "zh": "每隔 N 分钟",
+    "desc": "Schedule type option: interval"
+  },
+  "popup_scheduleTypeDaily": {
+    "en": "Daily at a fixed time",
+    "zh": "每天固定时间",
+    "desc": "Schedule type option: daily"
+  },
+  "popup_scheduleTypeOnce": {
+    "en": "Run once only",
+    "zh": "只执行一次",
+    "desc": "Schedule type option: once"
+  },
+  "popup_scheduleIntervalLabel": {
+    "en": "Interval (minutes)",
+    "zh": "间隔(分钟)",
+    "desc": "Schedule interval input label"
+  },
+  "popup_scheduleDailyTimeLabel": {
+    "en": "Time (HH:mm)",
+    "zh": "时间(HH:mm)",
+    "desc": "Schedule daily time input label"
+  },
+  "popup_scheduleDailyTimePlaceholder": {
+    "en": "e.g. 09:30",
+    "zh": "例如 09:30",
+    "desc": "Schedule daily time input placeholder"
+  },
+  "popup_scheduleOnceTimeLabel": {
+    "en": "Time (ISO)",
+    "zh": "时间(ISO)",
+    "desc": "Schedule one-time input label"
+  },
+  "popup_scheduleOnceTimePlaceholder": {
+    "en": "e.g. 2025-10-05T10:00:00",
+    "zh": "例如 2025-10-05T10:00:00",
+    "desc": "Schedule one-time input placeholder"
+  },
+  "popup_scheduleArgsLabel": {
+    "en": "Arguments (JSON)",
+    "zh": "参数(JSON)",
+    "desc": "Schedule arguments input label"
+  },
+  "popup_scheduleExistingTitle": {
+    "en": "Existing Schedules",
+    "zh": "已有计划",
+    "desc": "Existing schedules section title"
+  },
+  "popup_scheduleDescInterval": {
+    "en": "Every $MINUTES$ minutes",
+    "zh": "每 $MINUTES$ 分钟",
+    "desc": "Schedule summary for interval type",
+    "placeholders": ["MINUTES"]
+  },
+  "popup_scheduleDescDaily": {
+    "en": "Daily at $TIME$",
+    "zh": "每天 $TIME$",
+    "desc": "Schedule summary for daily type",
+    "placeholders": ["TIME"]
+  },
+  "popup_scheduleDescOnce": {
+    "en": "Once at $TIME$",
+    "zh": "一次 $TIME$",
+    "desc": "Schedule summary for one-time type",
+    "placeholders": ["TIME"]
+  },
+  "popup_elementMarkerTitle": {
+    "en": "Element Annotation Management",
+    "zh": "元素标注管理",
+    "desc": "Element marker management section title"
+  },
+  "popup_markerCurrentPage": {
+    "en": "Current page",
+    "zh": "当前页面",
+    "desc": "Element marker current page label"
+  },
+  "popup_markerMarkedElements": {
+    "en": "Annotated elements",
+    "zh": "已标注元素",
+    "desc": "Element marker annotated-count label"
+  },
+  "popup_markerAddTitle": {
+    "en": "Add annotation",
+    "zh": "新增标注",
+    "desc": "Element marker add-annotation section title"
+  },
+  "popup_markerNamePlaceholder": {
+    "en": "Name, e.g. Login button",
+    "zh": "名称，如 登录按钮",
+    "desc": "Element marker name input placeholder"
+  },
+  "popup_markerMatchPrefix": {
+    "en": "Path prefix",
+    "zh": "路径前缀",
+    "desc": "Element marker match type: path prefix"
+  },
+  "popup_markerMatchExact": {
+    "en": "Exact match",
+    "zh": "精确匹配",
+    "desc": "Element marker match type: exact"
+  },
+  "popup_markerMatchHost": {
+    "en": "Domain",
+    "zh": "域名",
+    "desc": "Element marker match type: host"
+  },
+  "popup_markerSelectorPlaceholder": {
+    "en": "CSS selector",
+    "zh": "CSS 选择器",
+    "desc": "Element marker selector input placeholder"
+  },
+  "popup_markerClearButton": {
+    "en": "Clear",
+    "zh": "清空",
+    "desc": "Element marker form clear button"
+  },
+  "popup_markerValidateButton": {
+    "en": "Validate",
+    "zh": "验证",
+    "desc": "Element marker validate button"
+  },
+  "popup_markerEditButton": { "en": "Edit", "zh": "编辑", "desc": "Element marker edit button" }
+}

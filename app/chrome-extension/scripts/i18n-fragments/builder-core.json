@@ -1,0 +1,250 @@
+{
+  "bld_deleteEdge": {
+    "en": "Delete edge",
+    "zh": "删除边",
+    "desc": "Edge property panel delete button tooltip"
+  },
+  "bld_noEdgeSelected": {
+    "en": "No edge selected",
+    "zh": "未选择边",
+    "desc": "Edge property panel empty state"
+  },
+  "bld_kveVariableName": {
+    "en": "Variable name",
+    "zh": "变量名",
+    "desc": "Key-value editor variable name input placeholder"
+  },
+  "bld_kveResultPath": {
+    "en": "Result path (e.g. data.items[0].id)",
+    "zh": "结果路径（如 data.items[0].id）",
+    "desc": "Key-value editor result path input placeholder"
+  },
+  "bld_kveDelete": { "en": "Del", "zh": "删", "desc": "Key-value editor delete row button" },
+  "bld_kveAddMapping": {
+    "en": "Add mapping",
+    "zh": "添加映射",
+    "desc": "Key-value editor add mapping button"
+  },
+  "bld_ifCaseLabel": {
+    "en": "Case $INDEX$",
+    "zh": "条件$INDEX$",
+    "desc": "If-node branch case label fallback",
+    "placeholders": ["INDEX"]
+  },
+  "bld_nodeTypeTrigger": { "en": "Trigger", "zh": "触发器", "desc": "Node type label: trigger" },
+  "bld_nodeTypeClick": { "en": "Click", "zh": "点击", "desc": "Node type label: click" },
+  "bld_nodeTypeFill": { "en": "Fill", "zh": "填充", "desc": "Node type label: fill" },
+  "bld_nodeTypeNavigate": { "en": "Navigate", "zh": "导航", "desc": "Node type label: navigate" },
+  "bld_nodeTypeWait": { "en": "Wait", "zh": "等待", "desc": "Node type label: wait" },
+  "bld_nodeTypeExtract": { "en": "Extract", "zh": "提取", "desc": "Node type label: extract" },
+  "bld_nodeTypeScript": { "en": "Script", "zh": "脚本", "desc": "Node type label: script" },
+  "bld_nodeTypeIf": { "en": "Condition", "zh": "条件", "desc": "Node type label: if/condition" },
+  "bld_nodeTypeForeach": { "en": "Loop", "zh": "循环", "desc": "Node type label: foreach loop" },
+  "bld_nodeTypeAssert": { "en": "Assert", "zh": "断言", "desc": "Node type label: assert" },
+  "bld_nodeTypeKey": { "en": "Keyboard", "zh": "键盘", "desc": "Node type label: keyboard" },
+  "bld_nodeTypeDrag": { "en": "Drag", "zh": "拖拽", "desc": "Node type label: drag" },
+  "bld_nodeTypeDblclick": {
+    "en": "Double click",
+    "zh": "双击",
+    "desc": "Node type label: double click"
+  },
+  "bld_nodeTypeOpenTab": {
+    "en": "Open tab",
+    "zh": "打开标签",
+    "desc": "Node type label: open tab"
+  },
+  "bld_nodeTypeSwitchTab": {
+    "en": "Switch tab",
+    "zh": "切换标签",
+    "desc": "Node type label: switch tab"
+  },
+  "bld_nodeTypeCloseTab": {
+    "en": "Close tab",
+    "zh": "关闭标签",
+    "desc": "Node type label: close tab"
+  },
+  "bld_nodeTypeDelay": { "en": "Delay", "zh": "延迟", "desc": "Node type label: delay" },
+  "bld_nodeTypeScroll": { "en": "Scroll", "zh": "滚动", "desc": "Node type label: scroll" },
+  "bld_nodeTypeWhile": { "en": "Loop", "zh": "循环", "desc": "Node type label: while loop" },
+  "bld_valMissingTargetSelector": {
+    "en": "Missing target selector candidate",
+    "zh": "缺少目标选择器候选",
+    "desc": "Node validation error: no target selector"
+  },
+  "bld_valMissingInputValue": {
+    "en": "Missing input value",
+    "zh": "缺少输入值",
+    "desc": "Node validation error: fill node missing value"
+  },
+  "bld_valMissingWaitCondition": {
+    "en": "Missing wait condition",
+    "zh": "缺少等待条件",
+    "desc": "Node validation error: wait condition"
+  },
+  "bld_valMissingAssertCondition": {
+    "en": "Missing assertion condition",
+    "zh": "缺少断言条件",
+    "desc": "Node validation error: assert condition"
+  },
+  "bld_valMissingUrl": {
+    "en": "Missing URL",
+    "zh": "缺少 URL",
+    "desc": "Node validation error: navigate URL"
+  },
+  "bld_valHttpMissingUrl": {
+    "en": "HTTP: missing URL",
+    "zh": "HTTP: 缺少 URL",
+    "desc": "Node validation error: HTTP URL"
+  },
+  "bld_valAssignInvalidPath": {
+    "en": "Assign: invalid path $PATH$",
+    "zh": "Assign: 路径非法 $PATH$",
+    "desc": "Node validation error: invalid assign path",
+    "placeholders": ["PATH"]
+  },
+  "bld_valExtractMissingSaveAs": {
+    "en": "Extract: a save variable name is required",
+    "zh": "Extract: 需填写保存变量名",
+    "desc": "Node validation error: extract saveAs"
+  },
+  "bld_valExtractMissingSelectorOrJs": {
+    "en": "Extract: a selector or js is required",
+    "zh": "Extract: 需提供 selector 或 js",
+    "desc": "Node validation error: extract selector or js"
+  },
+  "bld_valSwitchTabMissingTarget": {
+    "en": "SwitchTab: a tabId or URL/title match is required",
+    "zh": "SwitchTab: 需提供 tabId 或 URL/标题包含",
+    "desc": "Node validation error: switch tab target"
+  },
+  "bld_valMissingEventType": {
+    "en": "An event type is required",
+    "zh": "需提供事件类型",
+    "desc": "Node validation error: trigger event type"
+  },
+  "bld_valNeedAtLeastOneBranch": {
+    "en": "At least one condition branch is required",
+    "zh": "需添加至少一个条件分支",
+    "desc": "Node validation error: if branches"
+  },
+  "bld_valBranchMissingExpr": {
+    "en": "Branch $INDEX$: a condition expression is required",
+    "zh": "分支$INDEX$: 需填写条件表达式",
+    "desc": "Node validation error: if branch expr",
+    "placeholders": ["INDEX"]
+  },
+  "bld_valMissingAttributeName": {
+    "en": "An attribute name is required",
+    "zh": "需提供属性名",
+    "desc": "Node validation error: set attribute name"
+  },
+  "bld_valMissingElementSelector": {
+    "en": "An element selector is required",
+    "zh": "需提供元素选择器",
+    "desc": "Node validation error: loop elements selector"
+  },
+  "bld_valMissingSubflowId": {
+    "en": "A subflow ID is required",
+    "zh": "需提供子流 ID",
+    "desc": "Node validation error: loop elements subflow id"
+  },
+  "bld_valMissingFlowToExecute": {
+    "en": "Select a workflow to execute",
+    "zh": "需选择要执行的工作流",
+    "desc": "Node validation error: execute flow id"
+  },
+  "bld_valScriptMissingCode": {
+    "en": "Script: save/mapping configured but code is missing",
+    "zh": "Script: 配置了保存/映射但缺少代码",
+    "desc": "Node validation error: script code"
+  },
+  "bld_noSelectorConfigured": {
+    "en": "No selector configured",
+    "zh": "未配置选择器",
+    "desc": "Node subtitle when click/fill has no selector"
+  },
+  "bld_ifBranchCount": {
+    "en": "if/else branches $COUNT$",
+    "zh": "if/else 分支数 $COUNT$",
+    "desc": "If node subtitle showing branch count",
+    "placeholders": ["COUNT"]
+  },
+  "bld_cannotConnectToSelf": {
+    "en": "Cannot connect a node to itself",
+    "zh": "不能连接到自身",
+    "desc": "Toast when connecting a node to itself"
+  },
+  "bld_maxInboundEdges": {
+    "en": "This node allows at most $MAX$ inbound edges",
+    "zh": "该节点最多允许 $MAX$ 条入边",
+    "desc": "Toast for max inbound edges",
+    "placeholders": ["MAX"]
+  },
+  "bld_maxOutboundEdges": {
+    "en": "This node allows at most $MAX$ outbound edges",
+    "zh": "该节点最多允许 $MAX$ 条出边",
+    "desc": "Toast for max outbound edges",
+    "placeholders": ["MAX"]
+  },
+  "bld_elkLayoutUnavailable": {
+    "en": "ELK auto-layout unavailable, used fallback layout",
+    "zh": "ELK 自动布局不可用，已使用备用布局",
+    "desc": "Toast when ELK auto-layout fails"
+  },
+  "bld_nodeProperties": {
+    "en": "Node properties",
+    "zh": "节点属性",
+    "desc": "Property panel header title"
+  },
+  "bld_deleteNode": {
+    "en": "Delete node",
+    "zh": "删除节点",
+    "desc": "Property panel delete node button tooltip"
+  },
+  "bld_nodeName": { "en": "Node name", "zh": "节点名称", "desc": "Property panel node name label" },
+  "bld_nodeNamePlaceholder": {
+    "en": "Enter node name",
+    "zh": "输入节点名称",
+    "desc": "Property panel node name input placeholder"
+  },
+  "bld_generalSettings": {
+    "en": "General settings",
+    "zh": "通用设置",
+    "desc": "Property panel general settings section title"
+  },
+  "bld_timeoutMs": {
+    "en": "Timeout (ms)",
+    "zh": "超时 (ms)",
+    "desc": "Property panel timeout field label"
+  },
+  "bld_timeoutPlaceholder": {
+    "en": "Uses global timeout by default",
+    "zh": "默认使用全局超时",
+    "desc": "Property panel timeout input placeholder"
+  },
+  "bld_screenshotOnFail": {
+    "en": "Screenshot on failure",
+    "zh": "失败时截图",
+    "desc": "Property panel screenshot-on-fail checkbox label"
+  },
+  "bld_configError": {
+    "en": "Configuration error",
+    "zh": "配置错误",
+    "desc": "Property panel error box title"
+  },
+  "bld_emptySelectNode": {
+    "en": "Select a node",
+    "zh": "选择一个节点",
+    "desc": "Property panel empty state line 1"
+  },
+  "bld_emptyViewEditProps": {
+    "en": "to view and edit properties",
+    "zh": "查看和编辑属性",
+    "desc": "Property panel empty state line 2"
+  },
+  "bld_promptNewSubflowId": {
+    "en": "Enter new subflow ID",
+    "zh": "请输入新子流ID",
+    "desc": "Prompt text when creating a subflow"
+  }
+}

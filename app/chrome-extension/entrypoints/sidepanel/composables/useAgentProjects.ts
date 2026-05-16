@@ -4,6 +4,7 @@
  */
 import { ref, computed, watch } from 'vue';
 import type { AgentProject, AgentStoredMessage } from 'chrome-mcp-shared';
+import { getMessage } from '@/utils/i18n';
 
 const STORAGE_KEY_SELECTED_PROJECT = 'agent-selected-project-id';
 
@@ -198,9 +199,7 @@ export function useAgentProjects(options: UseAgentProjectsOptions) {
       // Step 2: If directory doesn't exist, ask user for confirmation
       let allowCreate = false;
       if (validation.needsCreation) {
-        const confirmed = confirm(
-          `目录 "${validation.absolute}" 不存在，是否创建？\n\nThe directory "${validation.absolute}" does not exist. Create it?`,
-        );
+        const confirmed = confirm(getMessage('side_confirmCreateDir', [validation.absolute]));
         if (!confirmed) {
           return null;
         }
@@ -425,10 +424,7 @@ export function useAgentProjects(options: UseAgentProjectsOptions) {
       if (existingProject) {
         // Project already exists - select it instead of creating a new one
         const shouldSwitch = confirm(
-          `目录 "${validation.absolute}" 已存在对应的项目：${existingProject.name}\n\n` +
-            `是否切换到该项目？\n\n` +
-            `A project already exists for "${validation.absolute}": ${existingProject.name}\n` +
-            `Switch to that project?`,
+          getMessage('side_confirmSwitchProject', [validation.absolute, existingProject.name]),
         );
         if (shouldSwitch) {
           selectedProjectId.value = existingProject.id;
@@ -443,9 +439,7 @@ export function useAgentProjects(options: UseAgentProjectsOptions) {
       // If directory doesn't exist, ask user for confirmation
       let allowCreate = false;
       if (validation.needsCreation) {
-        const confirmed = confirm(
-          `目录 "${validation.absolute}" 不存在，是否创建？\n\nThe directory "${validation.absolute}" does not exist. Create it?`,
-        );
+        const confirmed = confirm(getMessage('side_confirmCreateDir', [validation.absolute]));
         if (!confirmed) {
           return null;
         }

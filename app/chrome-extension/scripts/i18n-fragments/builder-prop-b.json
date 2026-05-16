@@ -1,0 +1,568 @@
+{
+  "prop_key_keySequence": {
+    "en": "Key Sequence",
+    "zh": "按键序列",
+    "desc": "Key node: key sequence field label"
+  },
+  "prop_key_keysPlaceholder": {
+    "en": "e.g. Backspace Enter or cmd+a",
+    "zh": "如 Backspace Enter 或 cmd+a",
+    "desc": "Key node: key sequence input placeholder"
+  },
+
+  "prop_loop_elementSelector": {
+    "en": "Element Selector",
+    "zh": "元素选择器",
+    "desc": "Loop elements: element selector label"
+  },
+  "prop_loop_cssSelector": {
+    "en": "CSS selector",
+    "zh": "CSS 选择器",
+    "desc": "Loop elements: selector placeholder"
+  },
+  "prop_loop_listVarName": {
+    "en": "List Variable Name",
+    "zh": "列表变量名",
+    "desc": "Loop elements: list variable name label"
+  },
+  "prop_loop_defaultElements": {
+    "en": "Default elements",
+    "zh": "默认 elements",
+    "desc": "Loop elements: list var placeholder"
+  },
+  "prop_loop_itemVarName": {
+    "en": "Item Variable Name",
+    "zh": "循环项变量名",
+    "desc": "Loop elements: item variable name label"
+  },
+  "prop_loop_defaultItem": {
+    "en": "Default item",
+    "zh": "默认 item",
+    "desc": "Loop elements: item var placeholder"
+  },
+  "prop_loop_subflowId": {
+    "en": "Subflow ID",
+    "zh": "子流 ID",
+    "desc": "Loop elements: subflow ID label"
+  },
+  "prop_loop_subflowPlaceholder": {
+    "en": "Select or create a subflow",
+    "zh": "选择或新建子流",
+    "desc": "Loop elements: subflow ID placeholder"
+  },
+  "prop_loop_newSubflow": {
+    "en": "New Subflow",
+    "zh": "新建子流",
+    "desc": "Loop elements: create subflow button"
+  },
+  "prop_loop_promptSubflowId": {
+    "en": "Enter new subflow ID",
+    "zh": "请输入新子流ID",
+    "desc": "Loop elements: prompt for new subflow ID"
+  },
+
+  "prop_navigate_urlLabel": {
+    "en": "URL",
+    "zh": "URL 地址",
+    "desc": "Navigate node: URL field label"
+  },
+
+  "prop_openTab_urlLabel": {
+    "en": "URL (optional)",
+    "zh": "URL 地址（可选）",
+    "desc": "Open tab: URL field label"
+  },
+  "prop_openTab_newWindow": {
+    "en": "New Window",
+    "zh": "新窗口",
+    "desc": "Open tab: new window checkbox"
+  },
+
+  "prop_screenshot_selectorLabel": {
+    "en": "Element Selector (optional)",
+    "zh": "元素选择器（可选）",
+    "desc": "Screenshot: selector label"
+  },
+  "prop_screenshot_selectorPlaceholder": {
+    "en": "Empty captures viewport or full page",
+    "zh": "为空则截取可视区或全页",
+    "desc": "Screenshot: selector placeholder"
+  },
+  "prop_screenshot_fullPage": {
+    "en": "Full Page Screenshot",
+    "zh": "全页截图",
+    "desc": "Screenshot: full page checkbox"
+  },
+  "prop_screenshot_saveAs": {
+    "en": "Save as Variable",
+    "zh": "保存为变量",
+    "desc": "Screenshot: save as variable label"
+  },
+  "prop_screenshot_saveAsPlaceholder": {
+    "en": "Variable name, e.g. shot",
+    "zh": "变量名，例如 shot",
+    "desc": "Screenshot: save as variable placeholder"
+  },
+
+  "prop_script_code": { "en": "Code", "zh": "代码", "desc": "Script node: code label" },
+  "prop_script_world": {
+    "en": "Execution Environment",
+    "zh": "执行环境",
+    "desc": "Script node: execution world label"
+  },
+  "prop_script_when": {
+    "en": "Execution Timing",
+    "zh": "执行时机",
+    "desc": "Script node: execution timing label"
+  },
+  "prop_script_saveAs": {
+    "en": "Save as Variable (optional)",
+    "zh": "保存为变量（可选）",
+    "desc": "Script node: save as variable label"
+  },
+  "prop_script_varName": {
+    "en": "Variable name",
+    "zh": "变量名",
+    "desc": "Script node: variable name placeholder"
+  },
+  "prop_script_assign": {
+    "en": "Result Field Mapping",
+    "zh": "结果字段映射",
+    "desc": "Script node: result field mapping label"
+  },
+
+  "prop_scroll_mode": { "en": "Mode", "zh": "模式", "desc": "Scroll node: mode label" },
+  "prop_scroll_modeElement": {
+    "en": "Scroll to Element",
+    "zh": "滚动到元素",
+    "desc": "Scroll mode: element"
+  },
+  "prop_scroll_modeOffset": {
+    "en": "Window Offset",
+    "zh": "窗口偏移",
+    "desc": "Scroll mode: window offset"
+  },
+  "prop_scroll_modeContainer": {
+    "en": "Container Offset",
+    "zh": "容器偏移",
+    "desc": "Scroll mode: container offset"
+  },
+  "prop_scroll_targetElement": {
+    "en": "Target Element",
+    "zh": "目标元素",
+    "desc": "Scroll node: target element selector title"
+  },
+  "prop_scroll_offsetX": {
+    "en": "Offset X",
+    "zh": "偏移 X",
+    "desc": "Scroll node: offset X label"
+  },
+  "prop_scroll_offsetY": {
+    "en": "Offset Y",
+    "zh": "偏移 Y",
+    "desc": "Scroll node: offset Y label"
+  },
+  "prop_scroll_containerSelector": {
+    "en": "Container Selector",
+    "zh": "容器选择器",
+    "desc": "Scroll node: container selector title"
+  },
+  "prop_scroll_containerHint": {
+    "en": "Container must support scrollTo(top,left)",
+    "zh": "容器需支持 scrollTo(top,left)",
+    "desc": "Scroll node: container hint"
+  },
+
+  "prop_setAttr_name": {
+    "en": "Attribute Name",
+    "zh": "属性名",
+    "desc": "Set attribute: name label"
+  },
+  "prop_setAttr_namePlaceholder": {
+    "en": "e.g. value/src/disabled",
+    "zh": "如 value/src/disabled 等",
+    "desc": "Set attribute: name placeholder"
+  },
+  "prop_setAttr_value": {
+    "en": "Attribute Value (leave empty and check remove to delete)",
+    "zh": "属性值（留空并勾选删除则移除）",
+    "desc": "Set attribute: value label"
+  },
+  "prop_setAttr_valuePlaceholder": {
+    "en": "Attribute value",
+    "zh": "属性值",
+    "desc": "Set attribute: value placeholder"
+  },
+  "prop_setAttr_remove": {
+    "en": "Remove Attribute",
+    "zh": "删除属性",
+    "desc": "Set attribute: remove checkbox"
+  },
+
+  "prop_switchFrame_urlContainsLabel": {
+    "en": "Match by URL contains (priority)",
+    "zh": "按 URL 包含匹配（优先）",
+    "desc": "Switch frame: URL contains label"
+  },
+  "prop_switchFrame_urlContainsPlaceholder": {
+    "en": "String contained in frame URL",
+    "zh": "frame URL 包含的字符串",
+    "desc": "Switch frame: URL contains placeholder"
+  },
+  "prop_switchFrame_indexLabel": {
+    "en": "Match by index (from 0, child frames only)",
+    "zh": "按索引匹配（从 0 起，仅子 frame）",
+    "desc": "Switch frame: index label"
+  },
+  "prop_switchFrame_indexPlaceholder": {
+    "en": "Index number",
+    "zh": "索引数字",
+    "desc": "Switch frame: index placeholder"
+  },
+  "prop_switchFrame_hint": {
+    "en": "Same-origin/injectable frames only; empty returns to top page",
+    "zh": "同源/可注入 frame 可用；留空则回到顶级页面",
+    "desc": "Switch frame: hint"
+  },
+
+  "prop_switchTab_tabIdLabel": {
+    "en": "Tab ID (optional)",
+    "zh": "Tab ID（可选）",
+    "desc": "Switch tab: tab ID label"
+  },
+  "prop_switchTab_numberPlaceholder": {
+    "en": "Number",
+    "zh": "数字",
+    "desc": "Switch tab: numeric placeholder"
+  },
+  "prop_switchTab_urlContainsLabel": {
+    "en": "URL Contains (optional)",
+    "zh": "URL 包含（可选）",
+    "desc": "Switch tab: URL contains label"
+  },
+  "prop_switchTab_substringPlaceholder": {
+    "en": "Substring match",
+    "zh": "子串匹配",
+    "desc": "Switch tab: substring placeholder"
+  },
+  "prop_switchTab_titleContainsLabel": {
+    "en": "Title Contains (optional)",
+    "zh": "标题包含（可选）",
+    "desc": "Switch tab: title contains label"
+  },
+  "prop_switchTab_needOne": {
+    "en": "Provide tabId or URL/title contains",
+    "zh": "需提供 tabId 或 URL/标题包含",
+    "desc": "Switch tab: validation message"
+  },
+
+  "prop_trigger_enable": {
+    "en": "Enable Trigger",
+    "zh": "启用触发器",
+    "desc": "Trigger: enable checkbox"
+  },
+  "prop_trigger_descLabel": {
+    "en": "Description (optional)",
+    "zh": "描述（可选）",
+    "desc": "Trigger: description label"
+  },
+  "prop_trigger_descPlaceholder": {
+    "en": "Describe the purpose of this trigger",
+    "zh": "说明此触发器的用途",
+    "desc": "Trigger: description placeholder"
+  },
+  "prop_trigger_modeTitle": {
+    "en": "Trigger Mode",
+    "zh": "触发方式",
+    "desc": "Trigger: mode section title"
+  },
+  "prop_trigger_modeManual": { "en": "Manual", "zh": "手动", "desc": "Trigger mode: manual" },
+  "prop_trigger_modeUrl": {
+    "en": "Visit URL",
+    "zh": "访问 URL",
+    "desc": "Trigger mode: visit URL"
+  },
+  "prop_trigger_modeContextMenu": {
+    "en": "Context Menu",
+    "zh": "右键菜单",
+    "desc": "Trigger mode: context menu"
+  },
+  "prop_trigger_modeCommand": {
+    "en": "Shortcut",
+    "zh": "快捷键",
+    "desc": "Trigger mode: keyboard shortcut"
+  },
+  "prop_trigger_modeDom": {
+    "en": "DOM Change",
+    "zh": "DOM 变化",
+    "desc": "Trigger mode: DOM change"
+  },
+  "prop_trigger_modeSchedule": { "en": "Schedule", "zh": "定时", "desc": "Trigger mode: schedule" },
+  "prop_trigger_urlMatchTitle": {
+    "en": "Visit URL Match",
+    "zh": "访问 URL 匹配",
+    "desc": "Trigger: URL match section title"
+  },
+  "prop_trigger_urlKindUrl": {
+    "en": "URL Prefix",
+    "zh": "前缀 URL",
+    "desc": "Trigger URL rule kind: URL prefix"
+  },
+  "prop_trigger_urlKindDomain": {
+    "en": "Domain Contains",
+    "zh": "域名包含",
+    "desc": "Trigger URL rule kind: domain contains"
+  },
+  "prop_trigger_urlKindPath": {
+    "en": "Path Prefix",
+    "zh": "路径前缀",
+    "desc": "Trigger URL rule kind: path prefix"
+  },
+  "prop_trigger_urlRulePlaceholder": {
+    "en": "e.g. https://example.com/app",
+    "zh": "例如 https://example.com/app",
+    "desc": "Trigger: URL rule value placeholder"
+  },
+  "prop_trigger_addRule": {
+    "en": "+ Add Match",
+    "zh": "+ 添加匹配",
+    "desc": "Trigger: add URL rule button"
+  },
+  "prop_trigger_contextMenuTitle": {
+    "en": "Context Menu",
+    "zh": "右键菜单",
+    "desc": "Trigger: context menu section title"
+  },
+  "prop_trigger_menuTitleLabel": {
+    "en": "Title",
+    "zh": "标题",
+    "desc": "Trigger: context menu title label"
+  },
+  "prop_trigger_menuTitlePlaceholder": {
+    "en": "Menu title",
+    "zh": "菜单标题",
+    "desc": "Trigger: context menu title placeholder"
+  },
+  "prop_trigger_menuScope": {
+    "en": "Scope",
+    "zh": "作用范围",
+    "desc": "Trigger: context menu scope label"
+  },
+  "prop_trigger_commandTitle": {
+    "en": "Shortcut",
+    "zh": "快捷键",
+    "desc": "Trigger: command section title"
+  },
+  "prop_trigger_commandKeyLabel": {
+    "en": "Command Key (must be declared in manifest commands beforehand)",
+    "zh": "命令键（需预先在 manifest commands 中声明）",
+    "desc": "Trigger: command key label"
+  },
+  "prop_trigger_commandKeyPlaceholder": {
+    "en": "e.g. run_quick_trigger_1",
+    "zh": "例如 run_quick_trigger_1",
+    "desc": "Trigger: command key placeholder"
+  },
+  "prop_trigger_commandHint": {
+    "en": "Note: Chrome extension shortcuts must be statically declared in the manifest and cannot be added dynamically at runtime.",
+    "zh": "提示：Chrome 扩展快捷键需要在 manifest 里固定声明，无法运行时动态添加。",
+    "desc": "Trigger: command hint"
+  },
+  "prop_trigger_domTitle": {
+    "en": "DOM Change",
+    "zh": "DOM 变化",
+    "desc": "Trigger: DOM section title"
+  },
+  "prop_trigger_domSelector": {
+    "en": "Selector",
+    "zh": "选择器",
+    "desc": "Trigger: DOM selector label"
+  },
+  "prop_trigger_domAppear": {
+    "en": "Trigger on appear",
+    "zh": "出现时触发",
+    "desc": "Trigger: DOM appear checkbox"
+  },
+  "prop_trigger_domOnce": {
+    "en": "Trigger only once",
+    "zh": "仅触发一次",
+    "desc": "Trigger: DOM once checkbox"
+  },
+  "prop_trigger_domDebounce": {
+    "en": "Debounce (ms)",
+    "zh": "去抖(ms)",
+    "desc": "Trigger: DOM debounce label"
+  },
+  "prop_trigger_scheduleTitle": {
+    "en": "Schedule",
+    "zh": "定时",
+    "desc": "Trigger: schedule section title"
+  },
+  "prop_trigger_scheduleInterval": {
+    "en": "Interval (minutes)",
+    "zh": "间隔(分钟)",
+    "desc": "Trigger schedule type: interval"
+  },
+  "prop_trigger_scheduleDaily": {
+    "en": "Daily (HH:mm)",
+    "zh": "每天(HH:mm)",
+    "desc": "Trigger schedule type: daily"
+  },
+  "prop_trigger_scheduleOnce": {
+    "en": "Once (ISO time)",
+    "zh": "一次(ISO时间)",
+    "desc": "Trigger schedule type: once"
+  },
+  "prop_trigger_scheduleWhenPlaceholder": {
+    "en": "5 or 09:00 or 2025-01-01T10:00:00",
+    "zh": "5 或 09:00 或 2025-01-01T10:00:00",
+    "desc": "Trigger: schedule when placeholder"
+  },
+  "prop_trigger_scheduleEnable": {
+    "en": "Enable",
+    "zh": "启用",
+    "desc": "Trigger: schedule enable checkbox"
+  },
+  "prop_trigger_addSchedule": {
+    "en": "+ Add Schedule",
+    "zh": "+ 添加定时",
+    "desc": "Trigger: add schedule button"
+  },
+  "prop_trigger_summary": {
+    "en": "Note: Triggers sync to the background trigger table (URL/context menu/shortcut/DOM) and scheduled tasks (interval/daily/once) when the workflow is saved.",
+    "zh": "说明： 触发器会在保存工作流时同步到后台触发表（URL/右键/快捷键/DOM）和计划任务（间隔/每天/一次）。",
+    "desc": "Trigger: summary note"
+  },
+  "prop_trigger_defaultMenuTitle": {
+    "en": "Run Workflow",
+    "zh": "运行工作流",
+    "desc": "Trigger: default context menu title"
+  },
+
+  "prop_triggerEvent_typeLabel": {
+    "en": "Event Type",
+    "zh": "事件类型",
+    "desc": "Trigger event: event type label"
+  },
+  "prop_triggerEvent_typePlaceholder": {
+    "en": "e.g. input/change/mouseover",
+    "zh": "如 input/change/mouseover",
+    "desc": "Trigger event: event type placeholder"
+  },
+  "prop_triggerEvent_bubbles": {
+    "en": "Bubbles",
+    "zh": "冒泡",
+    "desc": "Trigger event: bubbles checkbox"
+  },
+  "prop_triggerEvent_cancelable": {
+    "en": "Cancelable",
+    "zh": "可取消",
+    "desc": "Trigger event: cancelable checkbox"
+  },
+
+  "prop_wait_conditionLabel": {
+    "en": "Wait Condition (JSON)",
+    "zh": "等待条件 (JSON)",
+    "desc": "Wait node: condition label"
+  },
+
+  "prop_while_conditionLabel": {
+    "en": "Condition (JSON)",
+    "zh": "条件 (JSON)",
+    "desc": "While node: condition label"
+  },
+  "prop_while_subflowId": {
+    "en": "Subflow ID",
+    "zh": "子流 ID",
+    "desc": "While node: subflow ID label"
+  },
+  "prop_while_subflowPlaceholder": {
+    "en": "Select or create a subflow",
+    "zh": "选择或新建子流",
+    "desc": "While node: subflow ID placeholder"
+  },
+  "prop_while_newSubflow": {
+    "en": "New Subflow",
+    "zh": "新建子流",
+    "desc": "While node: create subflow button"
+  },
+  "prop_while_maxIterations": {
+    "en": "Max Iterations (optional)",
+    "zh": "最大迭代次数（可选）",
+    "desc": "While node: max iterations label"
+  },
+  "prop_while_promptSubflowId": {
+    "en": "Enter new subflow ID",
+    "zh": "请输入新子流ID",
+    "desc": "While node: prompt for new subflow ID"
+  },
+
+  "prop_selector_title": {
+    "en": "Selector",
+    "zh": "选择器",
+    "desc": "Selector editor: default section title"
+  },
+  "prop_selector_pickFromPage": {
+    "en": "Pick from Page",
+    "zh": "从页面选择",
+    "desc": "Selector editor: pick from page button"
+  },
+  "prop_selector_valuePlaceholder": {
+    "en": "Selector value",
+    "zh": "选择器值",
+    "desc": "Selector editor: value placeholder"
+  },
+  "prop_selector_addSelector": {
+    "en": "+ Add Selector",
+    "zh": "+ 添加选择器",
+    "desc": "Selector editor: add selector button"
+  },
+
+  "prop_fieldSelector_pickTitle": {
+    "en": "Pick from page",
+    "zh": "从页面拾取",
+    "desc": "Field selector widget: pick button tooltip"
+  },
+  "prop_fieldSelector_pick": {
+    "en": "Pick",
+    "zh": "拾取",
+    "desc": "Field selector widget: pick button label"
+  },
+  "prop_fieldSelector_help": {
+    "en": "Enter a CSS selector, or click \"Pick\" to select an element on the page",
+    "zh": "可输入 CSS 选择器，或点击“拾取”在页面中选择元素",
+    "desc": "Field selector widget: help text"
+  },
+  "prop_fieldSelector_errNoTab": {
+    "en": "Active tab not found",
+    "zh": "未找到活动页签",
+    "desc": "Field selector widget: no active tab error"
+  },
+  "prop_fieldSelector_errPickFailed": {
+    "en": "Pick failed",
+    "zh": "拾取失败",
+    "desc": "Field selector widget: pick failed error"
+  },
+  "prop_fieldSelector_errNoSelector": {
+    "en": "No valid selector generated, please enter manually",
+    "zh": "未生成有效选择器，请手动输入",
+    "desc": "Field selector widget: no selector error"
+  },
+
+  "prop_fieldExpr_parseError": {
+    "en": "Expression parse error",
+    "zh": "表达式解析错误",
+    "desc": "Field expression widget: parse error"
+  },
+
+  "prop_fieldKeySeq_help": {
+    "en": "Example: Backspace Enter or cmd+a",
+    "zh": "示例：Backspace Enter 或 cmd+a",
+    "desc": "Field key sequence widget: help text"
+  },
+  "prop_fieldKeySeq_placeholder": {
+    "en": "Backspace Enter or cmd+a",
+    "zh": "Backspace Enter 或 cmd+a",
+    "desc": "Field key sequence widget: input placeholder"
+  }
+}
