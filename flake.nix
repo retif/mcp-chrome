@@ -103,15 +103,17 @@
             version = "1.0.0";
             inherit src;
 
-            pnpmDeps = pkgs.pnpm_10.fetchDeps {
+            pnpmDeps = pkgs.fetchPnpmDeps {
               inherit (finalAttrs) pname version src;
+              pnpm = pkgs.pnpm_10; # lockfile is v9.0 (pnpm 10); not default pnpm_11
               fetcherVersion = 2;
               hash = "sha256-fBCfTzwp/MYabu9duz9FQK+HbSiyQWD8rzJhndFO+Xk=";
             };
 
             nativeBuildInputs = [
               pkgs.nodejs_22
-              pkgs.pnpm_10.configHook
+              pkgs.pnpm_10 # pnpmConfigHook runs `pnpm` from PATH — pin v10 here
+              pkgs.pnpmConfigHook
             ];
 
             # better-sqlite3 / sharp belong to the native-server workspace, not
@@ -162,8 +164,8 @@
         # Honors env overrides:
         #   TARGET   (default .#chrome-mcp-extension)
         #   OUT_LINK (default ./result-ext)
-        #   SUBS     (default https://cache.nixos.org — NCPS is down; set to
-        #             "" to use the system substituters once it recovers)
+        #   SUBS     (default empty = system substituters incl. NCPS; set to
+        #             https://cache.nixos.org only if NCPS is down again)
         apps.build = {
           type = "app";
           program = lib.getExe (
@@ -176,7 +178,7 @@
               text = ''
                 TARGET="''${TARGET:-.#chrome-mcp-extension}"
                 OUT_LINK="''${OUT_LINK:-result-ext}"
-                SUBS="''${SUBS-https://cache.nixos.org}"
+                SUBS="''${SUBS-}"
                 args=(build "$TARGET" --out-link "$OUT_LINK")
                 if [ -n "$SUBS" ]; then
                   args+=(--option substituters "$SUBS"

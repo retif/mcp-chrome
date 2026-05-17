@@ -1,5 +1,16 @@
-import { AutoTokenizer, env as TransformersEnv } from '@xenova/transformers';
 import type { Tensor as TransformersTensor, PreTrainedTokenizer } from '@xenova/transformers';
+
+// Lazily load transformers.js. A static value import here pulls the entire
+// ~44MB @xenova/transformers + onnxruntime-web graph into every entrypoint
+// that statically references this engine (background/offscreen/popup),
+// inflating each WXT/rollup pass by tens of minutes. The engine is only ever
+// initialized behind async/conditional paths, so deferring the import to
+// first use is behaviour-neutral and lets rollup code-split it into a lazy
+// chunk. Memoized so the module is fetched at most once.
+type TransformersModule = typeof import('@xenova/transformers');
+let _transformersPromise: Promise<TransformersModule> | null = null;
+const loadTransformers = (): Promise<TransformersModule> =>
+  (_transformersPromise ??= import('@xenova/transformers'));
 import LRUCache from './lru-cache';
 import { SIMDMathEngine } from './simd-math-engine';
 import { OffscreenManager } from './offscreen-manager';
@@ -1300,6 +1311,8 @@ export class SemanticSimilarityEngine {
         // Use direct Worker mode
         this._setupWorker();
 
+        const { AutoTokenizer, env: TransformersEnv } = await loadTransformers();
+
         TransformersEnv.allowRemoteModels = !this.config.useLocalFiles;
         TransformersEnv.allowLocalModels = this.config.useLocalFiles;
 
@@ -1453,6 +1466,8 @@ export class SemanticSimilarityEngine {
     // Use direct Worker mode
     reportProgress('initializing', 25, 'Setting up worker...');
     this._setupWorker();
+
+    const { AutoTokenizer, env: TransformersEnv } = await loadTransformers();
 
     TransformersEnv.allowRemoteModels = !this.config.useLocalFiles;
     TransformersEnv.allowLocalModels = this.config.useLocalFiles;
