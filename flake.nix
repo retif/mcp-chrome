@@ -163,62 +163,6 @@
                    len(m.get("content_scripts",[]))))
         '';
 
-        # take-5: build node_modules ONCE as a cached derivation. The
-        # surviving invariant (takes 1–4) is that per-build pnpmConfigHook
-        # materialization + first cold store-indirected resolution is the
-        # ~30–50× cost; every fast run reused a warm tree. Scope to
-        # package.json/lockfiles so this is reused across .vue/.ts edits.
-        pnpmSrc = lib.cleanSourceWith {
-          src = ./.;
-          filter =
-            path: type:
-            let
-              b = baseNameOf path;
-            in
-            type == "directory"
-            || b == "package.json"
-            || b == "pnpm-lock.yaml"
-            || b == "pnpm-workspace.yaml"
-            || b == ".npmrc";
-        };
-        pnpmDeps = pkgs.fetchPnpmDeps {
-          pname = "chrome-mcp";
-          version = "1.0.0";
-          src = pnpmSrc;
-          pnpm = pkgs.pnpm_10;
-          fetcherVersion = 2;
-          hash = "sha256-fBCfTzwp/MYabu9duz9FQK+HbSiyQWD8rzJhndFO+Xk=";
-        };
-        nodeModules = pkgs.stdenv.mkDerivation {
-          pname = "chrome-mcp-node-modules";
-          version = "1.0.0";
-          src = pnpmSrc;
-          inherit pnpmDeps;
-          nativeBuildInputs = [
-            pkgs.nodejs_22
-            pkgs.pnpm_10
-            pkgs.pnpmConfigHook
-          ];
-          # take-6 fix: flat, real, COPIED node_modules (no .pnpm symlink farm,
-          # no hardlink/symlink targets into the read-only /nix/store FOD
-          # store). Node module resolution then never realpath/lstats across
-          # /nix/store — the sole surviving suspected cause (factor B).
-          env = {
-            npm_config_node_linker = "hoisted";
-            npm_config_package_import_method = "copy";
-          };
-          pnpmInstallFlags = [ "--ignore-scripts" ];
-          buildPhase = "true";
-          installPhase = ''
-            runHook preInstall
-            mkdir -p $out
-            tar -cf $out/node_modules.tar \
-              $(find . -type d -name node_modules -not -path '*/node_modules/*' -printf '%P\n')
-            runHook postInstall
-          '';
-          dontFixup = true;
-        };
-
         mkExtension =
           {
             # base64 SPKI public key -> stable, path-independent extension ID.
@@ -246,33 +190,24 @@
             version = "1.0.0";
             inherit src;
 
-            # take-5: no pnpm at extension-build time — restore the pre-built,
-            # cached, pinned node_modules (built once by the `nodeModules`
-            # derivation). This removes the surviving slow invariant (per-build
-            # pnpmConfigHook materialization). pnpm_10 is still needed only for
-            # `pnpm --filter … exec wxt` (it uses the restored node_modules).
+            pnpmDeps = pkgs.fetchPnpmDeps {
+              inherit (finalAttrs) pname version src;
+              pnpm = pkgs.pnpm_10; # lockfile is v9.0 (pnpm 10)
+              fetcherVersion = 2;
+              hash = "sha256-fBCfTzwp/MYabu9duz9FQK+HbSiyQWD8rzJhndFO+Xk=";
+            };
+
             nativeBuildInputs = [
               pkgs.nodejs_22
-              pkgs.pnpm_10
+              pkgs.pnpm_10 # pnpmConfigHook runs `pnpm` from PATH — pin v10
+              pkgs.pnpmConfigHook
               pkgs.python3
               pkgs.unzip
-              pkgs.perl # take-3: strip the viteStaticCopy `watch` block
             ];
 
-            # take-3: `wxt.config.ts` enables `viteStaticCopy({ …, watch:{} })`
-            # — a chokidar file watcher over `workers/*` (32 MB onnx wasm) +
-            # globs, kept even for one-shot builds. In the Nix sandbox this is
-            # the prime suspect for the measured sys/FS-bound ~30–50×
-            # slowdown (layout-independent: take-2 ruled out symlinks). The
-            # watcher is pointless for a non-watch `wxt build`; strip it.
-            # (take-2's node_linker=hoisted reverted: refuted, no effect.)
-            postPatch = ''
-              perl -0777 -pi -e \
-                's{\n\s*//\s*Enable watch[^\n]*\n\s*watch:\s*\{.*?\}\s*as any,}{}s' \
-                app/chrome-extension/wxt.config.ts
-              grep -q 'watch:' app/chrome-extension/wxt.config.ts \
-                && { echo "postPatch: viteStaticCopy watch not stripped" >&2; exit 1; } || true
-            '';
+            # better-sqlite3 / sharp are native-server deps, not the
+            # extension; skip native postinstall. wxt prepare runs below.
+            pnpmInstallFlags = [ "--ignore-scripts" ];
 
             env = lib.optionalAttrs (chromeExtensionKey != null) {
               CHROME_EXTENSION_KEY = chromeExtensionKey;
@@ -283,11 +218,6 @@
               export HOME=$TMPDIR
               export NODE_ENV=production
               export MODE=production
-
-              # take-5: restore the pre-built cached node_modules (no pnpm
-              # install at build time) — one sequential untar vs per-build
-              # pnpmConfigHook store-materialization.
-              tar -xf ${nodeModules}/node_modules.tar -C .
 
               # from-source wasm the extension ships
               cp ${wasmSimd}/simd_math.js ${wasmSimd}/simd_math_bg.wasm \
@@ -327,17 +257,6 @@
 
             doCheck = false;
             dontFixup = true;
-
-            # take-4: the per-entrypoint orchestration is proven fast & bounded
-            # un-sandboxed (60 s / 0.2 GB) but ~30–50× slower inside Nix's
-            # chroot sandbox for reasons exhausted across takes 1–3 (NOT a
-            # build-config knob; raw sandbox FS syscalls measured fine). Run
-            # this derivation outside the chroot — inputs are still pinned
-            # (FOD pnpmDeps + flake inputs) so it remains reproducible by the
-            # definition agreed in take-1 (deterministic given pinned inputs,
-            # ≠ chroot purity). Requires `--option sandbox relaxed` (or
-            # nix.conf `sandbox = "relaxed"`).
-            __noChroot = true;
           });
       in
       {
@@ -356,7 +275,6 @@
 
           wasm-simd = wasmSimd; # Rust->wasm, ~22 s, verified green
           wasm-bindgen-cli = wasmBindgenCli; # 0.2.121, matches the locked crate
-          node-modules = nodeModules; # take-6: expose for factor-B isolation
         };
 
         # `nix run .#build` — nom-governed build in its own terminal.
