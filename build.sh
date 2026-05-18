@@ -3,7 +3,8 @@
 # Run in its own terminal:  ./build.sh   (or:  nix run .#build)
 #
 # Env overrides:
-#   TARGET   nix attr to build      (default: .#chrome-mcp-extension)
+#   TARGET   nix attr to build      (default: .#default = wasm-simd, viable;
+#            .#chrome-mcp-extension is KNOWN-BROKEN, see oleks/flake-hub#1)
 #   OUT_LINK result symlink path    (default: result-ext)
 #   SUBS     substituter override   (default: https://cache.nixos.org,
 #            empty by default = use system substituters incl. NCPS. Only
@@ -12,7 +13,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-TARGET="${TARGET:-.#chrome-mcp-extension}"
+TARGET="${TARGET:-.#default}"
 OUT_LINK="${OUT_LINK:-result-ext}"
 SUBS="${SUBS-}"
 
