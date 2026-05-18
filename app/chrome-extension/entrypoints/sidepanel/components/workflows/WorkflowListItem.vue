@@ -8,10 +8,12 @@
     <div class="workflow-content">
       <!-- Title and description -->
       <div class="workflow-info">
-        <div class="workflow-name" :style="nameStyle">{{ flow.name || 'Untitled' }}</div>
-        <div class="workflow-desc" :style="descStyle">{{
-          flow.description || 'No description'
-        }}</div>
+        <div class="workflow-name" :style="nameStyle">
+          {{ flow.name || getMessage('side_wliUntitled') }}
+        </div>
+        <div class="workflow-desc" :style="descStyle">
+          {{ flow.description || getMessage('side_wliNoDescription') }}
+        </div>
         <!-- Tags -->
         <div v-if="hasTags" class="workflow-tags">
           <span v-if="flow.meta?.domain" class="workflow-tag" :style="tagDomainStyle">
@@ -34,7 +36,7 @@
           class="workflow-action workflow-action-primary"
           :style="actionPrimaryStyle"
           @click.stop="$emit('run', flow.id)"
-          title="Run workflow"
+          :title="getMessage('side_wliRunTitle')"
         >
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
             <path d="M8 5v14l11-7z" />
@@ -44,7 +46,7 @@
           class="workflow-action"
           :style="actionStyle"
           @click.stop="$emit('edit', flow.id)"
-          title="Edit workflow"
+          :title="getMessage('side_wliEditTitle')"
         >
           <svg
             viewBox="0 0 24 24"
@@ -65,7 +67,7 @@
           class="workflow-action workflow-action-more"
           :style="actionStyle"
           @click.stop="toggleMoreMenu"
-          title="More actions"
+          :title="getMessage('side_wliMoreActionsTitle')"
         >
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
             <circle cx="12" cy="5" r="2" />
@@ -92,7 +94,7 @@
                   d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
                 />
               </svg>
-              <span>Export</span>
+              <span>{{ getMessage('side_wliExport') }}</span>
             </button>
             <button
               class="workflow-menu-item workflow-menu-item-danger"
@@ -113,7 +115,7 @@
                   d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
                 />
               </svg>
-              <span>Delete</span>
+              <span>{{ getMessage('side_wliDelete') }}</span>
             </button>
           </div>
         </Transition>
@@ -124,6 +126,7 @@
 
 <script lang="ts" setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { getMessage } from '@/utils/i18n';
 
 interface FlowLite {
   id: string;

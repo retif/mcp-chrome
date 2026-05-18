@@ -2,8 +2,8 @@
   <!-- rr-theme container provides CSS variables; data-theme for light/dark -->
   <div class="builder-page rr-theme" :data-theme="theme">
     <div v-if="fallbackNotice" class="notice-top">
-      <span>Fallback suggestion applied: raised {{ fallbackNotice.type }} priority</span>
-      <button class="mini" @click="undoFallbackPromotion">Undo</button>
+      <span>{{ getMessage('bld_fallbackNoticeApplied', [fallbackNotice.type]) }}</span>
+      <button class="mini" @click="undoFallbackPromotion">{{ getMessage('bld_undo') }}</button>
     </div>
 
     <div class="main">
@@ -26,10 +26,10 @@
       <div class="topbar rr-topbar backdrop-blur">
         <div class="left">
           <strong class="text-[var(--rr-text)]">{{ title }}</strong>
-          <span class="tip">Visual workflow editor</span>
+          <span class="tip">{{ getMessage('bld_visualWorkflowEditor') }}</span>
         </div>
         <div class="right">
-          <button class="top-btn" @click="exportFlow" title="Export JSON">
+          <button class="top-btn" @click="exportFlow" :title="getMessage('bld_exportJsonTitle')">
             <svg
               width="14"
               height="14"
@@ -40,9 +40,9 @@
             >
               <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
             </svg>
-            Export
+            {{ getMessage('bld_export') }}
           </button>
-          <label class="top-btn import" title="Import JSON">
+          <label class="top-btn import" :title="getMessage('bld_importJsonTitle')">
             <svg
               width="14"
               height="14"
@@ -53,10 +53,14 @@
             >
               <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
             </svg>
-            Import
+            {{ getMessage('bld_import') }}
             <input type="file" accept="application/json" @change="onImport" />
           </label>
-          <button class="top-btn" @click="openRename" title="Rename workflow">
+          <button
+            class="top-btn"
+            @click="openRename"
+            :title="getMessage('bld_renameWorkflowTitle')"
+          >
             <svg
               width="14"
               height="14"
@@ -68,13 +72,13 @@
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z" />
             </svg>
-            Rename
+            {{ getMessage('bld_rename') }}
           </button>
           <button
             class="top-btn"
             :class="{ active: triggerPanelVisible }"
             @click="triggerPanelVisible = !triggerPanelVisible"
-            title="Manage triggers"
+            :title="getMessage('bld_manageTriggersTitle')"
           >
             <svg
               width="14"
@@ -86,14 +90,14 @@
             >
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
             </svg>
-            Triggers
+            {{ getMessage('bld_triggers') }}
           </button>
           <span class="divider-vert" />
           <button
             class="top-btn"
             :disabled="!selectedId"
             @click="runFromSelected"
-            title="Replay from selected node"
+            :title="getMessage('bld_replayFromSelectedTitle')"
           >
             <svg
               width="14"
@@ -105,9 +109,13 @@
             >
               <polygon points="5 3 19 12 5 21 5 3" />
             </svg>
-            Run from selected
+            {{ getMessage('bld_runFromSelected') }}
           </button>
-          <button class="top-btn primary" @click="runAll" title="Replay whole flow from start">
+          <button
+            class="top-btn primary"
+            @click="runAll"
+            :title="getMessage('bld_replayWholeFlowTitle')"
+          >
             <svg
               width="14"
               height="14"
@@ -118,7 +126,7 @@
             >
               <polygon points="5 3 19 12 5 21 5 3" />
             </svg>
-            Run
+            {{ getMessage('bld_run') }}
           </button>
           <span class="divider-vert" />
           <span class="status" :data-state="saveState">{{ saveLabel }}</span>
@@ -136,7 +144,7 @@
               <polyline points="17 21 17 13 7 13 7 21" />
               <polyline points="7 3 7 8 15 8" />
             </svg>
-            Save
+            {{ getMessage('bld_save') }}
           </button>
         </div>
       </div>
@@ -181,7 +189,7 @@
       />
 
       <div class="bottom-toolbar">
-        <button class="toolbar-btn" @click="store.undo" title="Undo (⌘/Ctrl+Z)">
+        <button class="toolbar-btn" @click="store.undo" :title="getMessage('bld_undoTitle')">
           <svg
             width="16"
             height="16"
@@ -193,7 +201,7 @@
             <path d="M3 7v6h6M21 17a9 9 0 00-9-9 9 9 0 00-9 9" />
           </svg>
         </button>
-        <button class="toolbar-btn" @click="store.redo" title="Redo (⌘/Ctrl+Shift+Z)">
+        <button class="toolbar-btn" @click="store.redo" :title="getMessage('bld_redoTitle')">
           <svg
             width="16"
             height="16"
@@ -206,7 +214,11 @@
           </svg>
         </button>
         <span class="toolbar-divider" />
-        <button class="toolbar-btn" @click="store.layoutAuto" title="Auto layout">
+        <button
+          class="toolbar-btn"
+          @click="store.layoutAuto"
+          :title="getMessage('bld_autoLayoutTitle')"
+        >
           <svg
             width="16"
             height="16"
@@ -221,7 +233,7 @@
             <rect x="3" y="14" width="7" height="7" rx="1" />
           </svg>
         </button>
-        <button class="toolbar-btn" @click="fitAll" title="Fit view">
+        <button class="toolbar-btn" @click="fitAll" :title="getMessage('bld_fitViewTitle')">
           <svg
             width="16"
             height="16"
@@ -248,21 +260,24 @@
   <div v-if="renameVisible" class="rr-modal">
     <div class="rr-dialog small">
       <div class="rr-header">
-        <div class="title">Rename workflow</div>
+        <div class="title">{{ getMessage('bld_renameWorkflowTitle') }}</div>
         <button class="close" @click="renameVisible = false">✕</button>
       </div>
       <div class="rr-body">
         <div class="row">
-          <label>Name</label>
-          <input v-model="renameName" placeholder="Workflow name" />
+          <label>{{ getMessage('bld_nameLabel') }}</label>
+          <input v-model="renameName" :placeholder="getMessage('bld_workflowNamePlaceholder')" />
         </div>
         <div class="row">
-          <label>Description</label>
-          <textarea v-model="renameDesc" placeholder="Optional description"></textarea>
+          <label>{{ getMessage('bld_descriptionLabel') }}</label>
+          <textarea
+            v-model="renameDesc"
+            :placeholder="getMessage('bld_optionalDescriptionPlaceholder')"
+          ></textarea>
         </div>
       </div>
       <div class="rr-footer">
-        <button class="primary" @click="applyRename">Save</button>
+        <button class="primary" @click="applyRename">{{ getMessage('bld_save') }}</button>
       </div>
     </div>
   </div>
@@ -290,13 +305,14 @@ import {
 
 import { useBuilderStore } from '@/entrypoints/popup/components/builder/store/useBuilderStore';
 import { validateFlow } from '@/entrypoints/popup/components/builder/model/validation';
+import { getMessage } from '@/utils/i18n';
 import Canvas from '@/entrypoints/popup/components/builder/components/Canvas.vue';
 import Sidebar from '@/entrypoints/popup/components/builder/components/Sidebar.vue';
 import PropertyPanel from '@/entrypoints/popup/components/builder/components/PropertyPanel.vue';
 import EdgePropertyPanel from '@/entrypoints/popup/components/builder/components/EdgePropertyPanel.vue';
 import TriggerPanel from '@/entrypoints/popup/components/builder/components/TriggerPanel.vue';
 
-const title = ref('Workflow Editor');
+const title = ref(getMessage('bld_workflowEditorTitle'));
 // theme state: persisted in localStorage and default to system preference
 const theme = ref<'light' | 'dark'>(
   (localStorage.getItem('rr-theme') as 'light' | 'dark' | null) ||
@@ -359,7 +375,7 @@ async function bootstrap() {
         const { flow: flowV2, warnings } = flowV3ToV2ForBuilder(flowV3);
         warnings.forEach((w) => pushToast(w, 'warn'));
         store.initFromFlow(flowV2);
-        title.value = `Editing: ${flowV2.name || flowV2.id}`;
+        title.value = getMessage('bld_editingTitle', [String(flowV2.name || flowV2.id)]);
 
         if (q.focus) {
           setTimeout(() => {
@@ -372,11 +388,14 @@ async function bootstrap() {
         }
       } else {
         // Flow not found - notify user and initialize empty flow
-        pushToast(`Workflow "${q.flowId}" not found, created a new workflow`, 'warn');
+        pushToast(getMessage('bld_workflowNotFoundToast', [String(q.flowId)]), 'warn');
         initEmptyFlow();
       }
     } catch (e) {
-      pushToast(`Failed to load workflow: ${e instanceof Error ? e.message : String(e)}`, 'error');
+      pushToast(
+        getMessage('bld_loadWorkflowFailedToast', [e instanceof Error ? e.message : String(e)]),
+        'error',
+      );
       initEmptyFlow();
     }
   } else if (q.new === '1') {
@@ -401,7 +420,7 @@ function initEmptyFlow() {
     } as any,
   } as any;
   store.initFromFlow(empty);
-  title.value = 'New Workflow';
+  title.value = getMessage('bld_newWorkflowTitle');
 }
 
 // Builder helpers mostly ported from modal component
@@ -511,7 +530,10 @@ async function save(): Promise<FlowV3 | null> {
 
     return saved;
   } catch (e) {
-    pushToast(`Save failed: ${e instanceof Error ? e.message : String(e)}`, 'error');
+    pushToast(
+      getMessage('bld_saveFailedToast', [e instanceof Error ? e.message : String(e)]),
+      'error',
+    );
     return null;
   }
 }
@@ -631,12 +653,16 @@ async function syncTriggersAndSchedules(flowId: string, nodes: unknown[]) {
           const scheduleType = String(s?.type || 'unknown');
           if (scheduleType === 'once') {
             pushToast(
-              `Node ${n.id} schedule #${i + 1}: V3 does not yet support one-time schedules (once), skipped`,
+              getMessage('bld_scheduleOnceUnsupportedToast', [String(n.id), String(i + 1)]),
               'warn',
             );
           } else {
             pushToast(
-              `Node ${n.id} schedule #${i + 1}: cannot convert to cron (type=${scheduleType}), skipped`,
+              getMessage('bld_scheduleCronConvertFailedToast', [
+                String(n.id),
+                String(i + 1),
+                scheduleType,
+              ]),
               'warn',
             );
           }
@@ -710,7 +736,10 @@ async function exportFlow() {
     } as chrome.downloads.DownloadOptions);
     URL.revokeObjectURL(url);
   } catch (e) {
-    pushToast(`Export failed: ${e instanceof Error ? e.message : String(e)}`, 'error');
+    pushToast(
+      getMessage('bld_exportFailedToast', [e instanceof Error ? e.message : String(e)]),
+      'error',
+    );
   }
 }
 
@@ -725,7 +754,7 @@ async function onImport(e: Event) {
     const candidates = extractFlowCandidates(parsed);
 
     if (!candidates.length) {
-      pushToast('Import failed: no workflow data found', 'error');
+      pushToast(getMessage('bld_importNoDataToast'), 'error');
       return;
     }
 
@@ -741,7 +770,7 @@ async function onImport(e: Event) {
       const { flow: flowV2, warnings } = flowV3ToV2ForBuilder(saved);
       warnings.forEach((w) => pushToast(w, 'warn'));
       store.initFromFlow(flowV2);
-      title.value = `Editing: ${flowV2.name || flowV2.id}`;
+      title.value = getMessage('bld_editingTitle', [String(flowV2.name || flowV2.id)]);
 
       // Sync triggers
       try {
@@ -759,11 +788,16 @@ async function onImport(e: Event) {
         store.importFromSteps();
       }
 
-      title.value = `Editing: ${store.flowLocal.name || store.flowLocal.id}`;
+      title.value = getMessage('bld_editingTitle', [
+        String(store.flowLocal.name || store.flowLocal.id),
+      ]);
       await save(); // Convert and save as V3
     }
   } catch (e) {
-    pushToast(`Import failed: ${e instanceof Error ? e.message : String(e)}`, 'error');
+    pushToast(
+      getMessage('bld_importFailedToast', [e instanceof Error ? e.message : String(e)]),
+      'error',
+    );
   } finally {
     input.value = '';
   }
@@ -787,7 +821,10 @@ async function runFromSelected() {
       ...(startNodeId ? { startNodeId: startNodeId as NodeId } : {}),
     });
   } catch (e) {
-    pushToast(`Run failed: ${e instanceof Error ? e.message : String(e)}`, 'error');
+    pushToast(
+      getMessage('bld_runFailedToast', [e instanceof Error ? e.message : String(e)]),
+      'error',
+    );
   }
 }
 
@@ -801,7 +838,10 @@ async function runAll() {
     await rpc.ensureConnected();
     await rpc.request('rr_v3.enqueueRun', { flowId: saved.id as FlowId });
   } catch (e) {
-    pushToast(`Run failed: ${e instanceof Error ? e.message : String(e)}`, 'error');
+    pushToast(
+      getMessage('bld_runFailedToast', [e instanceof Error ? e.message : String(e)]),
+      'error',
+    );
   }
 }
 
@@ -849,7 +889,11 @@ onUnmounted(() => document.removeEventListener('keydown', onKey));
 // Auto save debounced
 const saveState = ref<'idle' | 'saving' | 'saved'>('idle');
 const saveLabel = computed(() =>
-  saveState.value === 'saving' ? 'Saving…' : saveState.value === 'saved' ? 'Saved' : '',
+  saveState.value === 'saving'
+    ? getMessage('bld_savingStatus')
+    : saveState.value === 'saved'
+      ? getMessage('bld_savedStatus')
+      : '',
 );
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let statusTimer: ReturnType<typeof setTimeout> | null = null;

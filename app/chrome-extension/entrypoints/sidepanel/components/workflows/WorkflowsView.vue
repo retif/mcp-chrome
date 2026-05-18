@@ -22,7 +22,7 @@
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Search workflows..."
+            :placeholder="getMessage('side_wfSearchPlaceholder')"
             class="w-full pl-9 pr-3 py-2 text-sm"
             :style="inputStyle"
           />
@@ -33,7 +33,7 @@
           class="flex-shrink-0 p-2"
           :style="refreshButtonStyle"
           @click="$emit('refresh')"
-          title="Refresh"
+          :title="getMessage('side_wfRefreshTitle')"
         >
           <svg
             class="w-4 h-4"
@@ -65,7 +65,7 @@
                 d="M12 4v16m8-8H4"
               />
             </svg>
-            New
+            {{ getMessage('side_wfNewButton') }}
           </span>
         </button>
       </div>
@@ -82,10 +82,14 @@
             @change="$emit('update:onlyBound', ($event.target as HTMLInputElement).checked)"
             class="workflow-checkbox"
           />
-          <span>Current page only</span>
+          <span>{{ getMessage('side_wfCurrentPageOnly') }}</span>
         </label>
         <span class="text-xs" :style="{ color: 'var(--ac-text-subtle)' }">
-          {{ filteredFlows.length }} workflow{{ filteredFlows.length !== 1 ? 's' : '' }}
+          {{
+            filteredFlows.length === 1
+              ? getMessage('side_wfCountSingular', [String(filteredFlows.length)])
+              : getMessage('side_wfCountPlural', [String(filteredFlows.length)])
+          }}
         </span>
       </div>
     </div>
@@ -179,7 +183,7 @@
               >
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-              <span>Run History</span>
+              <span>{{ getMessage('side_wfRunHistory') }}</span>
             </div>
             <span class="text-xs" :style="{ color: 'var(--ac-text-subtle)' }">{{
               runs.length
@@ -298,7 +302,7 @@
               >
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-              <span>Triggers</span>
+              <span>{{ getMessage('side_wfTriggers') }}</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs" :style="{ color: 'var(--ac-text-subtle)' }">{{
@@ -308,7 +312,7 @@
                 class="trigger-add-btn"
                 :style="triggerAddStyle"
                 @click.stop="$emit('createTrigger')"
-                title="Add trigger"
+                :title="getMessage('side_wfAddTriggerTitle')"
               >
                 <svg
                   class="w-3 h-3"
@@ -362,7 +366,7 @@
                         class="trigger-action"
                         :style="triggerActionStyle"
                         @click="$emit('editTrigger', trigger.id)"
-                        title="Edit"
+                        :title="getMessage('side_wfEditTriggerTitle')"
                       >
                         <svg
                           class="w-3.5 h-3.5"
@@ -382,7 +386,7 @@
                         class="trigger-action trigger-action-danger"
                         :style="triggerActionDangerStyle"
                         @click="$emit('removeTrigger', trigger.id)"
-                        title="Delete"
+                        :title="getMessage('side_wfDeleteTriggerTitle')"
                       >
                         <svg
                           class="w-3.5 h-3.5"

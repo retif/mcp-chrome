@@ -10,7 +10,7 @@
           color: 'var(--ac-text-muted)',
           borderRadius: 'var(--ac-radius-button)',
         }"
-        title="Back to sessions"
+        :title="getMessage('side_atbBackToSessions')"
         @click="$emit('back')"
       >
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -111,7 +111,7 @@
       <button
         class="p-1 ac-btn ac-hover-text"
         :style="{ color: 'var(--ac-text-subtle)', borderRadius: 'var(--ac-radius-button)' }"
-        title="Open project in VS Code or Terminal"
+        :title="getMessage('side_atbOpenProjectTitle')"
         @click="$emit('toggle:openProjectMenu')"
       >
         <svg
@@ -159,6 +159,7 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
+import { getMessage } from '@/utils/i18n';
 
 export type ConnectionState = 'ready' | 'connecting' | 'disconnected';
 

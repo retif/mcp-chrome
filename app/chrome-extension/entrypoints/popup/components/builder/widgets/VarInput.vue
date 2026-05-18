@@ -27,12 +27,16 @@
         @mousedown.prevent
         @click="insertVar(v.key)"
         :title="
-          v.origin === 'node' ? `${v.key} · from ${v.nodeName || v.nodeId}` : `${v.key} · global`
+          v.origin === 'node'
+            ? getMessage('bld_viVarFromNode', [v.key, String(v.nodeName || v.nodeId)])
+            : getMessage('bld_viVarGlobal', [v.key])
         "
       >
         <span class="var-key">{{ v.key }}</span>
         <span class="var-origin" :data-origin="v.origin">{{
-          v.origin === 'node' ? v.nodeName || v.nodeId || 'node' : 'global'
+          v.origin === 'node'
+            ? v.nodeName || v.nodeId || getMessage('bld_viOriginNode')
+            : getMessage('bld_viOriginGlobal')
         }}</span>
       </div>
     </div>
@@ -43,6 +47,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import type { VariableOption } from '../model/variables';
 import { VAR_PLACEHOLDER, VAR_TOKEN_CLOSE, VAR_TOKEN_OPEN } from '../model/variables';
+import { getMessage } from '@/utils/i18n';
 
 const props = withDefaults(
   defineProps<{

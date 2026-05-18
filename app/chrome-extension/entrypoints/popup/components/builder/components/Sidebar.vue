@@ -5,13 +5,17 @@
         <circle cx="7" cy="7" r="4" stroke="currentColor" stroke-width="1.5" />
         <path d="m10 10 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
       </svg>
-      <input class="search-input" placeholder="Insert node..." v-model="q" />
+      <input
+        class="search-input"
+        :placeholder="getMessage('bld_sidebarSearchPlaceholder')"
+        v-model="q"
+      />
     </div>
 
     <!-- Flow (only show if there are nodes in this category) -->
     <template v-if="filtered.Flow.length > 0">
       <div class="section-divider">
-        <span class="divider-label">Flow</span>
+        <span class="divider-label">{{ getMessage('bld_catFlow') }}</span>
       </div>
       <div class="nodes-section">
         <button
@@ -50,7 +54,7 @@
     </div>
 
     <div class="section-divider">
-      <span class="divider-label">Tools</span>
+      <span class="divider-label">{{ getMessage('bld_catTools') }}</span>
     </div>
 
     <div class="nodes-section">
@@ -71,7 +75,7 @@
     </div>
 
     <div class="section-divider">
-      <span class="divider-label">Tabs</span>
+      <span class="divider-label">{{ getMessage('bld_catTabs') }}</span>
     </div>
 
     <div class="nodes-section">
@@ -92,7 +96,7 @@
     </div>
 
     <div class="section-divider">
-      <span class="divider-label">Logic</span>
+      <span class="divider-label">{{ getMessage('bld_catLogic') }}</span>
     </div>
 
     <div class="nodes-section">
@@ -119,6 +123,7 @@ import { computed, ref } from 'vue';
 import type { Flow as FlowV2, NodeBase } from '@/entrypoints/background/record-replay/types';
 import { NODE_UI_LIST } from '@/entrypoints/popup/components/builder/model/ui-nodes';
 import { iconComp } from './nodes/node-util';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   flow: FlowV2;

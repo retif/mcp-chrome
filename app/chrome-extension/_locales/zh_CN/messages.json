@@ -2187,5 +2187,1432 @@
   "side_loadingTargetLocking": {
     "message": "目标锁定中",
     "description": "Random loading text"
+  },
+  "welcomeCopied": {
+    "message": "Copied",
+    "description": "Copy button label after copying"
+  },
+  "welcomeCopy": {
+    "message": "Copy",
+    "description": "Copy button label"
+  },
+  "welcomeDiagDoctor": {
+    "message": "Doctor",
+    "description": "Diagnostics doctor command label"
+  },
+  "welcomeDiagAutoFix": {
+    "message": "Auto-fix",
+    "description": "Diagnostics auto-fix command label"
+  },
+  "welcomeAppTitle": {
+    "message": "Chrome MCP Server",
+    "description": "Welcome page main title"
+  },
+  "welcomeAppSubtitle": {
+    "message": "After the extension is installed, this is the only required step.",
+    "description": "Welcome page subtitle"
+  },
+  "welcomeTroubleshootingDocs": {
+    "message": "Troubleshooting Docs",
+    "description": "Header button to open troubleshooting docs"
+  },
+  "welcomeInstallHeadingPrefix": {
+    "message": "Install",
+    "description": "Prefix before the mcp-chrome-bridge code element in install heading"
+  },
+  "welcomeInstallDescription": {
+    "message": "The Chrome extension uses this local bridge to expose MCP tools to your client.",
+    "description": "Install section description"
+  },
+  "welcomeNodeVersionPrefix": {
+    "message": "Requires Node.js 20+. Check your version with",
+    "description": "Text before the node -v code snippet"
+  },
+  "welcomeNodeVersionSuffix": {
+    "message": ".",
+    "description": "Text after the node -v code snippet"
+  },
+  "welcomeMcpUrlHeading": {
+    "message": "MCP client URL (streamable HTTP)",
+    "description": "MCP client URL section heading"
+  },
+  "welcomeMcpUrlDescription": {
+    "message": "Use this URL in your MCP client (e.g., Claude Desktop, CherryStudio).",
+    "description": "MCP client URL section description"
+  },
+  "welcomeConnectTip": {
+    "message": "Tip: You can also open the extension popup and click \"Connect\" to copy a full client config snippet.",
+    "description": "Tip about copying client config from popup"
+  },
+  "welcomeTroubleshootingTitle": {
+    "message": "Troubleshooting",
+    "description": "Troubleshooting details summary title"
+  },
+  "welcomeTroubleshootingSubtitle": {
+    "message": "Use these only if the bridge fails to register or connect.",
+    "description": "Troubleshooting details summary subtitle"
+  },
+  "welcomeDiagnosticsTitle": {
+    "message": "Diagnostics",
+    "description": "Diagnostics block title"
+  },
+  "welcomeDiagnosticsDescPrefix": {
+    "message": "Run",
+    "description": "Text before the doctor code snippet"
+  },
+  "welcomeDiagnosticsDescSuffix": {
+    "message": "to check installation status. If it reports an error, run the auto-fix command.",
+    "description": "Text after the doctor code snippet"
+  },
+  "welcomeReportIssueTitle": {
+    "message": "Report an issue",
+    "description": "Report an issue card title"
+  },
+  "welcomeReportIssueDescription": {
+    "message": "Generate a diagnostic report and paste it into a GitHub issue.",
+    "description": "Report an issue card description"
+  },
+  "welcomeReportClipboardNote": {
+    "message": "This copies the report to your clipboard (sensitive info is automatically redacted).",
+    "description": "Note about report clipboard redaction"
+  },
+  "welcomeOpenDocsButton": {
+    "message": "Open troubleshooting docs",
+    "description": "Button to open troubleshooting docs"
+  },
+  "errorPrefix": {
+    "message": "Error: $1",
+    "description": "Generic error result prefix with message",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_fallbackNoticeApplied": {
+    "message": "Fallback suggestion applied: raised $1 priority",
+    "description": "Fallback promotion notice",
+    "placeholders": {
+      "type": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_undo": {
+    "message": "Undo",
+    "description": "Undo button label"
+  },
+  "bld_visualWorkflowEditor": {
+    "message": "Visual workflow editor",
+    "description": "Builder topbar tagline"
+  },
+  "bld_exportJsonTitle": {
+    "message": "Export JSON",
+    "description": "Export button tooltip"
+  },
+  "bld_export": {
+    "message": "Export",
+    "description": "Export button label"
+  },
+  "bld_importJsonTitle": {
+    "message": "Import JSON",
+    "description": "Import label tooltip"
+  },
+  "bld_import": {
+    "message": "Import",
+    "description": "Import button label"
+  },
+  "bld_renameWorkflowTitle": {
+    "message": "Rename workflow",
+    "description": "Rename workflow button tooltip and dialog title"
+  },
+  "bld_rename": {
+    "message": "Rename",
+    "description": "Rename button label"
+  },
+  "bld_manageTriggersTitle": {
+    "message": "Manage triggers",
+    "description": "Triggers button tooltip"
+  },
+  "bld_triggers": {
+    "message": "Triggers",
+    "description": "Triggers button label"
+  },
+  "bld_replayFromSelectedTitle": {
+    "message": "Replay from selected node",
+    "description": "Run-from-selected button tooltip"
+  },
+  "bld_runFromSelected": {
+    "message": "Run from selected",
+    "description": "Run-from-selected button label"
+  },
+  "bld_replayWholeFlowTitle": {
+    "message": "Replay whole flow from start",
+    "description": "Run button tooltip"
+  },
+  "bld_run": {
+    "message": "Run",
+    "description": "Run button label"
+  },
+  "bld_save": {
+    "message": "Save",
+    "description": "Save button label"
+  },
+  "bld_undoTitle": {
+    "message": "Undo (⌘/Ctrl+Z)",
+    "description": "Undo toolbar button tooltip"
+  },
+  "bld_redoTitle": {
+    "message": "Redo (⌘/Ctrl+Shift+Z)",
+    "description": "Redo toolbar button tooltip"
+  },
+  "bld_autoLayoutTitle": {
+    "message": "Auto layout",
+    "description": "Auto layout toolbar button tooltip"
+  },
+  "bld_fitViewTitle": {
+    "message": "Fit view",
+    "description": "Fit view toolbar button tooltip"
+  },
+  "bld_nameLabel": {
+    "message": "Name",
+    "description": "Rename dialog name label"
+  },
+  "bld_workflowNamePlaceholder": {
+    "message": "Workflow name",
+    "description": "Rename dialog name input placeholder"
+  },
+  "bld_descriptionLabel": {
+    "message": "Description",
+    "description": "Rename dialog description label"
+  },
+  "bld_optionalDescriptionPlaceholder": {
+    "message": "Optional description",
+    "description": "Rename dialog description placeholder"
+  },
+  "bld_workflowEditorTitle": {
+    "message": "Workflow Editor",
+    "description": "Default builder title"
+  },
+  "bld_editingTitle": {
+    "message": "Editing: $1",
+    "description": "Builder title while editing a workflow",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_workflowNotFoundToast": {
+    "message": "Workflow \"$1\" not found, created a new workflow",
+    "description": "Toast when requested workflow is missing",
+    "placeholders": {
+      "flowId": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_loadWorkflowFailedToast": {
+    "message": "Failed to load workflow: $1",
+    "description": "Toast on workflow load failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_newWorkflowTitle": {
+    "message": "New Workflow",
+    "description": "Builder title for a new workflow"
+  },
+  "bld_scheduleOnceUnsupportedToast": {
+    "message": "Node $1 schedule #$2: V3 does not yet support one-time schedules (once), skipped",
+    "description": "Toast for unsupported one-time schedule",
+    "placeholders": {
+      "nodeId": {
+        "content": "$1"
+      },
+      "index": {
+        "content": "$2"
+      }
+    }
+  },
+  "bld_scheduleCronConvertFailedToast": {
+    "message": "Node $1 schedule #$2: cannot convert to cron (type=$3), skipped",
+    "description": "Toast when schedule cannot convert to cron",
+    "placeholders": {
+      "nodeId": {
+        "content": "$1"
+      },
+      "index": {
+        "content": "$2"
+      },
+      "type": {
+        "content": "$3"
+      }
+    }
+  },
+  "bld_saveFailedToast": {
+    "message": "Save failed: $1",
+    "description": "Toast on save failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_exportFailedToast": {
+    "message": "Export failed: $1",
+    "description": "Toast on export failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_importNoDataToast": {
+    "message": "Import failed: no workflow data found",
+    "description": "Toast when import has no data"
+  },
+  "bld_importFailedToast": {
+    "message": "Import failed: $1",
+    "description": "Toast on import failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_runFailedToast": {
+    "message": "Run failed: $1",
+    "description": "Toast on run failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_savingStatus": {
+    "message": "Saving…",
+    "description": "Builder save status: saving"
+  },
+  "bld_savedStatus": {
+    "message": "Saved",
+    "description": "Builder save status: saved"
+  },
+  "side_sessionSettingsTitle": {
+    "message": "Session Settings",
+    "description": "Session settings panel title"
+  },
+  "side_loadingSessionInfo": {
+    "message": "Loading session info...",
+    "description": "Loading state for session info"
+  },
+  "side_sessionInfoLabel": {
+    "message": "Session Info",
+    "description": "Session info section label"
+  },
+  "side_engineLabel": {
+    "message": "Engine",
+    "description": "Engine row label"
+  },
+  "side_unknownEngine": {
+    "message": "Unknown",
+    "description": "Fallback when engine name unknown"
+  },
+  "side_modelLabel": {
+    "message": "Model",
+    "description": "Model label"
+  },
+  "side_engineSessionLabel": {
+    "message": "Engine Session",
+    "description": "Engine session row label"
+  },
+  "side_modelDefaultServerSetting": {
+    "message": "Default (server setting)",
+    "description": "Default model option"
+  },
+  "side_reasoningEffortLabel": {
+    "message": "Reasoning Effort",
+    "description": "Reasoning effort section label"
+  },
+  "side_reasoningEffortHelp": {
+    "message": "Controls the reasoning depth. Higher effort = better quality but slower.",
+    "description": "Reasoning effort help text"
+  },
+  "side_reasoningEffortXhighNote": {
+    "message": "Note: xhigh is only available for gpt-5.2 and gpt-5.1-codex-max models.",
+    "description": "Note about xhigh availability"
+  },
+  "side_permissionModeLabel": {
+    "message": "Permission Mode",
+    "description": "Permission mode section label"
+  },
+  "side_permissionModeHelp": {
+    "message": "Controls how the Claude SDK handles tool approval requests.",
+    "description": "Permission mode help text"
+  },
+  "side_systemPromptLabel": {
+    "message": "System Prompt",
+    "description": "System prompt section label"
+  },
+  "side_usePresetClaudeCode": {
+    "message": "Use preset (claude_code)",
+    "description": "Use preset radio label"
+  },
+  "side_appendCustomText": {
+    "message": "Append custom text",
+    "description": "Append custom text checkbox label"
+  },
+  "side_appendInstructionsPlaceholder": {
+    "message": "Additional instructions to append...",
+    "description": "Append textarea placeholder"
+  },
+  "side_useCustomPrompt": {
+    "message": "Use custom prompt",
+    "description": "Use custom prompt radio label"
+  },
+  "side_customSystemPromptPlaceholder": {
+    "message": "Enter custom system prompt...",
+    "description": "Custom system prompt placeholder"
+  },
+  "side_sdkInfoLabel": {
+    "message": "SDK Info",
+    "description": "SDK info section label"
+  },
+  "side_activeModelLabel": {
+    "message": "Active Model",
+    "description": "Active model row label"
+  },
+  "side_claudeCodeLabel": {
+    "message": "Claude Code",
+    "description": "Claude Code version row label"
+  },
+  "side_toolsLabel": {
+    "message": "Tools",
+    "description": "Tools count row label"
+  },
+  "side_mcpServersLabel": {
+    "message": "MCP Servers",
+    "description": "MCP servers count row label"
+  },
+  "side_viewToolsCount": {
+    "message": "View tools ($1)",
+    "description": "Expandable tools summary",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_viewMcpServersCount": {
+    "message": "View MCP servers ($1)",
+    "description": "Expandable MCP servers summary",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_savingStatus": {
+    "message": "Saving...",
+    "description": "Generic saving status"
+  },
+  "side_wfSearchPlaceholder": {
+    "message": "Search workflows...",
+    "description": "Workflow search placeholder"
+  },
+  "side_wfRefreshTitle": {
+    "message": "Refresh",
+    "description": "Refresh button tooltip"
+  },
+  "side_wfNewButton": {
+    "message": "New",
+    "description": "New workflow button label"
+  },
+  "side_wfCurrentPageOnly": {
+    "message": "Current page only",
+    "description": "Filter toggle label"
+  },
+  "side_wfCountSingular": {
+    "message": "$1 workflow",
+    "description": "Workflow count, singular",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_wfCountPlural": {
+    "message": "$1 workflows",
+    "description": "Workflow count, plural",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_wfRunHistory": {
+    "message": "Run History",
+    "description": "Run history section label"
+  },
+  "side_wfTriggers": {
+    "message": "Triggers",
+    "description": "Triggers section label"
+  },
+  "side_wfAddTriggerTitle": {
+    "message": "Add trigger",
+    "description": "Add trigger button tooltip"
+  },
+  "side_wfEditTriggerTitle": {
+    "message": "Edit",
+    "description": "Edit trigger button tooltip"
+  },
+  "side_wfDeleteTriggerTitle": {
+    "message": "Delete",
+    "description": "Delete trigger button tooltip"
+  },
+  "side_apmSettingsLabel": {
+    "message": "Settings",
+    "description": "Project menu settings section label"
+  },
+  "side_apmCliLabel": {
+    "message": "CLI",
+    "description": "CLI selection label"
+  },
+  "side_apmCliAuto": {
+    "message": "Auto",
+    "description": "CLI auto option"
+  },
+  "side_apmModelLabel": {
+    "message": "Model",
+    "description": "Model selection label"
+  },
+  "side_apmModelDefault": {
+    "message": "Default",
+    "description": "Model default option"
+  },
+  "side_apmEffortLabel": {
+    "message": "Effort",
+    "description": "Reasoning effort label"
+  },
+  "side_apmReasoningEffortHelp": {
+    "message": "Applies to new sessions. Edit existing session in Session Settings.",
+    "description": "Reasoning effort help in project menu"
+  },
+  "side_apmCcrLabel": {
+    "message": "CCR",
+    "description": "CCR option label"
+  },
+  "side_apmCcrTitle": {
+    "message": "Use Claude Code Router for API routing",
+    "description": "CCR option tooltip"
+  },
+  "side_apmUseCcr": {
+    "message": "Use Claude Code Router",
+    "description": "CCR checkbox label"
+  },
+  "side_apmMcpLabel": {
+    "message": "MCP",
+    "description": "Chrome MCP option label"
+  },
+  "side_apmMcpTitle": {
+    "message": "Enable local Chrome MCP server integration",
+    "description": "Chrome MCP option tooltip"
+  },
+  "side_apmEnableChromeMcp": {
+    "message": "Enable Chrome MCP Server",
+    "description": "Chrome MCP checkbox label"
+  },
+  "side_apmSaveSettings": {
+    "message": "Save Settings",
+    "description": "Save settings button label"
+  },
+  "side_cliRootOverride": {
+    "message": "Root override",
+    "description": "Root override label"
+  },
+  "side_cliRootOverridePlaceholder": {
+    "message": "Optional override path; defaults to selected project workspace",
+    "description": "Root override placeholder"
+  },
+  "side_cliLabel": {
+    "message": "CLI",
+    "description": "CLI label"
+  },
+  "side_cliAutoOption": {
+    "message": "Auto (per project / server default)",
+    "description": "CLI auto option"
+  },
+  "side_cliModelLabel": {
+    "message": "Model",
+    "description": "Model label"
+  },
+  "side_cliModelDefault": {
+    "message": "Default",
+    "description": "Model default option"
+  },
+  "side_cliCcrTitle": {
+    "message": "Use Claude Code Router for API routing",
+    "description": "CCR option tooltip"
+  },
+  "side_cliCcrLabel": {
+    "message": "CCR",
+    "description": "CCR label"
+  },
+  "side_wliRunTitle": {
+    "message": "Run workflow",
+    "description": "Run workflow button tooltip"
+  },
+  "side_wliEditTitle": {
+    "message": "Edit workflow",
+    "description": "Edit workflow button tooltip"
+  },
+  "side_wliMoreActionsTitle": {
+    "message": "More actions",
+    "description": "More actions button tooltip"
+  },
+  "side_wliExport": {
+    "message": "Export",
+    "description": "Export menu item"
+  },
+  "side_wliDelete": {
+    "message": "Delete",
+    "description": "Delete menu item"
+  },
+  "side_wliUntitled": {
+    "message": "Untitled",
+    "description": "Untitled workflow fallback"
+  },
+  "side_wliNoDescription": {
+    "message": "No description",
+    "description": "No description fallback"
+  },
+  "side_pcfNameLabel": {
+    "message": "Name",
+    "description": "Project name label"
+  },
+  "side_pcfNamePlaceholder": {
+    "message": "Project name",
+    "description": "Project name placeholder"
+  },
+  "side_pcfRootLabel": {
+    "message": "Root",
+    "description": "Root path label"
+  },
+  "side_pcfLoading": {
+    "message": "Loading...",
+    "description": "Loading placeholder"
+  },
+  "side_pcfSelectDirectory": {
+    "message": "Select a directory",
+    "description": "Select directory placeholder"
+  },
+  "side_pcfUseDefaultTitle": {
+    "message": "Use default directory (~/.chrome-mcp-agent/workspaces/...)",
+    "description": "Default directory button tooltip"
+  },
+  "side_pcfDefault": {
+    "message": "Default",
+    "description": "Default directory button label"
+  },
+  "side_pcfPickerTitle": {
+    "message": "Open system directory picker",
+    "description": "Directory picker button tooltip"
+  },
+  "side_pcfBrowse": {
+    "message": "Browse",
+    "description": "Browse button label"
+  },
+  "side_pcfCreating": {
+    "message": "Creating...",
+    "description": "Creating status"
+  },
+  "side_pcfCreate": {
+    "message": "Create",
+    "description": "Create button label"
+  },
+  "side_artEditComingSoon": {
+    "message": "Edit (coming soon)",
+    "description": "Edit button tooltip placeholder"
+  },
+  "side_artServerNotReady": {
+    "message": "Server not ready",
+    "description": "Attachment fallback tooltip"
+  },
+  "side_artImagePreview": {
+    "message": "Image preview",
+    "description": "Image viewer dialog aria-label"
+  },
+  "side_artCloseImagePreview": {
+    "message": "Close image preview",
+    "description": "Close image viewer aria-label"
+  },
+  "side_psProjectLabel": {
+    "message": "Project",
+    "description": "Project selector label"
+  },
+  "side_psNewProjectTitle": {
+    "message": "Create new project from a directory",
+    "description": "New project button tooltip"
+  },
+  "side_psNewButton": {
+    "message": "New",
+    "description": "New project button label"
+  },
+  "side_psPathLabel": {
+    "message": "Path",
+    "description": "Workspace path label"
+  },
+  "side_ecRevertChangesAria": {
+    "message": "Revert changes to $1",
+    "description": "Revert button aria-label",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_ecRevertChangesTitle": {
+    "message": "Revert all changes to $1",
+    "description": "Revert button tooltip",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_ecStyleLabel": {
+    "message": "Style",
+    "description": "Style changes heading"
+  },
+  "side_ecTextLabel": {
+    "message": "Text",
+    "description": "Text changes heading"
+  },
+  "side_ecClassLabel": {
+    "message": "Class",
+    "description": "Class changes heading"
+  },
+  "side_ecBeforeLabel": {
+    "message": "before",
+    "description": "Before-value label"
+  },
+  "side_ecAfterLabel": {
+    "message": "after",
+    "description": "After-value label"
+  },
+  "side_ecEmptyValue": {
+    "message": "(empty)",
+    "description": "Empty value fallback"
+  },
+  "side_cdExpandedEditor": {
+    "message": "Expanded editor",
+    "description": "Expanded editor aria-label"
+  },
+  "side_cdCloseExpandedEditor": {
+    "message": "Close expanded editor",
+    "description": "Close expanded editor aria-label"
+  },
+  "side_cdRemoveImage": {
+    "message": "Remove image",
+    "description": "Remove image button tooltip"
+  },
+  "side_acpDialogAria": {
+    "message": "Attachment cache management",
+    "description": "Attachment cache dialog aria-label"
+  },
+  "side_acpTitle": {
+    "message": "Attachment Cache",
+    "description": "Attachment cache panel title"
+  },
+  "side_acpDescription": {
+    "message": "Manage cached images stored on disk by the agent server.",
+    "description": "Attachment cache description"
+  },
+  "side_acpRefreshTitle": {
+    "message": "Refresh",
+    "description": "Refresh button tooltip"
+  },
+  "side_acpCloseAria": {
+    "message": "Close",
+    "description": "Close button aria-label"
+  },
+  "side_acpServerNotReady": {
+    "message": "Agent server not ready.",
+    "description": "Server not ready message"
+  },
+  "side_acpServerNotReadyHint": {
+    "message": "Start or reconnect the server, then open this panel again.",
+    "description": "Server not ready hint"
+  },
+  "side_acpLoadingStats": {
+    "message": "Loading attachment stats...",
+    "description": "Loading attachment stats message"
+  },
+  "side_acpRetry": {
+    "message": "Retry",
+    "description": "Retry button label"
+  },
+  "side_acpCloseButton": {
+    "message": "Close",
+    "description": "Close button label"
+  },
+  "side_acpTotalSize": {
+    "message": "Total Size",
+    "description": "Total size stat label"
+  },
+  "side_acpFilesCount": {
+    "message": "$1 files",
+    "description": "Files count",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_acpRootDirectory": {
+    "message": "Root Directory",
+    "description": "Root directory stat label"
+  },
+  "side_acpOrphanCountSingular": {
+    "message": "$1 orphan project",
+    "description": "Orphan project count, singular",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_acpOrphanCountPlural": {
+    "message": "$1 orphan projects",
+    "description": "Orphan project count, plural",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_acpProjectsLabel": {
+    "message": "Projects",
+    "description": "Projects section label"
+  },
+  "side_acpSelectAll": {
+    "message": "Select all",
+    "description": "Select all button"
+  },
+  "side_acpInvert": {
+    "message": "Invert",
+    "description": "Invert selection button"
+  },
+  "side_acpClear": {
+    "message": "Clear",
+    "description": "Clear selection button"
+  },
+  "side_acpNoData": {
+    "message": "No attachment data found.",
+    "description": "No attachment data message"
+  },
+  "side_acpOrphanBadge": {
+    "message": "orphan",
+    "description": "Orphan project badge"
+  },
+  "side_acpMissingBadge": {
+    "message": "missing",
+    "description": "Missing project badge"
+  },
+  "side_acpFooterHint": {
+    "message": "Select projects to remove cached attachment files from disk.",
+    "description": "Footer hint"
+  },
+  "side_acpClearing": {
+    "message": "Clearing...",
+    "description": "Clearing status"
+  },
+  "side_acpClearSelected": {
+    "message": "Clear Selected ($1)",
+    "description": "Clear selected button with count",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_sliOpenProject": {
+    "message": "Open project",
+    "description": "Open project button tooltip"
+  },
+  "side_sliRename": {
+    "message": "Rename",
+    "description": "Rename button tooltip"
+  },
+  "side_sliDelete": {
+    "message": "Delete",
+    "description": "Delete button tooltip"
+  },
+  "side_sliThisSession": {
+    "message": "this session",
+    "description": "Fallback session name in delete confirm"
+  },
+  "side_sliDeleteConfirm": {
+    "message": "Delete \"$1\"?",
+    "description": "Delete session confirm prompt",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_dbgTitle": {
+    "message": "RR V3 Debugger",
+    "description": "Debugger panel title"
+  },
+  "side_dbgReconnecting": {
+    "message": "Reconnecting…",
+    "description": "Reconnecting status"
+  },
+  "side_dbgReconnect": {
+    "message": "Reconnect",
+    "description": "Reconnect button label"
+  },
+  "side_dbgStateLabel": {
+    "message": "State",
+    "description": "State section label"
+  },
+  "side_dbgWorking": {
+    "message": "Working…",
+    "description": "Working status"
+  },
+  "side_dbgPendingCount": {
+    "message": "Pending: $1",
+    "description": "Pending RPC count",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_dbgAttach": {
+    "message": "Attach",
+    "description": "Attach debugger button"
+  },
+  "side_dbgDetach": {
+    "message": "Detach",
+    "description": "Detach debugger button"
+  },
+  "side_dbgPause": {
+    "message": "Pause",
+    "description": "Pause button"
+  },
+  "side_dbgResume": {
+    "message": "Resume",
+    "description": "Resume button"
+  },
+  "side_dbgStepOver": {
+    "message": "Step Over",
+    "description": "Step over button"
+  },
+  "side_dbgBreakpointsLabel": {
+    "message": "Breakpoints",
+    "description": "Breakpoints section label"
+  },
+  "side_dbgNoBreakpoints": {
+    "message": "No breakpoints set.",
+    "description": "No breakpoints message"
+  },
+  "side_ciInputPlaceholder": {
+    "message": "Ask the agent to work with your browser via MCP...",
+    "description": "Chat input placeholder"
+  },
+  "side_ciAttachImagesTitle": {
+    "message": "Attach images",
+    "description": "Attach images button tooltip"
+  },
+  "side_ciAttach": {
+    "message": "Attach",
+    "description": "Attach button label"
+  },
+  "side_ciAgentThinking": {
+    "message": "Agent is thinking...",
+    "description": "Agent thinking status"
+  },
+  "side_ciReady": {
+    "message": "Ready",
+    "description": "Ready status"
+  },
+  "side_ciCancelling": {
+    "message": "Cancelling...",
+    "description": "Cancelling status"
+  },
+  "side_ciStop": {
+    "message": "Stop",
+    "description": "Stop button label"
+  },
+  "side_ciSending": {
+    "message": "Sending...",
+    "description": "Sending status"
+  },
+  "side_ciSend": {
+    "message": "Send",
+    "description": "Send button label"
+  },
+  "side_atbBackToSessions": {
+    "message": "Back to sessions",
+    "description": "Back to sessions button tooltip"
+  },
+  "side_atbOpenProjectTitle": {
+    "message": "Open project in VS Code or Terminal",
+    "description": "Open project button tooltip"
+  },
+  "side_asmSessionsLabel": {
+    "message": "Sessions",
+    "description": "Sessions menu label"
+  },
+  "side_asmLoadingSessions": {
+    "message": "Loading sessions...",
+    "description": "Loading sessions message"
+  },
+  "side_asmNoSessions": {
+    "message": "No sessions yet",
+    "description": "No sessions empty state"
+  },
+  "side_asmRenameSession": {
+    "message": "Rename session",
+    "description": "Rename session button tooltip"
+  },
+  "side_asmDeleteSession": {
+    "message": "Delete session",
+    "description": "Delete session button tooltip"
+  },
+  "side_asmDeleteConfirm": {
+    "message": "Delete this session? This cannot be undone.",
+    "description": "Delete session confirm"
+  },
+  "side_aopVsCode": {
+    "message": "VS Code",
+    "description": "VS Code menu option"
+  },
+  "side_aopTerminal": {
+    "message": "Terminal",
+    "description": "Terminal menu option"
+  },
+  "side_acmRemoveImage": {
+    "message": "Remove image",
+    "description": "Remove image button tooltip"
+  },
+  "side_acmExpandEditor": {
+    "message": "Expand editor",
+    "description": "Expand editor button tooltip"
+  },
+  "side_acmStop": {
+    "message": "Stop",
+    "description": "Stop button tooltip"
+  },
+  "side_acmSend": {
+    "message": "Send",
+    "description": "Send button tooltip"
+  },
+  "side_acmStopRequest": {
+    "message": "Stop request",
+    "description": "Stop request aria-label"
+  },
+  "side_acmSendMessage": {
+    "message": "Send message",
+    "description": "Send message aria-label"
+  },
+  "side_acmResetConfirm": {
+    "message": "Reset this conversation? All messages will be deleted and the session will start fresh.",
+    "description": "Reset conversation confirm"
+  },
+  "side_acsDismissError": {
+    "message": "Dismiss error",
+    "description": "Dismiss error aria-label"
+  },
+  "side_acsDismiss": {
+    "message": "Dismiss",
+    "description": "Dismiss button tooltip"
+  },
+  "side_acsTokensTooltip": {
+    "message": "Input: $1, Output: $2",
+    "description": "Token usage tooltip",
+    "placeholders": {
+      "input": {
+        "content": "$1"
+      },
+      "output": {
+        "content": "$2"
+      }
+    }
+  },
+  "side_acsTokensCount": {
+    "message": "$1 tokens",
+    "description": "Token count label",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_acsDurationTooltip": {
+    "message": "Duration: $1s, Turns: $2",
+    "description": "Duration tooltip",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      },
+      "turns": {
+        "content": "$2"
+      }
+    }
+  },
+  "side_acsAgentPreview": {
+    "message": "Agent Preview",
+    "description": "Default footer label"
+  },
+  "side_asvSearchPlaceholder": {
+    "message": "Search sessions...",
+    "description": "Session search placeholder"
+  },
+  "side_asvCreating": {
+    "message": "Creating...",
+    "description": "Creating session status"
+  },
+  "side_asvNew": {
+    "message": "New",
+    "description": "New session button label"
+  },
+  "side_asvLoadingSessions": {
+    "message": "Loading sessions...",
+    "description": "Loading sessions message"
+  },
+  "side_asvNoMatchingSessions": {
+    "message": "No matching sessions",
+    "description": "No matching sessions empty state"
+  },
+  "side_asvNoSessionsYet": {
+    "message": "No sessions yet",
+    "description": "No sessions empty state"
+  },
+  "side_asvTryDifferentSearch": {
+    "message": "Try a different search term",
+    "description": "Empty search hint"
+  },
+  "side_asvStartConversation": {
+    "message": "Start a new conversation with AI",
+    "description": "Empty state hint"
+  },
+  "side_asvStartNewSession": {
+    "message": "Start New Session",
+    "description": "Start new session button"
+  },
+  "side_asetCometCaret": {
+    "message": "Comet caret",
+    "description": "Comet caret toggle label"
+  },
+  "side_agcComposerPlaceholder": {
+    "message": "Ask Claude to write code...",
+    "description": "Composer placeholder in AgentChat"
+  },
+  "side_agcOpenProjectFailed": {
+    "message": "Failed to open project: $1",
+    "description": "Open project failure alert",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_sidebarSearchPlaceholder": {
+    "message": "Insert node...",
+    "description": "Sidebar node search input placeholder"
+  },
+  "bld_catFlow": {
+    "message": "Flow",
+    "description": "Sidebar category divider: Flow"
+  },
+  "bld_catTools": {
+    "message": "Tools",
+    "description": "Sidebar category divider: Tools"
+  },
+  "bld_catTabs": {
+    "message": "Tabs",
+    "description": "Sidebar category divider: Tabs"
+  },
+  "bld_catLogic": {
+    "message": "Logic",
+    "description": "Sidebar category divider: Logic"
+  },
+  "bld_tpTriggers": {
+    "message": "Triggers",
+    "description": "Trigger panel header title"
+  },
+  "bld_tpRefresh": {
+    "message": "Refresh",
+    "description": "Trigger panel refresh button"
+  },
+  "bld_tpClose": {
+    "message": "Close",
+    "description": "Trigger panel close button title"
+  },
+  "bld_tpAddTrigger": {
+    "message": "Add Trigger",
+    "description": "Trigger panel add section title"
+  },
+  "bld_tpAddInterval": {
+    "message": "+ Interval",
+    "description": "Trigger panel add interval button"
+  },
+  "bld_tpAddOnce": {
+    "message": "+ Once",
+    "description": "Trigger panel add once button"
+  },
+  "bld_tpOtherTypesHint": {
+    "message": "Other types (url/cron/command/contextMenu/dom) are configured via trigger nodes.",
+    "description": "Trigger panel hint about other trigger types"
+  },
+  "bld_tpLoading": {
+    "message": "Loading...",
+    "description": "Trigger panel loading state"
+  },
+  "bld_tpNoTriggers": {
+    "message": "No triggers configured",
+    "description": "Trigger panel empty state"
+  },
+  "bld_tpEnabled": {
+    "message": "Enabled",
+    "description": "Trigger enabled toggle label"
+  },
+  "bld_tpFire": {
+    "message": "Fire",
+    "description": "Manual trigger fire button"
+  },
+  "bld_tpEdit": {
+    "message": "Edit",
+    "description": "Edit trigger button title"
+  },
+  "bld_tpDelete": {
+    "message": "Delete",
+    "description": "Delete trigger button title"
+  },
+  "bld_tpEditViaNode": {
+    "message": "Edit via trigger node in Builder",
+    "description": "Tooltip for node-managed trigger toggle"
+  },
+  "bld_tpType": {
+    "message": "Type",
+    "description": "Trigger editor type label"
+  },
+  "bld_tpOptInterval": {
+    "message": "interval",
+    "description": "Trigger editor type option: interval"
+  },
+  "bld_tpOptOnce": {
+    "message": "once",
+    "description": "Trigger editor type option: once"
+  },
+  "bld_tpIntervalMinutes": {
+    "message": "Interval (minutes)",
+    "description": "Trigger editor interval minutes label"
+  },
+  "bld_tpIntervalHint": {
+    "message": "Uses chrome.alarms.periodInMinutes for repeating triggers.",
+    "description": "Trigger editor interval hint"
+  },
+  "bld_tpTriggerTime": {
+    "message": "Trigger Time",
+    "description": "Trigger editor once time label"
+  },
+  "bld_tpOnceHint": {
+    "message": "Will auto-disable after firing. Time is in local timezone.",
+    "description": "Trigger editor once hint"
+  },
+  "bld_tpCancel": {
+    "message": "Cancel",
+    "description": "Trigger editor cancel button"
+  },
+  "bld_tpSave": {
+    "message": "Save",
+    "description": "Trigger editor save button"
+  },
+  "bld_tpOwnerViaNode": {
+    "message": "via trigger node",
+    "description": "Trigger ownership label: node-managed"
+  },
+  "bld_tpOwnerExternal": {
+    "message": "external",
+    "description": "Trigger ownership label: external"
+  },
+  "bld_tpDescManual": {
+    "message": "Manual trigger (fire via button)",
+    "description": "Trigger description: manual"
+  },
+  "bld_tpFlowIdEmpty": {
+    "message": "Flow ID is empty",
+    "description": "Toast: flow id empty"
+  },
+  "bld_tpInvalidTime": {
+    "message": "Invalid trigger time format",
+    "description": "Toast: invalid time"
+  },
+  "bld_tpTimeInPast": {
+    "message": "Trigger time is in the past. It may fire immediately.",
+    "description": "Toast: time in past warning"
+  },
+  "bld_tpRunEnqueued": {
+    "message": "run enqueued",
+    "description": "Fallback text when manual trigger has no run id"
+  },
+  "bld_fieldCodePlaceholder": {
+    "message": "/* code */",
+    "description": "Default placeholder for code field widget"
+  },
+  "bld_viOriginNode": {
+    "message": "node",
+    "description": "Variable suggestion origin fallback label: node"
+  },
+  "bld_viOriginGlobal": {
+    "message": "global",
+    "description": "Variable suggestion origin label: global"
+  },
+  "bld_tpCurrentTriggers": {
+    "message": "Current Triggers ($COUNT$)",
+    "description": "Trigger panel list header with count",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpEditorTitleCreate": {
+    "message": "Create $KIND$ Trigger",
+    "description": "Trigger editor title (create mode)",
+    "placeholders": {
+      "KIND": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpEditorTitleEdit": {
+    "message": "Edit $KIND$ Trigger",
+    "description": "Trigger editor title (edit mode)",
+    "placeholders": {
+      "KIND": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescUrl": {
+    "message": "URL match rules: $COUNT$",
+    "description": "Trigger description: url match rules",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescCron": {
+    "message": "cron: $CRON$",
+    "description": "Trigger description: cron without timezone",
+    "placeholders": {
+      "CRON": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescCronTz": {
+    "message": "cron: $CRON$ ($TZ$)",
+    "description": "Trigger description: cron with timezone",
+    "placeholders": {
+      "CRON": {
+        "content": "$1"
+      },
+      "TZ": {
+        "content": "$2"
+      }
+    }
+  },
+  "bld_tpDescInterval": {
+    "message": "Every $MIN$ minute(s)",
+    "description": "Trigger description: interval",
+    "placeholders": {
+      "MIN": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescOnce": {
+    "message": "At $TIME$",
+    "description": "Trigger description: once",
+    "placeholders": {
+      "TIME": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescCommand": {
+    "message": "commandKey: $KEY$",
+    "description": "Trigger description: command",
+    "placeholders": {
+      "KEY": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescContextMenu": {
+    "message": "title: $TITLE$",
+    "description": "Trigger description: contextMenu",
+    "placeholders": {
+      "TITLE": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescDom": {
+    "message": "selector: $SEL$",
+    "description": "Trigger description: dom",
+    "placeholders": {
+      "SEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpTriggered": {
+    "message": "Triggered: $RUN$",
+    "description": "Toast: manual trigger fired",
+    "placeholders": {
+      "RUN": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpConfirmDelete": {
+    "message": "Delete trigger?\n\n$ID$",
+    "description": "Confirm dialog: delete trigger",
+    "placeholders": {
+      "ID": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_viVarFromNode": {
+    "message": "$KEY$ · from $NODE$",
+    "description": "Variable suggestion tooltip: from node",
+    "placeholders": {
+      "KEY": {
+        "content": "$1"
+      },
+      "NODE": {
+        "content": "$2"
+      }
+    }
+  },
+  "bld_viVarGlobal": {
+    "message": "$KEY$ · global",
+    "description": "Variable suggestion tooltip: global",
+    "placeholders": {
+      "KEY": {
+        "content": "$1"
+      }
+    }
   }
 }

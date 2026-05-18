@@ -23,7 +23,7 @@
         :style="{ borderBottom: 'var(--ac-border-width, 1px) solid var(--ac-border, #e5e5e5)' }"
       >
         <h2 class="text-sm font-semibold" :style="{ color: 'var(--ac-text, #1a1a1a)' }">
-          Session Settings
+          {{ getMessage('side_sessionSettingsTitle') }}
         </h2>
         <button
           class="p-1 ac-btn"
@@ -49,7 +49,7 @@
         <!-- Loading State -->
         <div v-if="isLoading" class="py-8 text-center">
           <div class="text-sm" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">
-            Loading session info...
+            {{ getMessage('side_loadingSessionInfo') }}
           </div>
         </div>
 
@@ -60,11 +60,13 @@
               class="text-[10px] font-bold uppercase tracking-wider"
               :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
             >
-              Session Info
+              {{ getMessage('side_sessionInfoLabel') }}
             </label>
             <div class="text-xs space-y-1" :style="{ color: 'var(--ac-text, #1a1a1a)' }">
               <div class="flex justify-between">
-                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">Engine</span>
+                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
+                  getMessage('side_engineLabel')
+                }}</span>
                 <span
                   class="px-1.5 py-0.5 text-[10px]"
                   :style="{
@@ -73,15 +75,19 @@
                     borderRadius: 'var(--ac-radius-button, 8px)',
                   }"
                 >
-                  {{ session?.engineName || 'Unknown' }}
+                  {{ session?.engineName || getMessage('side_unknownEngine') }}
                 </span>
               </div>
               <div v-if="localModel" class="flex justify-between">
-                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">Model</span>
+                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
+                  getMessage('side_modelLabel')
+                }}</span>
                 <span class="font-mono text-[10px]">{{ localModel }}</span>
               </div>
               <div v-if="session?.engineSessionId" class="flex justify-between">
-                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">Engine Session</span>
+                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
+                  getMessage('side_engineSessionLabel')
+                }}</span>
                 <span class="font-mono text-[10px] truncate max-w-[180px]">{{
                   session.engineSessionId
                 }}</span>
@@ -95,7 +101,7 @@
               class="text-[10px] font-bold uppercase tracking-wider"
               :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
             >
-              Model
+              {{ getMessage('side_modelLabel') }}
             </label>
             <select
               v-model="localModel"
@@ -107,7 +113,7 @@
                 color: 'var(--ac-text, #1a1a1a)',
               }"
             >
-              <option value="">Default (server setting)</option>
+              <option value="">{{ getMessage('side_modelDefaultServerSetting') }}</option>
               <option v-for="m in availableModels" :key="m.id" :value="m.id">
                 {{ m.name }}
               </option>
@@ -120,7 +126,7 @@
               class="text-[10px] font-bold uppercase tracking-wider"
               :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
             >
-              Reasoning Effort
+              {{ getMessage('side_reasoningEffortLabel') }}
             </label>
             <select
               v-model="localReasoningEffort"
@@ -137,9 +143,9 @@
               </option>
             </select>
             <p class="text-[10px]" :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }">
-              Controls the reasoning depth. Higher effort = better quality but slower.
+              {{ getMessage('side_reasoningEffortHelp') }}
               <span v-if="!availableReasoningEfforts.includes('xhigh')" class="block mt-1">
-                Note: xhigh is only available for gpt-5.2 and gpt-5.1-codex-max models.
+                {{ getMessage('side_reasoningEffortXhighNote') }}
               </span>
             </p>
           </div>
@@ -150,7 +156,7 @@
               class="text-[10px] font-bold uppercase tracking-wider"
               :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
             >
-              Permission Mode
+              {{ getMessage('side_permissionModeLabel') }}
             </label>
             <select
               v-model="localPermissionMode"
@@ -170,7 +176,7 @@
               <option value="dontAsk">dontAsk - No confirmation</option>
             </select>
             <p class="text-[10px]" :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }">
-              Controls how the Claude SDK handles tool approval requests.
+              {{ getMessage('side_permissionModeHelp') }}
             </p>
           </div>
 
@@ -180,7 +186,7 @@
               class="text-[10px] font-bold uppercase tracking-wider"
               :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
             >
-              System Prompt
+              {{ getMessage('side_systemPromptLabel') }}
             </label>
             <div class="space-y-2">
               <label class="flex items-center gap-2 text-xs cursor-pointer">
@@ -189,14 +195,16 @@
                   :checked="!localUseCustomPrompt"
                   @change="localUseCustomPrompt = false"
                 />
-                <span :style="{ color: 'var(--ac-text, #1a1a1a)' }">Use preset (claude_code)</span>
+                <span :style="{ color: 'var(--ac-text, #1a1a1a)' }">{{
+                  getMessage('side_usePresetClaudeCode')
+                }}</span>
               </label>
               <div v-if="!localUseCustomPrompt" class="pl-5">
                 <label class="flex items-center gap-2 text-[10px]">
                   <input v-model="localAppendToPrompt" type="checkbox" />
-                  <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }"
-                    >Append custom text</span
-                  >
+                  <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
+                    getMessage('side_appendCustomText')
+                  }}</span>
                 </label>
                 <textarea
                   v-if="localAppendToPrompt"
@@ -210,7 +218,7 @@
                     fontFamily: 'var(--ac-font-mono, monospace)',
                   }"
                   rows="3"
-                  placeholder="Additional instructions to append..."
+                  :placeholder="getMessage('side_appendInstructionsPlaceholder')"
                 />
               </div>
               <label class="flex items-center gap-2 text-xs cursor-pointer">
@@ -219,7 +227,9 @@
                   :checked="localUseCustomPrompt"
                   @change="localUseCustomPrompt = true"
                 />
-                <span :style="{ color: 'var(--ac-text, #1a1a1a)' }">Use custom prompt</span>
+                <span :style="{ color: 'var(--ac-text, #1a1a1a)' }">{{
+                  getMessage('side_useCustomPrompt')
+                }}</span>
               </label>
               <textarea
                 v-if="localUseCustomPrompt"
@@ -233,7 +243,7 @@
                   fontFamily: 'var(--ac-font-mono, monospace)',
                 }"
                 rows="4"
-                placeholder="Enter custom system prompt..."
+                :placeholder="getMessage('side_customSystemPromptPlaceholder')"
               />
             </div>
           </div>
@@ -244,7 +254,7 @@
               class="text-[10px] font-bold uppercase tracking-wider"
               :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
             >
-              SDK Info
+              {{ getMessage('side_sdkInfoLabel') }}
             </label>
             <div
               class="text-[10px] space-y-1 p-2"
@@ -254,25 +264,33 @@
               }"
             >
               <div v-if="managementInfo.model" class="flex justify-between">
-                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">Active Model</span>
+                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
+                  getMessage('side_activeModelLabel')
+                }}</span>
                 <span class="font-mono" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
                   managementInfo.model
                 }}</span>
               </div>
               <div v-if="managementInfo.claudeCodeVersion" class="flex justify-between">
-                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">Claude Code</span>
+                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
+                  getMessage('side_claudeCodeLabel')
+                }}</span>
                 <span class="font-mono" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
                   managementInfo.claudeCodeVersion
                 }}</span>
               </div>
               <div v-if="managementInfo.tools?.length" class="flex justify-between">
-                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">Tools</span>
+                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
+                  getMessage('side_toolsLabel')
+                }}</span>
                 <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
                   managementInfo.tools.length
                 }}</span>
               </div>
               <div v-if="managementInfo.mcpServers?.length" class="flex justify-between">
-                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">MCP Servers</span>
+                <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
+                  getMessage('side_mcpServersLabel')
+                }}</span>
                 <span :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">{{
                   managementInfo.mcpServers.length
                 }}</span>
@@ -281,7 +299,7 @@
             <!-- Tool List (expandable) -->
             <details v-if="managementInfo.tools?.length" class="text-[10px]">
               <summary class="cursor-pointer" :style="{ color: 'var(--ac-link, #3b82f6)' }">
-                View tools ({{ managementInfo.tools.length }})
+                {{ getMessage('side_viewToolsCount', [String(managementInfo.tools.length)]) }}
               </summary>
               <div
                 class="mt-1 p-2 max-h-32 overflow-y-auto ac-scroll"
@@ -303,7 +321,9 @@
             <!-- MCP Server List (expandable) -->
             <details v-if="managementInfo.mcpServers?.length" class="text-[10px]">
               <summary class="cursor-pointer" :style="{ color: 'var(--ac-link, #3b82f6)' }">
-                View MCP servers ({{ managementInfo.mcpServers.length }})
+                {{
+                  getMessage('side_viewMcpServersCount', [String(managementInfo.mcpServers.length)])
+                }}
               </summary>
               <div
                 class="mt-1 p-2 max-h-32 overflow-y-auto ac-scroll"
@@ -349,7 +369,7 @@
           }"
           @click="handleClose"
         >
-          Cancel
+          {{ getMessage('side_cancel') }}
         </button>
         <button
           class="px-3 py-1.5 text-xs ac-btn"
@@ -361,7 +381,7 @@
           :disabled="isSaving"
           @click="handleSave"
         >
-          {{ isSaving ? 'Saving...' : 'Save' }}
+          {{ isSaving ? getMessage('side_savingStatus') : getMessage('side_save') }}
         </button>
       </div>
     </div>
@@ -382,6 +402,7 @@ import {
   getCodexReasoningEfforts,
   getDefaultModelForCli,
 } from '@/common/agent-models';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   open: boolean;

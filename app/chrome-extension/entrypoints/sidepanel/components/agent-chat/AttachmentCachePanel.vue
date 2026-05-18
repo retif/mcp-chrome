@@ -4,7 +4,7 @@
     class="fixed inset-0 z-50 flex items-center justify-center"
     role="dialog"
     aria-modal="true"
-    aria-label="Attachment cache management"
+    :aria-label="getMessage('side_acpDialogAria')"
     @click.self="handleClose"
   >
     <!-- Backdrop -->
@@ -27,10 +27,10 @@
       >
         <div class="min-w-0">
           <h2 class="text-sm font-semibold" :style="{ color: 'var(--ac-text, #1a1a1a)' }">
-            Attachment Cache
+            {{ getMessage('side_acpTitle') }}
           </h2>
           <p class="text-[10px] mt-0.5" :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }">
-            Manage cached images stored on disk by the agent server.
+            {{ getMessage('side_acpDescription') }}
           </p>
         </div>
 
@@ -45,7 +45,7 @@
               borderRadius: 'var(--ac-radius-button, 8px)',
               opacity: !serverReady || isLoading || isClearing ? 0.6 : 1,
             }"
-            title="Refresh"
+            :title="getMessage('side_acpRefreshTitle')"
             @click="refresh"
           >
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -66,7 +66,7 @@
               color: 'var(--ac-text-muted, #6e6e6e)',
               borderRadius: 'var(--ac-radius-button, 8px)',
             }"
-            aria-label="Close"
+            :aria-label="getMessage('side_acpCloseAria')"
             @click="handleClose"
           >
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -86,10 +86,10 @@
         <!-- Server not ready -->
         <div v-if="!serverReady" class="py-10 text-center">
           <div class="text-sm" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">
-            Agent server not ready.
+            {{ getMessage('side_acpServerNotReady') }}
           </div>
           <div class="text-[10px] mt-1" :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }">
-            Start or reconnect the server, then open this panel again.
+            {{ getMessage('side_acpServerNotReadyHint') }}
           </div>
         </div>
 
@@ -114,7 +114,7 @@
                 d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
               />
             </svg>
-            Loading attachment stats...
+            {{ getMessage('side_acpLoadingStats') }}
           </div>
         </div>
 
@@ -144,7 +144,7 @@
               :disabled="isLoading || isClearing"
               @click="refresh"
             >
-              Retry
+              {{ getMessage('side_acpRetry') }}
             </button>
             <button
               type="button"
@@ -156,7 +156,7 @@
               }"
               @click="handleClose"
             >
-              Close
+              {{ getMessage('side_acpCloseButton') }}
             </button>
           </div>
         </div>
@@ -176,13 +176,13 @@
                 class="text-[10px] font-bold uppercase tracking-wider"
                 :style="{ color: 'var(--ac-text-subtle)' }"
               >
-                Total Size
+                {{ getMessage('side_acpTotalSize') }}
               </div>
               <div class="text-sm font-semibold" :style="{ color: 'var(--ac-text)' }">
                 {{ formatBytes(totalBytes) }}
               </div>
               <div class="text-[10px]" :style="{ color: 'var(--ac-text-muted)' }">
-                {{ totalFiles.toLocaleString() }} files
+                {{ getMessage('side_acpFilesCount', [totalFiles.toLocaleString()]) }}
               </div>
             </div>
 
@@ -197,7 +197,7 @@
                 class="text-[10px] font-bold uppercase tracking-wider"
                 :style="{ color: 'var(--ac-text-subtle)' }"
               >
-                Root Directory
+                {{ getMessage('side_acpRootDirectory') }}
               </div>
               <div
                 class="text-[11px] font-mono truncate"
@@ -211,8 +211,10 @@
                 class="text-[10px] mt-0.5"
                 :style="{ color: 'var(--ac-text-subtle)' }"
               >
-                {{ orphanProjectIds.length }} orphan project{{
-                  orphanProjectIds.length === 1 ? '' : 's'
+                {{
+                  orphanProjectIds.length === 1
+                    ? getMessage('side_acpOrphanCountSingular', [String(orphanProjectIds.length)])
+                    : getMessage('side_acpOrphanCountPlural', [String(orphanProjectIds.length)])
                 }}
               </div>
             </div>
@@ -224,7 +226,7 @@
               class="text-[10px] font-bold uppercase tracking-wider"
               :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
             >
-              Projects
+              {{ getMessage('side_acpProjectsLabel') }}
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap justify-end">
@@ -235,7 +237,7 @@
                 :disabled="isClearing || selectableProjectIds.length === 0"
                 @click="selectAll"
               >
-                Select all
+                {{ getMessage('side_acpSelectAll') }}
               </button>
               <button
                 type="button"
@@ -244,7 +246,7 @@
                 :disabled="isClearing || selectableProjectIds.length === 0"
                 @click="invertSelection"
               >
-                Invert
+                {{ getMessage('side_acpInvert') }}
               </button>
               <button
                 type="button"
@@ -253,7 +255,7 @@
                 :disabled="isClearing || selectedCount === 0"
                 @click="clearSelection"
               >
-                Clear
+                {{ getMessage('side_acpClear') }}
               </button>
             </div>
           </div>
@@ -261,7 +263,7 @@
           <!-- Project List -->
           <div v-if="projectsSorted.length === 0" class="py-8 text-center">
             <div class="text-sm" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">
-              No attachment data found.
+              {{ getMessage('side_acpNoData') }}
             </div>
           </div>
 
@@ -302,7 +304,7 @@
                       color: 'var(--ac-text)',
                     }"
                   >
-                    orphan
+                    {{ getMessage('side_acpOrphanBadge') }}
                   </span>
                   <span
                     v-if="!p.exists"
@@ -313,7 +315,7 @@
                       border: 'var(--ac-border-width) solid var(--ac-chip-border)',
                     }"
                   >
-                    missing
+                    {{ getMessage('side_acpMissingBadge') }}
                   </span>
                 </div>
 
@@ -321,7 +323,9 @@
                   class="text-[10px] mt-0.5 flex flex-wrap items-center gap-2"
                   :style="{ color: 'var(--ac-text-subtle)' }"
                 >
-                  <span>{{ p.fileCount.toLocaleString() }} files</span>
+                  <span>{{
+                    getMessage('side_acpFilesCount', [p.fileCount.toLocaleString()])
+                  }}</span>
                   <span class="opacity-50">&middot;</span>
                   <span>{{ formatBytes(p.totalBytes) }}</span>
                 </div>
@@ -344,7 +348,7 @@
       >
         <div class="text-[10px] min-w-0" :style="{ color: 'var(--ac-text-subtle)' }">
           <span v-if="statusMessage">{{ statusMessage }}</span>
-          <span v-else> Select projects to remove cached attachment files from disk. </span>
+          <span v-else>{{ getMessage('side_acpFooterHint') }}</span>
         </div>
 
         <button
@@ -354,7 +358,11 @@
           :style="clearButtonStyle"
           @click="clearSelected"
         >
-          {{ isClearing ? 'Clearing...' : `Clear Selected (${selectedCount})` }}
+          {{
+            isClearing
+              ? getMessage('side_acpClearing')
+              : getMessage('side_acpClearSelected', [String(selectedCount)])
+          }}
         </button>
       </div>
     </div>
@@ -369,6 +377,7 @@ import type {
   AttachmentStatsResponse,
 } from 'chrome-mcp-shared';
 import { AGENT_SERVER_PORT_KEY } from '../../composables';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   open: boolean;

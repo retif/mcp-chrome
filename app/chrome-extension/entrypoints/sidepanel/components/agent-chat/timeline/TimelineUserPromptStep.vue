@@ -52,7 +52,7 @@
           v-else
           class="w-full h-full flex items-center justify-center"
           :style="{ color: 'var(--ac-text-subtle)' }"
-          title="Server not ready"
+          :title="getMessage('side_artServerNotReady')"
         >
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path
@@ -84,7 +84,7 @@
         class="fixed inset-0 z-50 flex items-center justify-center"
         role="dialog"
         aria-modal="true"
-        aria-label="Image preview"
+        :aria-label="getMessage('side_artImagePreview')"
       >
         <!-- Backdrop -->
         <div class="absolute inset-0 bg-black/60" @click="closeViewer" />
@@ -104,7 +104,7 @@
             type="button"
             class="absolute top-2 right-2 p-1 rounded-full transition-colors hover:bg-black/20 cursor-pointer"
             :style="{ color: 'white' }"
-            aria-label="Close image preview"
+            :aria-label="getMessage('side_artCloseImagePreview')"
             @click="closeViewer"
           >
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -138,6 +138,7 @@ import { computed, inject, onMounted, ref, watch } from 'vue';
 import MarkdownRender from 'markstream-vue';
 import 'markstream-vue/index.css';
 import { AGENT_SERVER_PORT_KEY, type TimelineItem } from '../../../composables';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   item: Extract<TimelineItem, { kind: 'user_prompt' }>;

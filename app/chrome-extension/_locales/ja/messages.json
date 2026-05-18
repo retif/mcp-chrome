@@ -334,5 +334,3177 @@
   },
   "pagesUnit": {
     "message": "ページ"
+  },
+  "welcomeCopied": {
+    "message": "Copied",
+    "description": "Copy button label after copying"
+  },
+  "welcomeCopy": {
+    "message": "Copy",
+    "description": "Copy button label"
+  },
+  "welcomeDiagDoctor": {
+    "message": "Doctor",
+    "description": "Diagnostics doctor command label"
+  },
+  "welcomeDiagAutoFix": {
+    "message": "Auto-fix",
+    "description": "Diagnostics auto-fix command label"
+  },
+  "welcomeAppTitle": {
+    "message": "Chrome MCP Server",
+    "description": "Welcome page main title"
+  },
+  "welcomeAppSubtitle": {
+    "message": "After the extension is installed, this is the only required step.",
+    "description": "Welcome page subtitle"
+  },
+  "welcomeTroubleshootingDocs": {
+    "message": "Troubleshooting Docs",
+    "description": "Header button to open troubleshooting docs"
+  },
+  "welcomeInstallHeadingPrefix": {
+    "message": "Install",
+    "description": "Prefix before the mcp-chrome-bridge code element in install heading"
+  },
+  "welcomeInstallDescription": {
+    "message": "The Chrome extension uses this local bridge to expose MCP tools to your client.",
+    "description": "Install section description"
+  },
+  "welcomeNodeVersionPrefix": {
+    "message": "Requires Node.js 20+. Check your version with",
+    "description": "Text before the node -v code snippet"
+  },
+  "welcomeNodeVersionSuffix": {
+    "message": ".",
+    "description": "Text after the node -v code snippet"
+  },
+  "welcomeMcpUrlHeading": {
+    "message": "MCP client URL (streamable HTTP)",
+    "description": "MCP client URL section heading"
+  },
+  "welcomeMcpUrlDescription": {
+    "message": "Use this URL in your MCP client (e.g., Claude Desktop, CherryStudio).",
+    "description": "MCP client URL section description"
+  },
+  "welcomeConnectTip": {
+    "message": "Tip: You can also open the extension popup and click \"Connect\" to copy a full client config snippet.",
+    "description": "Tip about copying client config from popup"
+  },
+  "welcomeTroubleshootingTitle": {
+    "message": "Troubleshooting",
+    "description": "Troubleshooting details summary title"
+  },
+  "welcomeTroubleshootingSubtitle": {
+    "message": "Use these only if the bridge fails to register or connect.",
+    "description": "Troubleshooting details summary subtitle"
+  },
+  "welcomeDiagnosticsTitle": {
+    "message": "Diagnostics",
+    "description": "Diagnostics block title"
+  },
+  "welcomeDiagnosticsDescPrefix": {
+    "message": "Run",
+    "description": "Text before the doctor code snippet"
+  },
+  "welcomeDiagnosticsDescSuffix": {
+    "message": "to check installation status. If it reports an error, run the auto-fix command.",
+    "description": "Text after the doctor code snippet"
+  },
+  "welcomeReportIssueTitle": {
+    "message": "Report an issue",
+    "description": "Report an issue card title"
+  },
+  "welcomeReportIssueDescription": {
+    "message": "Generate a diagnostic report and paste it into a GitHub issue.",
+    "description": "Report an issue card description"
+  },
+  "welcomeReportClipboardNote": {
+    "message": "This copies the report to your clipboard (sensitive info is automatically redacted).",
+    "description": "Note about report clipboard redaction"
+  },
+  "welcomeOpenDocsButton": {
+    "message": "Open troubleshooting docs",
+    "description": "Button to open troubleshooting docs"
+  },
+  "errorPrefix": {
+    "message": "Error: $1",
+    "description": "Generic error result prefix with message",
+    "placeholders": {
+      "message": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_fallbackNoticeApplied": {
+    "message": "Fallback suggestion applied: raised $1 priority",
+    "description": "Fallback promotion notice",
+    "placeholders": {
+      "type": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_undo": {
+    "message": "Undo",
+    "description": "Undo button label"
+  },
+  "bld_visualWorkflowEditor": {
+    "message": "Visual workflow editor",
+    "description": "Builder topbar tagline"
+  },
+  "bld_exportJsonTitle": {
+    "message": "Export JSON",
+    "description": "Export button tooltip"
+  },
+  "bld_export": {
+    "message": "Export",
+    "description": "Export button label"
+  },
+  "bld_importJsonTitle": {
+    "message": "Import JSON",
+    "description": "Import label tooltip"
+  },
+  "bld_import": {
+    "message": "Import",
+    "description": "Import button label"
+  },
+  "bld_renameWorkflowTitle": {
+    "message": "Rename workflow",
+    "description": "Rename workflow button tooltip and dialog title"
+  },
+  "bld_rename": {
+    "message": "Rename",
+    "description": "Rename button label"
+  },
+  "bld_manageTriggersTitle": {
+    "message": "Manage triggers",
+    "description": "Triggers button tooltip"
+  },
+  "bld_triggers": {
+    "message": "Triggers",
+    "description": "Triggers button label"
+  },
+  "bld_replayFromSelectedTitle": {
+    "message": "Replay from selected node",
+    "description": "Run-from-selected button tooltip"
+  },
+  "bld_runFromSelected": {
+    "message": "Run from selected",
+    "description": "Run-from-selected button label"
+  },
+  "bld_replayWholeFlowTitle": {
+    "message": "Replay whole flow from start",
+    "description": "Run button tooltip"
+  },
+  "bld_run": {
+    "message": "Run",
+    "description": "Run button label"
+  },
+  "bld_save": {
+    "message": "Save",
+    "description": "Save button label"
+  },
+  "bld_undoTitle": {
+    "message": "Undo (⌘/Ctrl+Z)",
+    "description": "Undo toolbar button tooltip"
+  },
+  "bld_redoTitle": {
+    "message": "Redo (⌘/Ctrl+Shift+Z)",
+    "description": "Redo toolbar button tooltip"
+  },
+  "bld_autoLayoutTitle": {
+    "message": "Auto layout",
+    "description": "Auto layout toolbar button tooltip"
+  },
+  "bld_fitViewTitle": {
+    "message": "Fit view",
+    "description": "Fit view toolbar button tooltip"
+  },
+  "bld_nameLabel": {
+    "message": "Name",
+    "description": "Rename dialog name label"
+  },
+  "bld_workflowNamePlaceholder": {
+    "message": "Workflow name",
+    "description": "Rename dialog name input placeholder"
+  },
+  "bld_descriptionLabel": {
+    "message": "Description",
+    "description": "Rename dialog description label"
+  },
+  "bld_optionalDescriptionPlaceholder": {
+    "message": "Optional description",
+    "description": "Rename dialog description placeholder"
+  },
+  "bld_workflowEditorTitle": {
+    "message": "Workflow Editor",
+    "description": "Default builder title"
+  },
+  "bld_editingTitle": {
+    "message": "Editing: $1",
+    "description": "Builder title while editing a workflow",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_workflowNotFoundToast": {
+    "message": "Workflow \"$1\" not found, created a new workflow",
+    "description": "Toast when requested workflow is missing",
+    "placeholders": {
+      "flowId": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_loadWorkflowFailedToast": {
+    "message": "Failed to load workflow: $1",
+    "description": "Toast on workflow load failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_newWorkflowTitle": {
+    "message": "New Workflow",
+    "description": "Builder title for a new workflow"
+  },
+  "bld_scheduleOnceUnsupportedToast": {
+    "message": "Node $1 schedule #$2: V3 does not yet support one-time schedules (once), skipped",
+    "description": "Toast for unsupported one-time schedule",
+    "placeholders": {
+      "nodeId": {
+        "content": "$1"
+      },
+      "index": {
+        "content": "$2"
+      }
+    }
+  },
+  "bld_scheduleCronConvertFailedToast": {
+    "message": "Node $1 schedule #$2: cannot convert to cron (type=$3), skipped",
+    "description": "Toast when schedule cannot convert to cron",
+    "placeholders": {
+      "nodeId": {
+        "content": "$1"
+      },
+      "index": {
+        "content": "$2"
+      },
+      "type": {
+        "content": "$3"
+      }
+    }
+  },
+  "bld_saveFailedToast": {
+    "message": "Save failed: $1",
+    "description": "Toast on save failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_exportFailedToast": {
+    "message": "Export failed: $1",
+    "description": "Toast on export failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_importNoDataToast": {
+    "message": "Import failed: no workflow data found",
+    "description": "Toast when import has no data"
+  },
+  "bld_importFailedToast": {
+    "message": "Import failed: $1",
+    "description": "Toast on import failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_runFailedToast": {
+    "message": "Run failed: $1",
+    "description": "Toast on run failure",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_savingStatus": {
+    "message": "Saving…",
+    "description": "Builder save status: saving"
+  },
+  "bld_savedStatus": {
+    "message": "Saved",
+    "description": "Builder save status: saved"
+  },
+  "side_sessionSettingsTitle": {
+    "message": "Session Settings",
+    "description": "Session settings panel title"
+  },
+  "side_loadingSessionInfo": {
+    "message": "Loading session info...",
+    "description": "Loading state for session info"
+  },
+  "side_sessionInfoLabel": {
+    "message": "Session Info",
+    "description": "Session info section label"
+  },
+  "side_engineLabel": {
+    "message": "Engine",
+    "description": "Engine row label"
+  },
+  "side_unknownEngine": {
+    "message": "Unknown",
+    "description": "Fallback when engine name unknown"
+  },
+  "side_modelLabel": {
+    "message": "Model",
+    "description": "Model label"
+  },
+  "side_engineSessionLabel": {
+    "message": "Engine Session",
+    "description": "Engine session row label"
+  },
+  "side_modelDefaultServerSetting": {
+    "message": "Default (server setting)",
+    "description": "Default model option"
+  },
+  "side_reasoningEffortLabel": {
+    "message": "Reasoning Effort",
+    "description": "Reasoning effort section label"
+  },
+  "side_reasoningEffortHelp": {
+    "message": "Controls the reasoning depth. Higher effort = better quality but slower.",
+    "description": "Reasoning effort help text"
+  },
+  "side_reasoningEffortXhighNote": {
+    "message": "Note: xhigh is only available for gpt-5.2 and gpt-5.1-codex-max models.",
+    "description": "Note about xhigh availability"
+  },
+  "side_permissionModeLabel": {
+    "message": "Permission Mode",
+    "description": "Permission mode section label"
+  },
+  "side_permissionModeHelp": {
+    "message": "Controls how the Claude SDK handles tool approval requests.",
+    "description": "Permission mode help text"
+  },
+  "side_systemPromptLabel": {
+    "message": "System Prompt",
+    "description": "System prompt section label"
+  },
+  "side_usePresetClaudeCode": {
+    "message": "Use preset (claude_code)",
+    "description": "Use preset radio label"
+  },
+  "side_appendCustomText": {
+    "message": "Append custom text",
+    "description": "Append custom text checkbox label"
+  },
+  "side_appendInstructionsPlaceholder": {
+    "message": "Additional instructions to append...",
+    "description": "Append textarea placeholder"
+  },
+  "side_useCustomPrompt": {
+    "message": "Use custom prompt",
+    "description": "Use custom prompt radio label"
+  },
+  "side_customSystemPromptPlaceholder": {
+    "message": "Enter custom system prompt...",
+    "description": "Custom system prompt placeholder"
+  },
+  "side_sdkInfoLabel": {
+    "message": "SDK Info",
+    "description": "SDK info section label"
+  },
+  "side_activeModelLabel": {
+    "message": "Active Model",
+    "description": "Active model row label"
+  },
+  "side_claudeCodeLabel": {
+    "message": "Claude Code",
+    "description": "Claude Code version row label"
+  },
+  "side_toolsLabel": {
+    "message": "Tools",
+    "description": "Tools count row label"
+  },
+  "side_mcpServersLabel": {
+    "message": "MCP Servers",
+    "description": "MCP servers count row label"
+  },
+  "side_viewToolsCount": {
+    "message": "View tools ($1)",
+    "description": "Expandable tools summary",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_viewMcpServersCount": {
+    "message": "View MCP servers ($1)",
+    "description": "Expandable MCP servers summary",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_savingStatus": {
+    "message": "Saving...",
+    "description": "Generic saving status"
+  },
+  "side_wfSearchPlaceholder": {
+    "message": "Search workflows...",
+    "description": "Workflow search placeholder"
+  },
+  "side_wfRefreshTitle": {
+    "message": "Refresh",
+    "description": "Refresh button tooltip"
+  },
+  "side_wfNewButton": {
+    "message": "New",
+    "description": "New workflow button label"
+  },
+  "side_wfCurrentPageOnly": {
+    "message": "Current page only",
+    "description": "Filter toggle label"
+  },
+  "side_wfCountSingular": {
+    "message": "$1 workflow",
+    "description": "Workflow count, singular",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_wfCountPlural": {
+    "message": "$1 workflows",
+    "description": "Workflow count, plural",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_wfRunHistory": {
+    "message": "Run History",
+    "description": "Run history section label"
+  },
+  "side_wfTriggers": {
+    "message": "Triggers",
+    "description": "Triggers section label"
+  },
+  "side_wfAddTriggerTitle": {
+    "message": "Add trigger",
+    "description": "Add trigger button tooltip"
+  },
+  "side_wfEditTriggerTitle": {
+    "message": "Edit",
+    "description": "Edit trigger button tooltip"
+  },
+  "side_wfDeleteTriggerTitle": {
+    "message": "Delete",
+    "description": "Delete trigger button tooltip"
+  },
+  "side_apmSettingsLabel": {
+    "message": "Settings",
+    "description": "Project menu settings section label"
+  },
+  "side_apmCliLabel": {
+    "message": "CLI",
+    "description": "CLI selection label"
+  },
+  "side_apmCliAuto": {
+    "message": "Auto",
+    "description": "CLI auto option"
+  },
+  "side_apmModelLabel": {
+    "message": "Model",
+    "description": "Model selection label"
+  },
+  "side_apmModelDefault": {
+    "message": "Default",
+    "description": "Model default option"
+  },
+  "side_apmEffortLabel": {
+    "message": "Effort",
+    "description": "Reasoning effort label"
+  },
+  "side_apmReasoningEffortHelp": {
+    "message": "Applies to new sessions. Edit existing session in Session Settings.",
+    "description": "Reasoning effort help in project menu"
+  },
+  "side_apmCcrLabel": {
+    "message": "CCR",
+    "description": "CCR option label"
+  },
+  "side_apmCcrTitle": {
+    "message": "Use Claude Code Router for API routing",
+    "description": "CCR option tooltip"
+  },
+  "side_apmUseCcr": {
+    "message": "Use Claude Code Router",
+    "description": "CCR checkbox label"
+  },
+  "side_apmMcpLabel": {
+    "message": "MCP",
+    "description": "Chrome MCP option label"
+  },
+  "side_apmMcpTitle": {
+    "message": "Enable local Chrome MCP server integration",
+    "description": "Chrome MCP option tooltip"
+  },
+  "side_apmEnableChromeMcp": {
+    "message": "Enable Chrome MCP Server",
+    "description": "Chrome MCP checkbox label"
+  },
+  "side_apmSaveSettings": {
+    "message": "Save Settings",
+    "description": "Save settings button label"
+  },
+  "side_cliRootOverride": {
+    "message": "Root override",
+    "description": "Root override label"
+  },
+  "side_cliRootOverridePlaceholder": {
+    "message": "Optional override path; defaults to selected project workspace",
+    "description": "Root override placeholder"
+  },
+  "side_cliLabel": {
+    "message": "CLI",
+    "description": "CLI label"
+  },
+  "side_cliAutoOption": {
+    "message": "Auto (per project / server default)",
+    "description": "CLI auto option"
+  },
+  "side_cliModelLabel": {
+    "message": "Model",
+    "description": "Model label"
+  },
+  "side_cliModelDefault": {
+    "message": "Default",
+    "description": "Model default option"
+  },
+  "side_cliCcrTitle": {
+    "message": "Use Claude Code Router for API routing",
+    "description": "CCR option tooltip"
+  },
+  "side_cliCcrLabel": {
+    "message": "CCR",
+    "description": "CCR label"
+  },
+  "side_wliRunTitle": {
+    "message": "Run workflow",
+    "description": "Run workflow button tooltip"
+  },
+  "side_wliEditTitle": {
+    "message": "Edit workflow",
+    "description": "Edit workflow button tooltip"
+  },
+  "side_wliMoreActionsTitle": {
+    "message": "More actions",
+    "description": "More actions button tooltip"
+  },
+  "side_wliExport": {
+    "message": "Export",
+    "description": "Export menu item"
+  },
+  "side_wliDelete": {
+    "message": "Delete",
+    "description": "Delete menu item"
+  },
+  "side_wliUntitled": {
+    "message": "Untitled",
+    "description": "Untitled workflow fallback"
+  },
+  "side_wliNoDescription": {
+    "message": "No description",
+    "description": "No description fallback"
+  },
+  "side_pcfNameLabel": {
+    "message": "Name",
+    "description": "Project name label"
+  },
+  "side_pcfNamePlaceholder": {
+    "message": "Project name",
+    "description": "Project name placeholder"
+  },
+  "side_pcfRootLabel": {
+    "message": "Root",
+    "description": "Root path label"
+  },
+  "side_pcfLoading": {
+    "message": "Loading...",
+    "description": "Loading placeholder"
+  },
+  "side_pcfSelectDirectory": {
+    "message": "Select a directory",
+    "description": "Select directory placeholder"
+  },
+  "side_pcfUseDefaultTitle": {
+    "message": "Use default directory (~/.chrome-mcp-agent/workspaces/...)",
+    "description": "Default directory button tooltip"
+  },
+  "side_pcfDefault": {
+    "message": "Default",
+    "description": "Default directory button label"
+  },
+  "side_pcfPickerTitle": {
+    "message": "Open system directory picker",
+    "description": "Directory picker button tooltip"
+  },
+  "side_pcfBrowse": {
+    "message": "Browse",
+    "description": "Browse button label"
+  },
+  "side_pcfCreating": {
+    "message": "Creating...",
+    "description": "Creating status"
+  },
+  "side_pcfCreate": {
+    "message": "Create",
+    "description": "Create button label"
+  },
+  "side_artEditComingSoon": {
+    "message": "Edit (coming soon)",
+    "description": "Edit button tooltip placeholder"
+  },
+  "side_artServerNotReady": {
+    "message": "Server not ready",
+    "description": "Attachment fallback tooltip"
+  },
+  "side_artImagePreview": {
+    "message": "Image preview",
+    "description": "Image viewer dialog aria-label"
+  },
+  "side_artCloseImagePreview": {
+    "message": "Close image preview",
+    "description": "Close image viewer aria-label"
+  },
+  "side_psProjectLabel": {
+    "message": "Project",
+    "description": "Project selector label"
+  },
+  "side_psNewProjectTitle": {
+    "message": "Create new project from a directory",
+    "description": "New project button tooltip"
+  },
+  "side_psNewButton": {
+    "message": "New",
+    "description": "New project button label"
+  },
+  "side_psPathLabel": {
+    "message": "Path",
+    "description": "Workspace path label"
+  },
+  "side_ecRevertChangesAria": {
+    "message": "Revert changes to $1",
+    "description": "Revert button aria-label",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_ecRevertChangesTitle": {
+    "message": "Revert all changes to $1",
+    "description": "Revert button tooltip",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_ecStyleLabel": {
+    "message": "Style",
+    "description": "Style changes heading"
+  },
+  "side_ecTextLabel": {
+    "message": "Text",
+    "description": "Text changes heading"
+  },
+  "side_ecClassLabel": {
+    "message": "Class",
+    "description": "Class changes heading"
+  },
+  "side_ecBeforeLabel": {
+    "message": "before",
+    "description": "Before-value label"
+  },
+  "side_ecAfterLabel": {
+    "message": "after",
+    "description": "After-value label"
+  },
+  "side_ecEmptyValue": {
+    "message": "(empty)",
+    "description": "Empty value fallback"
+  },
+  "side_cdExpandedEditor": {
+    "message": "Expanded editor",
+    "description": "Expanded editor aria-label"
+  },
+  "side_cdCloseExpandedEditor": {
+    "message": "Close expanded editor",
+    "description": "Close expanded editor aria-label"
+  },
+  "side_cdRemoveImage": {
+    "message": "Remove image",
+    "description": "Remove image button tooltip"
+  },
+  "side_acpDialogAria": {
+    "message": "Attachment cache management",
+    "description": "Attachment cache dialog aria-label"
+  },
+  "side_acpTitle": {
+    "message": "Attachment Cache",
+    "description": "Attachment cache panel title"
+  },
+  "side_acpDescription": {
+    "message": "Manage cached images stored on disk by the agent server.",
+    "description": "Attachment cache description"
+  },
+  "side_acpRefreshTitle": {
+    "message": "Refresh",
+    "description": "Refresh button tooltip"
+  },
+  "side_acpCloseAria": {
+    "message": "Close",
+    "description": "Close button aria-label"
+  },
+  "side_acpServerNotReady": {
+    "message": "Agent server not ready.",
+    "description": "Server not ready message"
+  },
+  "side_acpServerNotReadyHint": {
+    "message": "Start or reconnect the server, then open this panel again.",
+    "description": "Server not ready hint"
+  },
+  "side_acpLoadingStats": {
+    "message": "Loading attachment stats...",
+    "description": "Loading attachment stats message"
+  },
+  "side_acpRetry": {
+    "message": "Retry",
+    "description": "Retry button label"
+  },
+  "side_acpCloseButton": {
+    "message": "Close",
+    "description": "Close button label"
+  },
+  "side_acpTotalSize": {
+    "message": "Total Size",
+    "description": "Total size stat label"
+  },
+  "side_acpFilesCount": {
+    "message": "$1 files",
+    "description": "Files count",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_acpRootDirectory": {
+    "message": "Root Directory",
+    "description": "Root directory stat label"
+  },
+  "side_acpOrphanCountSingular": {
+    "message": "$1 orphan project",
+    "description": "Orphan project count, singular",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_acpOrphanCountPlural": {
+    "message": "$1 orphan projects",
+    "description": "Orphan project count, plural",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_acpProjectsLabel": {
+    "message": "Projects",
+    "description": "Projects section label"
+  },
+  "side_acpSelectAll": {
+    "message": "Select all",
+    "description": "Select all button"
+  },
+  "side_acpInvert": {
+    "message": "Invert",
+    "description": "Invert selection button"
+  },
+  "side_acpClear": {
+    "message": "Clear",
+    "description": "Clear selection button"
+  },
+  "side_acpNoData": {
+    "message": "No attachment data found.",
+    "description": "No attachment data message"
+  },
+  "side_acpOrphanBadge": {
+    "message": "orphan",
+    "description": "Orphan project badge"
+  },
+  "side_acpMissingBadge": {
+    "message": "missing",
+    "description": "Missing project badge"
+  },
+  "side_acpFooterHint": {
+    "message": "Select projects to remove cached attachment files from disk.",
+    "description": "Footer hint"
+  },
+  "side_acpClearing": {
+    "message": "Clearing...",
+    "description": "Clearing status"
+  },
+  "side_acpClearSelected": {
+    "message": "Clear Selected ($1)",
+    "description": "Clear selected button with count",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_sliOpenProject": {
+    "message": "Open project",
+    "description": "Open project button tooltip"
+  },
+  "side_sliRename": {
+    "message": "Rename",
+    "description": "Rename button tooltip"
+  },
+  "side_sliDelete": {
+    "message": "Delete",
+    "description": "Delete button tooltip"
+  },
+  "side_sliThisSession": {
+    "message": "this session",
+    "description": "Fallback session name in delete confirm"
+  },
+  "side_sliDeleteConfirm": {
+    "message": "Delete \"$1\"?",
+    "description": "Delete session confirm prompt",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_dbgTitle": {
+    "message": "RR V3 Debugger",
+    "description": "Debugger panel title"
+  },
+  "side_dbgReconnecting": {
+    "message": "Reconnecting…",
+    "description": "Reconnecting status"
+  },
+  "side_dbgReconnect": {
+    "message": "Reconnect",
+    "description": "Reconnect button label"
+  },
+  "side_dbgStateLabel": {
+    "message": "State",
+    "description": "State section label"
+  },
+  "side_dbgWorking": {
+    "message": "Working…",
+    "description": "Working status"
+  },
+  "side_dbgPendingCount": {
+    "message": "Pending: $1",
+    "description": "Pending RPC count",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_dbgAttach": {
+    "message": "Attach",
+    "description": "Attach debugger button"
+  },
+  "side_dbgDetach": {
+    "message": "Detach",
+    "description": "Detach debugger button"
+  },
+  "side_dbgPause": {
+    "message": "Pause",
+    "description": "Pause button"
+  },
+  "side_dbgResume": {
+    "message": "Resume",
+    "description": "Resume button"
+  },
+  "side_dbgStepOver": {
+    "message": "Step Over",
+    "description": "Step over button"
+  },
+  "side_dbgBreakpointsLabel": {
+    "message": "Breakpoints",
+    "description": "Breakpoints section label"
+  },
+  "side_dbgNoBreakpoints": {
+    "message": "No breakpoints set.",
+    "description": "No breakpoints message"
+  },
+  "side_ciInputPlaceholder": {
+    "message": "Ask the agent to work with your browser via MCP...",
+    "description": "Chat input placeholder"
+  },
+  "side_ciAttachImagesTitle": {
+    "message": "Attach images",
+    "description": "Attach images button tooltip"
+  },
+  "side_ciAttach": {
+    "message": "Attach",
+    "description": "Attach button label"
+  },
+  "side_ciAgentThinking": {
+    "message": "Agent is thinking...",
+    "description": "Agent thinking status"
+  },
+  "side_ciReady": {
+    "message": "Ready",
+    "description": "Ready status"
+  },
+  "side_ciCancelling": {
+    "message": "Cancelling...",
+    "description": "Cancelling status"
+  },
+  "side_ciStop": {
+    "message": "Stop",
+    "description": "Stop button label"
+  },
+  "side_ciSending": {
+    "message": "Sending...",
+    "description": "Sending status"
+  },
+  "side_ciSend": {
+    "message": "Send",
+    "description": "Send button label"
+  },
+  "side_atbBackToSessions": {
+    "message": "Back to sessions",
+    "description": "Back to sessions button tooltip"
+  },
+  "side_atbOpenProjectTitle": {
+    "message": "Open project in VS Code or Terminal",
+    "description": "Open project button tooltip"
+  },
+  "side_asmSessionsLabel": {
+    "message": "Sessions",
+    "description": "Sessions menu label"
+  },
+  "side_asmLoadingSessions": {
+    "message": "Loading sessions...",
+    "description": "Loading sessions message"
+  },
+  "side_asmNoSessions": {
+    "message": "No sessions yet",
+    "description": "No sessions empty state"
+  },
+  "side_asmRenameSession": {
+    "message": "Rename session",
+    "description": "Rename session button tooltip"
+  },
+  "side_asmDeleteSession": {
+    "message": "Delete session",
+    "description": "Delete session button tooltip"
+  },
+  "side_asmDeleteConfirm": {
+    "message": "Delete this session? This cannot be undone.",
+    "description": "Delete session confirm"
+  },
+  "side_aopVsCode": {
+    "message": "VS Code",
+    "description": "VS Code menu option"
+  },
+  "side_aopTerminal": {
+    "message": "Terminal",
+    "description": "Terminal menu option"
+  },
+  "side_acmRemoveImage": {
+    "message": "Remove image",
+    "description": "Remove image button tooltip"
+  },
+  "side_acmExpandEditor": {
+    "message": "Expand editor",
+    "description": "Expand editor button tooltip"
+  },
+  "side_acmStop": {
+    "message": "Stop",
+    "description": "Stop button tooltip"
+  },
+  "side_acmSend": {
+    "message": "Send",
+    "description": "Send button tooltip"
+  },
+  "side_acmStopRequest": {
+    "message": "Stop request",
+    "description": "Stop request aria-label"
+  },
+  "side_acmSendMessage": {
+    "message": "Send message",
+    "description": "Send message aria-label"
+  },
+  "side_acmResetConfirm": {
+    "message": "Reset this conversation? All messages will be deleted and the session will start fresh.",
+    "description": "Reset conversation confirm"
+  },
+  "side_acsDismissError": {
+    "message": "Dismiss error",
+    "description": "Dismiss error aria-label"
+  },
+  "side_acsDismiss": {
+    "message": "Dismiss",
+    "description": "Dismiss button tooltip"
+  },
+  "side_acsTokensTooltip": {
+    "message": "Input: $1, Output: $2",
+    "description": "Token usage tooltip",
+    "placeholders": {
+      "input": {
+        "content": "$1"
+      },
+      "output": {
+        "content": "$2"
+      }
+    }
+  },
+  "side_acsTokensCount": {
+    "message": "$1 tokens",
+    "description": "Token count label",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_acsDurationTooltip": {
+    "message": "Duration: $1s, Turns: $2",
+    "description": "Duration tooltip",
+    "placeholders": {
+      "duration": {
+        "content": "$1"
+      },
+      "turns": {
+        "content": "$2"
+      }
+    }
+  },
+  "side_acsAgentPreview": {
+    "message": "Agent Preview",
+    "description": "Default footer label"
+  },
+  "side_asvSearchPlaceholder": {
+    "message": "Search sessions...",
+    "description": "Session search placeholder"
+  },
+  "side_asvCreating": {
+    "message": "Creating...",
+    "description": "Creating session status"
+  },
+  "side_asvNew": {
+    "message": "New",
+    "description": "New session button label"
+  },
+  "side_asvLoadingSessions": {
+    "message": "Loading sessions...",
+    "description": "Loading sessions message"
+  },
+  "side_asvNoMatchingSessions": {
+    "message": "No matching sessions",
+    "description": "No matching sessions empty state"
+  },
+  "side_asvNoSessionsYet": {
+    "message": "No sessions yet",
+    "description": "No sessions empty state"
+  },
+  "side_asvTryDifferentSearch": {
+    "message": "Try a different search term",
+    "description": "Empty search hint"
+  },
+  "side_asvStartConversation": {
+    "message": "Start a new conversation with AI",
+    "description": "Empty state hint"
+  },
+  "side_asvStartNewSession": {
+    "message": "Start New Session",
+    "description": "Start new session button"
+  },
+  "side_asetCometCaret": {
+    "message": "Comet caret",
+    "description": "Comet caret toggle label"
+  },
+  "side_agcComposerPlaceholder": {
+    "message": "Ask Claude to write code...",
+    "description": "Composer placeholder in AgentChat"
+  },
+  "side_agcOpenProjectFailed": {
+    "message": "Failed to open project: $1",
+    "description": "Open project failure alert",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_sidebarSearchPlaceholder": {
+    "message": "Insert node...",
+    "description": "Sidebar node search input placeholder"
+  },
+  "bld_catFlow": {
+    "message": "Flow",
+    "description": "Sidebar category divider: Flow"
+  },
+  "bld_catTools": {
+    "message": "Tools",
+    "description": "Sidebar category divider: Tools"
+  },
+  "bld_catTabs": {
+    "message": "Tabs",
+    "description": "Sidebar category divider: Tabs"
+  },
+  "bld_catLogic": {
+    "message": "Logic",
+    "description": "Sidebar category divider: Logic"
+  },
+  "bld_tpTriggers": {
+    "message": "Triggers",
+    "description": "Trigger panel header title"
+  },
+  "bld_tpRefresh": {
+    "message": "Refresh",
+    "description": "Trigger panel refresh button"
+  },
+  "bld_tpClose": {
+    "message": "Close",
+    "description": "Trigger panel close button title"
+  },
+  "bld_tpAddTrigger": {
+    "message": "Add Trigger",
+    "description": "Trigger panel add section title"
+  },
+  "bld_tpAddInterval": {
+    "message": "+ Interval",
+    "description": "Trigger panel add interval button"
+  },
+  "bld_tpAddOnce": {
+    "message": "+ Once",
+    "description": "Trigger panel add once button"
+  },
+  "bld_tpOtherTypesHint": {
+    "message": "Other types (url/cron/command/contextMenu/dom) are configured via trigger nodes.",
+    "description": "Trigger panel hint about other trigger types"
+  },
+  "bld_tpLoading": {
+    "message": "Loading...",
+    "description": "Trigger panel loading state"
+  },
+  "bld_tpNoTriggers": {
+    "message": "No triggers configured",
+    "description": "Trigger panel empty state"
+  },
+  "bld_tpEnabled": {
+    "message": "Enabled",
+    "description": "Trigger enabled toggle label"
+  },
+  "bld_tpFire": {
+    "message": "Fire",
+    "description": "Manual trigger fire button"
+  },
+  "bld_tpEdit": {
+    "message": "Edit",
+    "description": "Edit trigger button title"
+  },
+  "bld_tpDelete": {
+    "message": "Delete",
+    "description": "Delete trigger button title"
+  },
+  "bld_tpEditViaNode": {
+    "message": "Edit via trigger node in Builder",
+    "description": "Tooltip for node-managed trigger toggle"
+  },
+  "bld_tpType": {
+    "message": "Type",
+    "description": "Trigger editor type label"
+  },
+  "bld_tpOptInterval": {
+    "message": "interval",
+    "description": "Trigger editor type option: interval"
+  },
+  "bld_tpOptOnce": {
+    "message": "once",
+    "description": "Trigger editor type option: once"
+  },
+  "bld_tpIntervalMinutes": {
+    "message": "Interval (minutes)",
+    "description": "Trigger editor interval minutes label"
+  },
+  "bld_tpIntervalHint": {
+    "message": "Uses chrome.alarms.periodInMinutes for repeating triggers.",
+    "description": "Trigger editor interval hint"
+  },
+  "bld_tpTriggerTime": {
+    "message": "Trigger Time",
+    "description": "Trigger editor once time label"
+  },
+  "bld_tpOnceHint": {
+    "message": "Will auto-disable after firing. Time is in local timezone.",
+    "description": "Trigger editor once hint"
+  },
+  "bld_tpCancel": {
+    "message": "Cancel",
+    "description": "Trigger editor cancel button"
+  },
+  "bld_tpSave": {
+    "message": "Save",
+    "description": "Trigger editor save button"
+  },
+  "bld_tpOwnerViaNode": {
+    "message": "via trigger node",
+    "description": "Trigger ownership label: node-managed"
+  },
+  "bld_tpOwnerExternal": {
+    "message": "external",
+    "description": "Trigger ownership label: external"
+  },
+  "bld_tpDescManual": {
+    "message": "Manual trigger (fire via button)",
+    "description": "Trigger description: manual"
+  },
+  "bld_tpFlowIdEmpty": {
+    "message": "Flow ID is empty",
+    "description": "Toast: flow id empty"
+  },
+  "bld_tpInvalidTime": {
+    "message": "Invalid trigger time format",
+    "description": "Toast: invalid time"
+  },
+  "bld_tpTimeInPast": {
+    "message": "Trigger time is in the past. It may fire immediately.",
+    "description": "Toast: time in past warning"
+  },
+  "bld_tpRunEnqueued": {
+    "message": "run enqueued",
+    "description": "Fallback text when manual trigger has no run id"
+  },
+  "bld_fieldCodePlaceholder": {
+    "message": "/* code */",
+    "description": "Default placeholder for code field widget"
+  },
+  "bld_viOriginNode": {
+    "message": "node",
+    "description": "Variable suggestion origin fallback label: node"
+  },
+  "bld_viOriginGlobal": {
+    "message": "global",
+    "description": "Variable suggestion origin label: global"
+  },
+  "bld_tpCurrentTriggers": {
+    "message": "Current Triggers ($COUNT$)",
+    "description": "Trigger panel list header with count",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpEditorTitleCreate": {
+    "message": "Create $KIND$ Trigger",
+    "description": "Trigger editor title (create mode)",
+    "placeholders": {
+      "KIND": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpEditorTitleEdit": {
+    "message": "Edit $KIND$ Trigger",
+    "description": "Trigger editor title (edit mode)",
+    "placeholders": {
+      "KIND": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescUrl": {
+    "message": "URL match rules: $COUNT$",
+    "description": "Trigger description: url match rules",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescCron": {
+    "message": "cron: $CRON$",
+    "description": "Trigger description: cron without timezone",
+    "placeholders": {
+      "CRON": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescCronTz": {
+    "message": "cron: $CRON$ ($TZ$)",
+    "description": "Trigger description: cron with timezone",
+    "placeholders": {
+      "CRON": {
+        "content": "$1"
+      },
+      "TZ": {
+        "content": "$2"
+      }
+    }
+  },
+  "bld_tpDescInterval": {
+    "message": "Every $MIN$ minute(s)",
+    "description": "Trigger description: interval",
+    "placeholders": {
+      "MIN": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescOnce": {
+    "message": "At $TIME$",
+    "description": "Trigger description: once",
+    "placeholders": {
+      "TIME": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescCommand": {
+    "message": "commandKey: $KEY$",
+    "description": "Trigger description: command",
+    "placeholders": {
+      "KEY": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescContextMenu": {
+    "message": "title: $TITLE$",
+    "description": "Trigger description: contextMenu",
+    "placeholders": {
+      "TITLE": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpDescDom": {
+    "message": "selector: $SEL$",
+    "description": "Trigger description: dom",
+    "placeholders": {
+      "SEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpTriggered": {
+    "message": "Triggered: $RUN$",
+    "description": "Toast: manual trigger fired",
+    "placeholders": {
+      "RUN": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_tpConfirmDelete": {
+    "message": "Delete trigger?\n\n$ID$",
+    "description": "Confirm dialog: delete trigger",
+    "placeholders": {
+      "ID": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_viVarFromNode": {
+    "message": "$KEY$ · from $NODE$",
+    "description": "Variable suggestion tooltip: from node",
+    "placeholders": {
+      "KEY": {
+        "content": "$1"
+      },
+      "NODE": {
+        "content": "$2"
+      }
+    }
+  },
+  "bld_viVarGlobal": {
+    "message": "$KEY$ · global",
+    "description": "Variable suggestion tooltip: global",
+    "placeholders": {
+      "KEY": {
+        "content": "$1"
+      }
+    }
+  },
+  "prop_http_method": {
+    "message": "Request method",
+    "description": "HTTP node: request method field label"
+  },
+  "prop_trigger_contextMenuTitle": {
+    "message": "Context Menu",
+    "description": "Trigger: context menu section title"
+  },
+  "bld_valSwitchTabMissingTarget": {
+    "message": "SwitchTab: a tabId or URL/title match is required",
+    "description": "Node validation error: switch tab target"
+  },
+  "placeholderScriptHint": {
+    "message": "Paste JS/CSS/TM here",
+    "description": "script textarea placeholder"
+  },
+  "prop_switchTab_urlContainsLabel": {
+    "message": "URL Contains (optional)",
+    "description": "Switch tab: URL contains label"
+  },
+  "side_edit": {
+    "message": "Edit",
+    "description": "Edit marker action title"
+  },
+  "prop_loop_defaultItem": {
+    "message": "Default item",
+    "description": "Loop elements: item var placeholder"
+  },
+  "bld_nodeName": {
+    "message": "Node name",
+    "description": "Property panel node name label"
+  },
+  "prop_execFlow_targetFlow": {
+    "message": "Target workflow",
+    "description": "ExecuteFlow node: target workflow field label"
+  },
+  "prop_navigate_urlLabel": {
+    "message": "URL",
+    "description": "Navigate node: URL field label"
+  },
+  "prop_fieldKeySeq_help": {
+    "message": "Example: Backspace Enter or cmd+a",
+    "description": "Field key sequence widget: help text"
+  },
+  "bld_generalSettings": {
+    "message": "General settings",
+    "description": "Property panel general settings section title"
+  },
+  "side_addMarker": {
+    "message": "Add Annotation",
+    "description": "Add marker button/title"
+  },
+  "worldAuto": {
+    "message": "auto",
+    "description": "world auto"
+  },
+  "bld_nodeTypeClick": {
+    "message": "Click",
+    "description": "Node type label: click"
+  },
+  "modeLabel": {
+    "message": "Mode",
+    "description": "mode select label"
+  },
+  "prop_scroll_containerHint": {
+    "message": "Container must support scrollTo(top,left)",
+    "description": "Scroll node: container hint"
+  },
+  "modePersistent": {
+    "message": "persistent",
+    "description": "mode persistent"
+  },
+  "runOnceButton": {
+    "message": "Run Once (CDP)",
+    "description": "run once button"
+  },
+  "bld_nodeTypeScript": {
+    "message": "Script",
+    "description": "Node type label: script"
+  },
+  "prop_switchFrame_hint": {
+    "message": "Same-origin/injectable frames only; empty returns to top page",
+    "description": "Switch frame: hint"
+  },
+  "popup_workflowTitle": {
+    "message": "Workflow Management",
+    "description": "Workflow entry title"
+  },
+  "allFramesLabel": {
+    "message": "All Frames",
+    "description": "allFrames checkbox"
+  },
+  "prop_screenshot_saveAsPlaceholder": {
+    "message": "Variable name, e.g. shot",
+    "description": "Screenshot: save as variable placeholder"
+  },
+  "bld_valMissingWaitCondition": {
+    "message": "Missing wait condition",
+    "description": "Node validation error: wait condition"
+  },
+  "popup_elementMarkerDesc": {
+    "message": "Manage page element annotations",
+    "description": "Element marker management entry description"
+  },
+  "side_loadingWakingSilicon": {
+    "message": "Waking up my silicon friend",
+    "description": "Random loading text"
+  },
+  "popup_quickToolsTitle": {
+    "message": "Quick Tools",
+    "description": "Popup quick tools section title"
+  },
+  "prop_if_hint": {
+    "message": "Define branches with expressions; supports variables and common comparison operators.",
+    "description": "If node: branch hint text"
+  },
+  "prop_while_promptSubflowId": {
+    "message": "Enter new subflow ID",
+    "description": "While node: prompt for new subflow ID"
+  },
+  "statusDisabled": {
+    "message": "disabled",
+    "description": "status disabled"
+  },
+  "popup_scheduleEnableLabel": {
+    "message": "Enable",
+    "description": "Schedule dialog enable row label"
+  },
+  "prop_selector_valuePlaceholder": {
+    "message": "Selector value",
+    "description": "Selector editor: value placeholder"
+  },
+  "prop_switchTab_titleContainsLabel": {
+    "message": "Title Contains (optional)",
+    "description": "Switch tab: title contains label"
+  },
+  "runAtLabel": {
+    "message": "Run At",
+    "description": "runAt select label"
+  },
+  "worldLabel": {
+    "message": "World",
+    "description": "world select label"
+  },
+  "placeholderDomainHint": {
+    "message": "example.com",
+    "description": "domain filter placeholder"
+  },
+  "prop_assert_condition": {
+    "message": "Assertion condition (JSON)",
+    "description": "Assert node: condition field label"
+  },
+  "prop_trigger_modeUrl": {
+    "message": "Visit URL",
+    "description": "Trigger mode: visit URL"
+  },
+  "prop_closeTab_urlPlaceholder": {
+    "message": "Substring match URL",
+    "description": "CloseTab node: URL input placeholder"
+  },
+  "side_navMarkerTitle": {
+    "message": "Element Annotation Management",
+    "description": "Navigator item: element markers title"
+  },
+  "popup_scheduleArgsLabel": {
+    "message": "Arguments (JSON)",
+    "description": "Schedule arguments input label"
+  },
+  "prop_download_filenamePlaceholder": {
+    "message": "Substring match filename or URL",
+    "description": "HandleDownload node: filename input placeholder"
+  },
+  "side_localFile": {
+    "message": "(local file)",
+    "description": "Fallback domain label for local files"
+  },
+  "popup_scheduleOnceTimePlaceholder": {
+    "message": "e.g. 2025-10-05T10:00:00",
+    "description": "Schedule one-time input placeholder"
+  },
+  "prop_download_filenameContains": {
+    "message": "Filename contains (optional)",
+    "description": "HandleDownload node: filename-contains field label"
+  },
+  "prop_switchFrame_urlContainsLabel": {
+    "message": "Match by URL contains (priority)",
+    "description": "Switch frame: URL contains label"
+  },
+  "popup_scheduleExistingTitle": {
+    "message": "Existing Schedules",
+    "description": "Existing schedules section title"
+  },
+  "bld_nodeProperties": {
+    "message": "Node properties",
+    "description": "Property panel header title"
+  },
+  "prop_loop_cssSelector": {
+    "message": "CSS selector",
+    "description": "Loop elements: selector placeholder"
+  },
+  "prop_fieldSelector_pickTitle": {
+    "message": "Pick from page",
+    "description": "Field selector widget: pick button tooltip"
+  },
+  "side_loadingBrainCircus": {
+    "message": "The brain circus is now playing",
+    "description": "Random loading text"
+  },
+  "bld_noSelectorConfigured": {
+    "message": "No selector configured",
+    "description": "Node subtitle when click/fill has no selector"
+  },
+  "side_wfStatusPaused": {
+    "message": "Paused",
+    "description": "Workflow run status: paused"
+  },
+  "side_confirmCreateDir": {
+    "message": "The directory \"$PATH$\" does not exist. Create it?",
+    "description": "Confirm prompt to create a missing project directory",
+    "placeholders": {
+      "PATH": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_loadingNeuronsDancing": {
+    "message": "Neurons hitting the dance floor",
+    "description": "Random loading text"
+  },
+  "prop_openTab_newWindow": {
+    "message": "New Window",
+    "description": "Open tab: new window checkbox"
+  },
+  "bld_nodeTypeForeach": {
+    "message": "Loop",
+    "description": "Node type label: foreach loop"
+  },
+  "prop_trigger_domDebounce": {
+    "message": "Debounce (ms)",
+    "description": "Trigger: DOM debounce label"
+  },
+  "prop_trigger_scheduleOnce": {
+    "message": "Once (ISO time)",
+    "description": "Trigger schedule type: once"
+  },
+  "prop_download_saveAsPlaceholder": {
+    "message": "Defaults to download",
+    "description": "HandleDownload node: save-as input placeholder"
+  },
+  "matchesInputLabel": {
+    "message": "Matches (comma-separated)",
+    "description": "matches input"
+  },
+  "prop_extract_selector": {
+    "message": "Element selector (optional)",
+    "description": "Extract node: selector field label"
+  },
+  "prop_trigger_modeDom": {
+    "message": "DOM Change",
+    "description": "Trigger mode: DOM change"
+  },
+  "prop_download_saveAs": {
+    "message": "Save to variable",
+    "description": "HandleDownload node: save-to-variable field label"
+  },
+  "bld_nodeTypeNavigate": {
+    "message": "Navigate",
+    "description": "Node type label: navigate"
+  },
+  "popup_markerEditButton": {
+    "message": "Edit",
+    "description": "Element marker edit button"
+  },
+  "prop_extract_attr": {
+    "message": "Attribute",
+    "description": "Extract node: attribute field label"
+  },
+  "side_markerCount": {
+    "message": "$N$ annotations",
+    "description": "Per-domain marker count",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_wfStatusFailed": {
+    "message": "Failed",
+    "description": "Workflow run status: failed"
+  },
+  "bld_valMissingUrl": {
+    "message": "Missing URL",
+    "description": "Node validation error: navigate URL"
+  },
+  "dnrFallbackLabel": {
+    "message": "DNR Fallback",
+    "description": "dnr fallback checkbox"
+  },
+  "popup_workflowDesc": {
+    "message": "Record & replay automation flows",
+    "description": "Workflow entry description"
+  },
+  "bld_nodeNamePlaceholder": {
+    "message": "Enter node name",
+    "description": "Property panel node name input placeholder"
+  },
+  "popup_markerNamePlaceholder": {
+    "message": "Name, e.g. Login button",
+    "description": "Element marker name input placeholder"
+  },
+  "bld_screenshotOnFail": {
+    "message": "Screenshot on failure",
+    "description": "Property panel screenshot-on-fail checkbox label"
+  },
+  "side_navAgentTitle": {
+    "message": "Smart Assistant",
+    "description": "Navigator item: agent chat title"
+  },
+  "popup_scheduleDescInterval": {
+    "message": "Every $MINUTES$ minutes",
+    "description": "Schedule summary for interval type",
+    "placeholders": {
+      "MINUTES": {
+        "content": "$1"
+      }
+    }
+  },
+  "prop_delete": {
+    "message": "Delete",
+    "description": "Generic delete action/tooltip"
+  },
+  "side_loadingEmotionalValue": {
+    "message": "Maxing out emotional value",
+    "description": "Random loading text"
+  },
+  "side_searchMarkerPlaceholder": {
+    "message": "Search annotation name, selector...",
+    "description": "Marker search input placeholder"
+  },
+  "side_matchPrefix": {
+    "message": "Path Prefix",
+    "description": "Match type option: path prefix"
+  },
+  "popup_unknownError": {
+    "message": "Unknown error",
+    "description": "Generic fallback error message"
+  },
+  "prop_formRenderer_config": {
+    "message": "Configuration",
+    "description": "FormRenderer: config section title"
+  },
+  "popup_saveButton": {
+    "message": "Save",
+    "description": "Generic save button"
+  },
+  "side_loadingCpuBurning": {
+    "message": "My CPU is about to burn out",
+    "description": "Random loading text"
+  },
+  "bld_valExtractMissingSaveAs": {
+    "message": "Extract: a save variable name is required",
+    "description": "Node validation error: extract saveAs"
+  },
+  "prop_setAttr_valuePlaceholder": {
+    "message": "Attribute value",
+    "description": "Set attribute: value placeholder"
+  },
+  "side_save": {
+    "message": "Save",
+    "description": "Save button"
+  },
+  "userscriptsManagerTitle": {
+    "message": "Userscripts Manager",
+    "description": "Options page title"
+  },
+  "prop_extract_varNamePlaceholder": {
+    "message": "Variable name",
+    "description": "Extract node: variable name input placeholder"
+  },
+  "side_builderEditNotImpl": {
+    "message": "V3 Builder is not yet implemented; cannot edit workflows for now",
+    "description": "Alert: builder edit not implemented"
+  },
+  "popup_featureRecordReplay": {
+    "message": "Record & Replay",
+    "description": "Feature name shown in coming-soon toast"
+  },
+  "bld_ifBranchCount": {
+    "message": "if/else branches $COUNT$",
+    "description": "If node subtitle showing branch count",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "bld_timeoutMs": {
+    "message": "Timeout (ms)",
+    "description": "Property panel timeout field label"
+  },
+  "prop_while_subflowPlaceholder": {
+    "message": "Select or create a subflow",
+    "description": "While node: subflow ID placeholder"
+  },
+  "prop_download_timeout": {
+    "message": "Timeout (ms)",
+    "description": "HandleDownload node: timeout field label"
+  },
+  "prop_script_assign": {
+    "message": "Result Field Mapping",
+    "description": "Script node: result field mapping label"
+  },
+  "prop_trigger_modeCommand": {
+    "message": "Shortcut",
+    "description": "Trigger mode: keyboard shortcut"
+  },
+  "prop_selector_addSelector": {
+    "message": "+ Add Selector",
+    "description": "Selector editor: add selector button"
+  },
+  "prop_screenshot_selectorLabel": {
+    "message": "Element Selector (optional)",
+    "description": "Screenshot: selector label"
+  },
+  "bld_nodeTypeScroll": {
+    "message": "Scroll",
+    "description": "Node type label: scroll"
+  },
+  "emergencySwitchLabel": {
+    "message": "Emergency Switch",
+    "description": "Global disable switch"
+  },
+  "bld_promptNewSubflowId": {
+    "message": "Enter new subflow ID",
+    "description": "Prompt text when creating a subflow"
+  },
+  "side_loadingToastMyself": {
+    "message": "A toast to myself, ready soon",
+    "description": "Random loading text"
+  },
+  "popup_localModelTitle": {
+    "message": "Local Model",
+    "description": "Local model page entry title"
+  },
+  "bld_valMissingInputValue": {
+    "message": "Missing input value",
+    "description": "Node validation error: fill node missing value"
+  },
+  "prop_loop_subflowId": {
+    "message": "Subflow ID",
+    "description": "Loop elements: subflow ID label"
+  },
+  "side_loadingParsingIntent": {
+    "message": "Reverse-parsing human intent",
+    "description": "Random loading text"
+  },
+  "side_selectorPlaceholder": {
+    "message": "CSS selector or XPath",
+    "description": "Selector textarea placeholder"
+  },
+  "scriptLabel": {
+    "message": "Script",
+    "description": "script textarea label"
+  },
+  "prop_formRenderer_required": {
+    "message": "$LABEL$ is required",
+    "description": "FormRenderer: required-field validation message",
+    "placeholders": {
+      "LABEL": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_scheduleTypeInterval": {
+    "message": "Every N minutes",
+    "description": "Schedule type option: interval"
+  },
+  "prop_triggerEvent_typePlaceholder": {
+    "message": "e.g. input/change/mouseover",
+    "description": "Trigger event: event type placeholder"
+  },
+  "prop_switchFrame_indexPlaceholder": {
+    "message": "Index number",
+    "description": "Switch frame: index placeholder"
+  },
+  "bld_valNeedAtLeastOneBranch": {
+    "message": "At least one condition branch is required",
+    "description": "Node validation error: if branches"
+  },
+  "side_loadingSlowRoast": {
+    "message": "Slow-roasting; the good stuff takes time",
+    "description": "Random loading text"
+  },
+  "side_navToggleTitle": {
+    "message": "Switch page (drag to move, double-click to reset position)",
+    "description": "Navigator trigger button tooltip"
+  },
+  "popup_scheduleTypeOnce": {
+    "message": "Run once only",
+    "description": "Schedule type option: once"
+  },
+  "prop_while_newSubflow": {
+    "message": "New Subflow",
+    "description": "While node: create subflow button"
+  },
+  "prop_if_insertVar": {
+    "message": "Insert variable",
+    "description": "If node: insert variable dropdown placeholder"
+  },
+  "prop_trigger_descLabel": {
+    "message": "Description (optional)",
+    "description": "Trigger: description label"
+  },
+  "modeOnce": {
+    "message": "once",
+    "description": "mode once"
+  },
+  "prop_trigger_modeContextMenu": {
+    "message": "Context Menu",
+    "description": "Trigger mode: context menu"
+  },
+  "tableHeaderUpdated": {
+    "message": "Updated",
+    "description": "table header updated"
+  },
+  "prop_scroll_offsetX": {
+    "message": "Offset X",
+    "description": "Scroll node: offset X label"
+  },
+  "runAtAuto": {
+    "message": "auto",
+    "description": "runAt auto"
+  },
+  "bld_nodeTypeAssert": {
+    "message": "Assert",
+    "description": "Node type label: assert"
+  },
+  "prop_foreach_promptSubflowId": {
+    "message": "Enter new subflow ID",
+    "description": "Foreach node: prompt for new subflow ID"
+  },
+  "bld_maxInboundEdges": {
+    "message": "This node allows at most $MAX$ inbound edges",
+    "description": "Toast for max inbound edges",
+    "placeholders": {
+      "MAX": {
+        "content": "$1"
+      }
+    }
+  },
+  "prop_closeTab_byUrl": {
+    "message": "Close by URL (optional)",
+    "description": "CloseTab node: close-by-URL field label"
+  },
+  "queryLabel": {
+    "message": "Query",
+    "description": "query input label"
+  },
+  "popup_scheduleDailyTimeLabel": {
+    "message": "Time (HH:mm)",
+    "description": "Schedule daily time input label"
+  },
+  "prop_triggerEvent_typeLabel": {
+    "message": "Event Type",
+    "description": "Trigger event: event type label"
+  },
+  "prop_if_elseBranch": {
+    "message": "Else branch (no expression needed; matches when none of the above conditions are met)",
+    "description": "If node: else branch description"
+  },
+  "prop_loop_itemVarName": {
+    "message": "Item Variable Name",
+    "description": "Loop elements: item variable name label"
+  },
+  "prop_trigger_domAppear": {
+    "message": "Trigger on appear",
+    "description": "Trigger: DOM appear checkbox"
+  },
+  "prop_scroll_modeOffset": {
+    "message": "Window Offset",
+    "description": "Scroll mode: window offset"
+  },
+  "popup_scheduleOnceTimeLabel": {
+    "message": "Time (ISO)",
+    "description": "Schedule one-time input label"
+  },
+  "prop_trigger_commandTitle": {
+    "message": "Shortcut",
+    "description": "Trigger: command section title"
+  },
+  "nameLabel": {
+    "message": "Name",
+    "description": "Name input label"
+  },
+  "side_loadingMonstersGathering": {
+    "message": "Langlang Mountain goblins assembling",
+    "description": "Random loading text"
+  },
+  "prop_add": {
+    "message": "Add",
+    "description": "Generic add button"
+  },
+  "side_loadingKnowledgeBlackHole": {
+    "message": "Crossing the knowledge black hole",
+    "description": "Random loading text"
+  },
+  "prop_switchFrame_indexLabel": {
+    "message": "Match by index (from 0, child frames only)",
+    "description": "Switch frame: index label"
+  },
+  "prop_trigger_scheduleTitle": {
+    "message": "Schedule",
+    "description": "Trigger: schedule section title"
+  },
+  "bld_nodeTypeDelay": {
+    "message": "Delay",
+    "description": "Node type label: delay"
+  },
+  "prop_loop_defaultElements": {
+    "message": "Default elements",
+    "description": "Loop elements: list var placeholder"
+  },
+  "side_confirmDeleteMarker": {
+    "message": "Delete annotation \"$NAME$\"?",
+    "description": "Confirm delete marker",
+    "placeholders": {
+      "NAME": {
+        "content": "$1"
+      }
+    }
+  },
+  "tableHeaderWorld": {
+    "message": "World",
+    "description": "table header world"
+  },
+  "prop_formRenderer_configError": {
+    "message": "⚠️ Configuration error",
+    "description": "FormRenderer: config error title"
+  },
+  "popup_backButton": {
+    "message": "Back",
+    "description": "Back button label"
+  },
+  "prop_setAttr_name": {
+    "message": "Attribute Name",
+    "description": "Set attribute: name label"
+  },
+  "prop_setAttr_namePlaceholder": {
+    "message": "e.g. value/src/disabled",
+    "description": "Set attribute: name placeholder"
+  },
+  "prop_execFlow_args": {
+    "message": "Arguments (JSON)",
+    "description": "ExecuteFlow node: arguments field label"
+  },
+  "side_wfStatusQueued": {
+    "message": "Queued",
+    "description": "Workflow run status: queued"
+  },
+  "prop_trigger_addSchedule": {
+    "message": "+ Add Schedule",
+    "description": "Trigger: add schedule button"
+  },
+  "prop_drag_pathHint": {
+    "message": "Tip: the path is usually auto-generated during recording; it can be left empty when created manually.",
+    "description": "Drag node: path hint text"
+  },
+  "prop_script_saveAs": {
+    "message": "Save as Variable (optional)",
+    "description": "Script node: save as variable label"
+  },
+  "prop_scroll_offsetY": {
+    "message": "Offset Y",
+    "description": "Scroll node: offset Y label"
+  },
+  "bld_emptySelectNode": {
+    "message": "Select a node",
+    "description": "Property panel empty state line 1"
+  },
+  "bld_kveResultPath": {
+    "message": "Result path (e.g. data.items[0].id)",
+    "description": "Key-value editor result path input placeholder"
+  },
+  "prop_download_timeoutPlaceholder": {
+    "message": "Defaults to 60000",
+    "description": "HandleDownload node: timeout input placeholder"
+  },
+  "prop_setAttr_remove": {
+    "message": "Remove Attribute",
+    "description": "Set attribute: remove checkbox"
+  },
+  "side_clearSearch": {
+    "message": "Clear search",
+    "description": "Clear search button"
+  },
+  "prop_key_keysPlaceholder": {
+    "message": "e.g. Backspace Enter or cmd+a",
+    "description": "Key node: key sequence input placeholder"
+  },
+  "prop_delay_ms": {
+    "message": "Delay (ms)",
+    "description": "Delay node: delay field label"
+  },
+  "side_nameExample": {
+    "message": "e.g. Login button",
+    "description": "Marker name placeholder"
+  },
+  "prop_extract_customJs": {
+    "message": "Custom JS (return value)",
+    "description": "Extract node: custom JS field label"
+  },
+  "persistLabel": {
+    "message": "Persist",
+    "description": "persist checkbox"
+  },
+  "tableHeaderRunAt": {
+    "message": "Run At",
+    "description": "table header runAt"
+  },
+  "excludesInputLabel": {
+    "message": "Excludes (comma-separated)",
+    "description": "excludes input"
+  },
+  "side_confirmSwitchProject": {
+    "message": "A project already exists for \"$PATH$\": $NAME$. Switch to that project?",
+    "description": "Confirm prompt to switch to an existing project",
+    "placeholders": {
+      "PATH": {
+        "content": "$1"
+      },
+      "NAME": {
+        "content": "$2"
+      }
+    }
+  },
+  "prop_http_formData": {
+    "message": "FormData (JSON, optional, overrides Body when provided)",
+    "description": "HTTP node: FormData field label"
+  },
+  "prop_selector_pickFromPage": {
+    "message": "Pick from Page",
+    "description": "Selector editor: pick from page button"
+  },
+  "side_loadingTargetLocking": {
+    "message": "Locking onto target",
+    "description": "Random loading text"
+  },
+  "popup_backToHome": {
+    "message": "Back to home",
+    "description": "Tooltip for back-to-home button"
+  },
+  "prop_trigger_scheduleEnable": {
+    "message": "Enable",
+    "description": "Trigger: schedule enable checkbox"
+  },
+  "prop_drag_startSelector": {
+    "message": "Start selector",
+    "description": "Drag node: start selector editor title"
+  },
+  "runAtDocumentStart": {
+    "message": "document_start",
+    "description": "runAt document_start"
+  },
+  "popup_markerClearButton": {
+    "message": "Clear",
+    "description": "Element marker form clear button"
+  },
+  "prop_foreach_subflowPlaceholder": {
+    "message": "Select or create a subflow",
+    "description": "Foreach node: subflow input placeholder"
+  },
+  "popup_markerMatchPrefix": {
+    "message": "Path prefix",
+    "description": "Element marker match type: path prefix"
+  },
+  "prop_loop_elementSelector": {
+    "message": "Element Selector",
+    "description": "Loop elements: element selector label"
+  },
+  "side_navWorkflowDesc": {
+    "message": "Record and replay automation flows",
+    "description": "Navigator item: workflows description"
+  },
+  "popup_scheduleTitle": {
+    "message": "Scheduled Execution",
+    "description": "Schedule dialog title"
+  },
+  "prop_while_maxIterations": {
+    "message": "Max Iterations (optional)",
+    "description": "While node: max iterations label"
+  },
+  "prop_switchTab_tabIdLabel": {
+    "message": "Tab ID (optional)",
+    "description": "Switch tab: tab ID label"
+  },
+  "prop_trigger_defaultMenuTitle": {
+    "message": "Run Workflow",
+    "description": "Trigger: default context menu title"
+  },
+  "popup_agentDesc": {
+    "message": "AI agent chat & tasks",
+    "description": "Agent sidepanel entry description"
+  },
+  "side_loadingLetAnswerSteep": {
+    "message": "Letting the answer steep a little longer",
+    "description": "Random loading text"
+  },
+  "bld_configError": {
+    "message": "Configuration error",
+    "description": "Property panel error box title"
+  },
+  "bld_nodeTypeSwitchTab": {
+    "message": "Switch tab",
+    "description": "Node type label: switch tab"
+  },
+  "side_loadingFasterThanReporter": {
+    "message": "Code runs faster than a reporter",
+    "description": "Random loading text"
+  },
+  "side_statsTotal": {
+    "message": "$TOTAL$ annotations, $DOMAINS$ domains",
+    "description": "Marker stats total",
+    "placeholders": {
+      "TOTAL": {
+        "content": "$1"
+      },
+      "DOMAINS": {
+        "content": "$2"
+      }
+    }
+  },
+  "bld_valScriptMissingCode": {
+    "message": "Script: save/mapping configured but code is missing",
+    "description": "Node validation error: script code"
+  },
+  "bld_nodeTypeExtract": {
+    "message": "Extract",
+    "description": "Node type label: extract"
+  },
+  "prop_extract_saveAs": {
+    "message": "Save as variable",
+    "description": "Extract node: save-as field label"
+  },
+  "bld_nodeTypeOpenTab": {
+    "message": "Open tab",
+    "description": "Node type label: open tab"
+  },
+  "prop_selector_title": {
+    "message": "Selector",
+    "description": "Selector editor: default section title"
+  },
+  "prop_screenshot_fullPage": {
+    "message": "Full Page Screenshot",
+    "description": "Screenshot: full page checkbox"
+  },
+  "prop_script_code": {
+    "message": "Code",
+    "description": "Script node: code label"
+  },
+  "modeAuto": {
+    "message": "auto",
+    "description": "mode auto"
+  },
+  "prop_screenshot_selectorPlaceholder": {
+    "message": "Empty captures viewport or full page",
+    "description": "Screenshot: selector placeholder"
+  },
+  "bld_nodeTypeWhile": {
+    "message": "Loop",
+    "description": "Node type label: while loop"
+  },
+  "popup_markerSelectorPlaceholder": {
+    "message": "CSS selector",
+    "description": "Element marker selector input placeholder"
+  },
+  "bld_kveVariableName": {
+    "message": "Variable name",
+    "description": "Key-value editor variable name input placeholder"
+  },
+  "side_loadingLaunchCountdown": {
+    "message": "Launch countdown",
+    "description": "Random loading text"
+  },
+  "prop_triggerEvent_cancelable": {
+    "message": "Cancelable",
+    "description": "Trigger event: cancelable checkbox"
+  },
+  "bld_valAssignInvalidPath": {
+    "message": "Assign: invalid path $PATH$",
+    "description": "Node validation error: invalid assign path",
+    "placeholders": {
+      "PATH": {
+        "content": "$1"
+      }
+    }
+  },
+  "prop_trigger_urlMatchTitle": {
+    "message": "Visit URL Match",
+    "description": "Trigger: URL match section title"
+  },
+  "prop_scroll_containerSelector": {
+    "message": "Container Selector",
+    "description": "Scroll node: container selector title"
+  },
+  "modeCss": {
+    "message": "css",
+    "description": "mode css"
+  },
+  "prop_http_formDataHint": {
+    "message": "Supports compact array form: [[\"file\",\"url:https://...\",\"a.png\"],[\"metadata\",\"value\"]]",
+    "description": "HTTP node: FormData format hint"
+  },
+  "side_loadingHandcrafting": {
+    "message": "Hand-crafting your answer",
+    "description": "Random loading text"
+  },
+  "prop_wait_conditionLabel": {
+    "message": "Wait Condition (JSON)",
+    "description": "Wait node: condition label"
+  },
+  "popup_deleteButton": {
+    "message": "Delete",
+    "description": "Generic delete button"
+  },
+  "popup_enableElementMarkerTooltip": {
+    "message": "Enable element annotation",
+    "description": "Tooltip for element marker toggle button"
+  },
+  "side_editMarker": {
+    "message": "Edit Annotation",
+    "description": "Edit marker modal title"
+  },
+  "prop_trigger_domOnce": {
+    "message": "Trigger only once",
+    "description": "Trigger: DOM once checkbox"
+  },
+  "popup_recordingComingSoon": {
+    "message": "Recording feature in development",
+    "description": "Tooltip for not-yet-available recording buttons"
+  },
+  "prop_loop_newSubflow": {
+    "message": "New Subflow",
+    "description": "Loop elements: create subflow button"
+  },
+  "bld_kveDelete": {
+    "message": "Del",
+    "description": "Key-value editor delete row button"
+  },
+  "prop_trigger_scheduleDaily": {
+    "message": "Daily (HH:mm)",
+    "description": "Trigger schedule type: daily"
+  },
+  "side_wfStatusRunning": {
+    "message": "Running",
+    "description": "Workflow run status: running"
+  },
+  "prop_trigger_urlKindUrl": {
+    "message": "URL Prefix",
+    "description": "Trigger URL rule kind: URL prefix"
+  },
+  "side_noMarkers": {
+    "message": "No annotated elements yet",
+    "description": "Empty marker list state"
+  },
+  "side_wfStatusLabel": {
+    "message": "Status",
+    "description": "Workflow run status label"
+  },
+  "bld_valBranchMissingExpr": {
+    "message": "Branch $INDEX$: a condition expression is required",
+    "description": "Node validation error: if branch expr",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportAllButton": {
+    "message": "Export All",
+    "description": "export button"
+  },
+  "bld_maxOutboundEdges": {
+    "message": "This node allows at most $MAX$ outbound edges",
+    "description": "Toast for max outbound edges",
+    "placeholders": {
+      "MAX": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_loadingColoringAnswer": {
+    "message": "Coloring in the answer",
+    "description": "Random loading text"
+  },
+  "prop_openTab_urlLabel": {
+    "message": "URL (optional)",
+    "description": "Open tab: URL field label"
+  },
+  "popup_markerAddTitle": {
+    "message": "Add annotation",
+    "description": "Element marker add-annotation section title"
+  },
+  "popup_enablePageEditTooltip": {
+    "message": "Enable page edit mode",
+    "description": "Tooltip for web editor toggle button"
+  },
+  "prop_trigger_menuTitleLabel": {
+    "message": "Title",
+    "description": "Trigger: context menu title label"
+  },
+  "prop_trigger_enable": {
+    "message": "Enable Trigger",
+    "description": "Trigger: enable checkbox"
+  },
+  "bld_nodeTypeTrigger": {
+    "message": "Trigger",
+    "description": "Node type label: trigger"
+  },
+  "prop_key_keySequence": {
+    "message": "Key Sequence",
+    "description": "Key node: key sequence field label"
+  },
+  "prop_while_conditionLabel": {
+    "message": "Condition (JSON)",
+    "description": "While node: condition label"
+  },
+  "side_loadingPaddling": {
+    "message": "Doggy-paddling through the sea of knowledge",
+    "description": "Random loading text"
+  },
+  "side_loadingDontPush": {
+    "message": "Don't rush me, I'm on it (creating new folder)",
+    "description": "Random loading text"
+  },
+  "side_matchTypeLabel": {
+    "message": "Match Type",
+    "description": "Match type field label"
+  },
+  "statusAll": {
+    "message": "all",
+    "description": "status all"
+  },
+  "statusEnabled": {
+    "message": "enabled",
+    "description": "status enabled"
+  },
+  "prop_scroll_modeContainer": {
+    "message": "Container Offset",
+    "description": "Scroll mode: container offset"
+  },
+  "popup_scheduleTypeDaily": {
+    "message": "Daily at a fixed time",
+    "description": "Schedule type option: daily"
+  },
+  "popup_scheduleEnableTimer": {
+    "message": "Enable schedule",
+    "description": "Schedule dialog enable-timer checkbox label"
+  },
+  "prop_foreach_subflowId": {
+    "message": "Subflow ID",
+    "description": "Foreach node: subflow ID field label"
+  },
+  "bld_noEdgeSelected": {
+    "message": "No edge selected",
+    "description": "Edge property panel empty state"
+  },
+  "listSectionTitle": {
+    "message": "List",
+    "description": "list section title"
+  },
+  "side_loadingBigMove": {
+    "message": "Charging up a big move",
+    "description": "Random loading text"
+  },
+  "side_loadingCyberWisdom": {
+    "message": "Connecting to the wisdom of cyberspace",
+    "description": "Random loading text"
+  },
+  "prop_trigger_commandHint": {
+    "message": "Note: Chrome extension shortcuts must be statically declared in the manifest and cannot be added dynamically at runtime.",
+    "description": "Trigger: command hint"
+  },
+  "side_triggerEditNotImpl": {
+    "message": "V3 Trigger management is not yet implemented; cannot edit triggers for now",
+    "description": "Alert: trigger edit not implemented"
+  },
+  "prop_triggerEvent_bubbles": {
+    "message": "Bubbles",
+    "description": "Trigger event: bubbles checkbox"
+  },
+  "side_wfDurationLabel": {
+    "message": "Duration",
+    "description": "Workflow run duration label"
+  },
+  "placeholderOptional": {
+    "message": "optional",
+    "description": "generic optional placeholder"
+  },
+  "prop_trigger_menuScope": {
+    "message": "Scope",
+    "description": "Trigger: context menu scope label"
+  },
+  "prop_trigger_commandKeyLabel": {
+    "message": "Command Key (must be declared in manifest commands beforehand)",
+    "description": "Trigger: command key label"
+  },
+  "side_wfStatusSucceeded": {
+    "message": "Succeeded",
+    "description": "Workflow run status: succeeded"
+  },
+  "prop_switchTab_numberPlaceholder": {
+    "message": "Number",
+    "description": "Switch tab: numeric placeholder"
+  },
+  "prop_if_operator": {
+    "message": "Operator",
+    "description": "If node: operator dropdown placeholder"
+  },
+  "side_loadingFlippingPancake": {
+    "message": "Flipping the knowledge pancake",
+    "description": "Random loading text"
+  },
+  "side_nameLabel": {
+    "message": "Name",
+    "description": "Marker name field label"
+  },
+  "side_navSwitchPage": {
+    "message": "Switch Page",
+    "description": "Navigator menu header title"
+  },
+  "prop_trigger_domSelector": {
+    "message": "Selector",
+    "description": "Trigger: DOM selector label"
+  },
+  "side_loadingCastingSpell": {
+    "message": "Casting a spell, do not disturb",
+    "description": "Random loading text"
+  },
+  "prop_fieldExpr_parseError": {
+    "message": "Expression parse error",
+    "description": "Field expression widget: parse error"
+  },
+  "worldMain": {
+    "message": "MAIN",
+    "description": "MAIN world"
+  },
+  "tableHeaderName": {
+    "message": "Name",
+    "description": "table header name"
+  },
+  "popup_scheduleTypeLabel": {
+    "message": "Type",
+    "description": "Schedule dialog type row label"
+  },
+  "popup_agentTitle": {
+    "message": "Smart Assistant",
+    "description": "Agent sidepanel entry title"
+  },
+  "side_loadingAnswerWrapping": {
+    "message": "The answer is about to wrap up",
+    "description": "Random loading text"
+  },
+  "prop_trigger_modeManual": {
+    "message": "Manual",
+    "description": "Trigger mode: manual"
+  },
+  "bld_valMissingTargetSelector": {
+    "message": "Missing target selector candidate",
+    "description": "Node validation error: no target selector"
+  },
+  "bld_deleteEdge": {
+    "message": "Delete edge",
+    "description": "Edge property panel delete button tooltip"
+  },
+  "side_delete": {
+    "message": "Delete",
+    "description": "Delete marker action title"
+  },
+  "prop_if_branchNamePlaceholder": {
+    "message": "Branch name (optional)",
+    "description": "If node: branch name input placeholder"
+  },
+  "prop_switchFrame_urlContainsPlaceholder": {
+    "message": "String contained in frame URL",
+    "description": "Switch frame: URL contains placeholder"
+  },
+  "prop_while_subflowId": {
+    "message": "Subflow ID",
+    "description": "While node: subflow ID label"
+  },
+  "prop_loop_subflowPlaceholder": {
+    "message": "Select or create a subflow",
+    "description": "Loop elements: subflow ID placeholder"
+  },
+  "side_loadingManagerOnline": {
+    "message": "The maestro is online, please wait",
+    "description": "Random loading text"
+  },
+  "prop_loop_promptSubflowId": {
+    "message": "Enter new subflow ID",
+    "description": "Loop elements: prompt for new subflow ID"
+  },
+  "popup_scheduleDailyTimePlaceholder": {
+    "message": "e.g. 09:30",
+    "description": "Schedule daily time input placeholder"
+  },
+  "popup_markerMatchExact": {
+    "message": "Exact match",
+    "description": "Element marker match type: exact"
+  },
+  "side_matchHost": {
+    "message": "Domain",
+    "description": "Match type option: host/domain"
+  },
+  "side_selectorLabel": {
+    "message": "Selector",
+    "description": "Selector field label"
+  },
+  "side_loadingLetBulletFly": {
+    "message": "Let the bullet fly a while longer",
+    "description": "Random loading text"
+  },
+  "side_loadingDeducing": {
+    "message": "Hold on, fellow traveler, I'm deducing",
+    "description": "Random loading text"
+  },
+  "bld_nodeTypeDblclick": {
+    "message": "Double click",
+    "description": "Node type label: double click"
+  },
+  "side_navWorkflowTitle": {
+    "message": "Workflow Management",
+    "description": "Navigator item: workflows title"
+  },
+  "bld_nodeTypeCloseTab": {
+    "message": "Close tab",
+    "description": "Node type label: close tab"
+  },
+  "side_loadingInspirationOven": {
+    "message": "Putting inspiration in the oven",
+    "description": "Random loading text"
+  },
+  "side_loadingSweatingThinking": {
+    "message": "Thinking so hard I'm breaking a sweat",
+    "description": "Random loading text"
+  },
+  "prop_fromSpec_notFound": {
+    "message": "Node spec not found",
+    "description": "FromSpec node: missing spec title"
+  },
+  "bld_elkLayoutUnavailable": {
+    "message": "ELK auto-layout unavailable, used fallback layout",
+    "description": "Toast when ELK auto-layout fails"
+  },
+  "prop_foreach_itemVar": {
+    "message": "Loop item variable name",
+    "description": "Foreach node: item variable field label"
+  },
+  "bld_nodeTypeIf": {
+    "message": "Condition",
+    "description": "Node type label: if/condition"
+  },
+  "side_navMarkerDesc": {
+    "message": "Manage page element annotations",
+    "description": "Navigator item: element markers description"
+  },
+  "popup_markerValidateButton": {
+    "message": "Validate",
+    "description": "Element marker validate button"
+  },
+  "prop_fieldSelector_errNoSelector": {
+    "message": "No valid selector generated, please enter manually",
+    "description": "Field selector widget: no selector error"
+  },
+  "prop_switchTab_needOne": {
+    "message": "Provide tabId or URL/title contains",
+    "description": "Switch tab: validation message"
+  },
+  "prop_trigger_summary": {
+    "message": "Note: Triggers sync to the background trigger table (URL/context menu/shortcut/DOM) and scheduled tasks (interval/daily/once) when the workflow is saved.",
+    "description": "Trigger: summary note"
+  },
+  "prop_trigger_urlKindDomain": {
+    "message": "Domain Contains",
+    "description": "Trigger URL rule kind: domain contains"
+  },
+  "popup_comingSoonToast": {
+    "message": "$FEATURE$ feature is in development, stay tuned",
+    "description": "Coming-soon toast text",
+    "placeholders": {
+      "FEATURE": {
+        "content": "$1"
+      }
+    }
+  },
+  "prop_extract_attrPlaceholder": {
+    "message": "text/textContent or attribute name",
+    "description": "Extract node: attribute input placeholder"
+  },
+  "bld_deleteNode": {
+    "message": "Delete node",
+    "description": "Property panel delete node button tooltip"
+  },
+  "bld_nodeTypeWait": {
+    "message": "Wait",
+    "description": "Node type label: wait"
+  },
+  "side_loadingNowFrantic": {
+    "message": "Now scrambling and stumbling instead",
+    "description": "Random loading text"
+  },
+  "bld_valExtractMissingSelectorOrJs": {
+    "message": "Extract: a selector or js is required",
+    "description": "Node validation error: extract selector or js"
+  },
+  "prop_formRenderer_jsonError": {
+    "message": "Invalid JSON format",
+    "description": "FormRenderer: JSON parse error message"
+  },
+  "prop_trigger_urlKindPath": {
+    "message": "Path Prefix",
+    "description": "Trigger URL rule kind: path prefix"
+  },
+  "side_navAgentDesc": {
+    "message": "AI Agent chat and tasks",
+    "description": "Navigator item: agent chat description"
+  },
+  "side_builderCreateNotImpl": {
+    "message": "V3 Builder is not yet implemented; cannot create workflows for now",
+    "description": "Alert: builder create not implemented"
+  },
+  "popup_elementMarkerTitle": {
+    "message": "Element Annotation Management",
+    "description": "Element marker management entry title"
+  },
+  "popup_managementTitle": {
+    "message": "Management",
+    "description": "Popup management entries section title"
+  },
+  "prop_trigger_commandKeyPlaceholder": {
+    "message": "e.g. run_quick_trigger_1",
+    "description": "Trigger: command key placeholder"
+  },
+  "prop_loop_listVarName": {
+    "message": "List Variable Name",
+    "description": "Loop elements: list variable name label"
+  },
+  "prop_scroll_modeElement": {
+    "message": "Scroll to Element",
+    "description": "Scroll mode: element"
+  },
+  "bld_kveAddMapping": {
+    "message": "Add mapping",
+    "description": "Key-value editor add mapping button"
+  },
+  "runAtDocumentEnd": {
+    "message": "document_end",
+    "description": "runAt document_end"
+  },
+  "prop_fieldSelector_help": {
+    "message": "Enter a CSS selector, or click \"Pick\" to select an element on the page",
+    "description": "Field selector widget: help text"
+  },
+  "popup_scheduleDescOnce": {
+    "message": "Once at $TIME$",
+    "description": "Schedule summary for one-time type",
+    "placeholders": {
+      "TIME": {
+        "content": "$1"
+      }
+    }
+  },
+  "side_verify": {
+    "message": "Validate",
+    "description": "Validate marker action title"
+  },
+  "side_loadingWipingMagnifier": {
+    "message": "Magnifier's a bit foggy, wiping it",
+    "description": "Random loading text"
+  },
+  "side_loadingOwlThinking": {
+    "message": "The night owl is thinking",
+    "description": "Random loading text"
+  },
+  "prop_execFlow_pleaseSelect": {
+    "message": "Please select",
+    "description": "ExecuteFlow node: select placeholder option"
+  },
+  "side_triggerCreateNotImpl": {
+    "message": "V3 Trigger management is not yet implemented; cannot create triggers for now",
+    "description": "Alert: trigger create not implemented"
+  },
+  "prop_fill_value": {
+    "message": "Input value",
+    "description": "Fill node: input value field label"
+  },
+  "prop_formRenderer_jsonPlaceholder": {
+    "message": "Enter JSON",
+    "description": "FormRenderer: JSON textarea placeholder"
+  },
+  "popup_localModelDesc": {
+    "message": "Semantic engine & model management",
+    "description": "Local model page entry description"
+  },
+  "prop_script_varName": {
+    "message": "Variable name",
+    "description": "Script node: variable name placeholder"
+  },
+  "prop_trigger_modeTitle": {
+    "message": "Trigger Mode",
+    "description": "Trigger: mode section title"
+  },
+  "popup_markerMarkedElements": {
+    "message": "Annotated elements",
+    "description": "Element marker annotated-count label"
+  },
+  "side_loadingRushingOver": {
+    "message": "Rushing over at full speed",
+    "description": "Random loading text"
+  },
+  "prop_setAttr_value": {
+    "message": "Attribute Value (leave empty and check remove to delete)",
+    "description": "Set attribute: value label"
+  },
+  "bld_valMissingAssertCondition": {
+    "message": "Missing assertion condition",
+    "description": "Node validation error: assert condition"
+  },
+  "side_loadingWeavingSweater": {
+    "message": "Knitting you a sweater of language",
+    "description": "Random loading text"
+  },
+  "prop_trigger_urlRulePlaceholder": {
+    "message": "e.g. https://example.com/app",
+    "description": "Trigger: URL rule value placeholder"
+  },
+  "side_loadingCrystalBall": {
+    "message": "Crystal ball's a bit blurry, give it a tap",
+    "description": "Random loading text"
+  },
+  "side_loadingPinchingBits": {
+    "message": "Pinching 0s and 1s together",
+    "description": "Random loading text"
+  },
+  "side_loadingShouldBeCalm": {
+    "message": "Should be calm and graceful by now",
+    "description": "Random loading text"
+  },
+  "popup_scheduleDescDaily": {
+    "message": "Daily at $TIME$",
+    "description": "Schedule summary for daily type",
+    "placeholders": {
+      "TIME": {
+        "content": "$1"
+      }
+    }
+  },
+  "prop_trigger_addRule": {
+    "message": "+ Add Match",
+    "description": "Trigger: add URL rule button"
+  },
+  "side_confirmDeleteFlow": {
+    "message": "Delete this workflow? This action cannot be undone",
+    "description": "Confirm delete workflow"
+  },
+  "side_update": {
+    "message": "Update",
+    "description": "Update button"
+  },
+  "bld_valHttpMissingUrl": {
+    "message": "HTTP: missing URL",
+    "description": "Node validation error: HTTP URL"
+  },
+  "prop_foreach_listVar": {
+    "message": "List variable",
+    "description": "Foreach node: list variable field label"
+  },
+  "deleteButton": {
+    "message": "Delete",
+    "description": "delete button"
+  },
+  "side_matchExact": {
+    "message": "Exact Match",
+    "description": "Match type option: exact"
+  },
+  "prop_trigger_domTitle": {
+    "message": "DOM Change",
+    "description": "Trigger: DOM section title"
+  },
+  "bld_timeoutPlaceholder": {
+    "message": "Uses global timeout by default",
+    "description": "Property panel timeout input placeholder"
+  },
+  "prop_remove": {
+    "message": "Remove",
+    "description": "Generic remove button"
+  },
+  "popup_scheduleIntervalLabel": {
+    "message": "Interval (minutes)",
+    "description": "Schedule interval input label"
+  },
+  "side_statsFiltered": {
+    "message": "Filtered $N$ annotations (of $TOTAL$ total, $DOMAINS$ domains)",
+    "description": "Marker stats when searching",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      },
+      "TOTAL": {
+        "content": "$2"
+      },
+      "DOMAINS": {
+        "content": "$3"
+      }
+    }
+  },
+  "tagsInputLabel": {
+    "message": "Tags (comma-separated)",
+    "description": "tags input"
+  },
+  "bld_valMissingSubflowId": {
+    "message": "A subflow ID is required",
+    "description": "Node validation error: loop elements subflow id"
+  },
+  "placeholderMatchesExample": {
+    "message": "e.g. https://*.example.com/*",
+    "description": "matches example placeholder"
+  },
+  "bld_valMissingElementSelector": {
+    "message": "An element selector is required",
+    "description": "Node validation error: loop elements selector"
+  },
+  "prop_foreach_itemVarPlaceholder": {
+    "message": "Defaults to item",
+    "description": "Foreach node: item variable input placeholder"
+  },
+  "prop_download_waitForComplete": {
+    "message": "Wait for download to complete",
+    "description": "HandleDownload node: wait-for-complete checkbox label"
+  },
+  "prop_fieldSelector_pick": {
+    "message": "Pick",
+    "description": "Field selector widget: pick button label"
+  },
+  "bld_valMissingEventType": {
+    "message": "An event type is required",
+    "description": "Node validation error: trigger event type"
+  },
+  "bld_cannotConnectToSelf": {
+    "message": "Cannot connect a node to itself",
+    "description": "Toast when connecting a node to itself"
+  },
+  "side_loadingAbsurdRequest": {
+    "message": "Trying to make sense of this absurd request",
+    "description": "Random loading text"
+  },
+  "prop_switchTab_substringPlaceholder": {
+    "message": "Substring match",
+    "description": "Switch tab: substring placeholder"
+  },
+  "prop_trigger_menuTitlePlaceholder": {
+    "message": "Menu title",
+    "description": "Trigger: context menu title placeholder"
+  },
+  "side_loadingMovingKnowledge": {
+    "message": "Transporting knowledge at light speed",
+    "description": "Random loading text"
+  },
+  "domainLabel": {
+    "message": "Domain",
+    "description": "domain filter label"
+  },
+  "prop_trigger_descPlaceholder": {
+    "message": "Describe the purpose of this trigger",
+    "description": "Trigger: description placeholder"
+  },
+  "prop_fromSpec_fallback": {
+    "message": "This node does not provide a NodeSpec yet; falling back to the default properties panel.",
+    "description": "FromSpec node: fallback help text"
+  },
+  "applyButton": {
+    "message": "Apply",
+    "description": "apply button"
+  },
+  "prop_scroll_mode": {
+    "message": "Mode",
+    "description": "Scroll node: mode label"
+  },
+  "side_wfStatusCanceled": {
+    "message": "Canceled",
+    "description": "Workflow run status: canceled"
+  },
+  "bld_nodeTypeFill": {
+    "message": "Fill",
+    "description": "Node type label: fill"
+  },
+  "runAtDocumentIdle": {
+    "message": "document_idle",
+    "description": "runAt document_idle"
+  },
+  "prop_trigger_modeSchedule": {
+    "message": "Schedule",
+    "description": "Trigger mode: schedule"
+  },
+  "prop_fill_valuePlaceholder": {
+    "message": "Supports {variableName} format",
+    "description": "Fill node: value input placeholder"
+  },
+  "prop_http_url": {
+    "message": "URL",
+    "description": "HTTP node: URL field label"
+  },
+  "prop_fieldSelector_errNoTab": {
+    "message": "Active tab not found",
+    "description": "Field selector widget: no active tab error"
+  },
+  "prop_trigger_scheduleInterval": {
+    "message": "Interval (minutes)",
+    "description": "Trigger schedule type: interval"
+  },
+  "prop_scroll_targetElement": {
+    "message": "Target Element",
+    "description": "Scroll node: target element selector title"
+  },
+  "prop_assert_failStrategy": {
+    "message": "Failure strategy",
+    "description": "Assert node: failure strategy field label"
+  },
+  "bld_nodeTypeKey": {
+    "message": "Keyboard",
+    "description": "Node type label: keyboard"
+  },
+  "side_loadingDontRush": {
+    "message": "I know you're in a hurry, but hold on",
+    "description": "Random loading text"
+  },
+  "bld_ifCaseLabel": {
+    "message": "Case $INDEX$",
+    "description": "If-node branch case label fallback",
+    "placeholders": {
+      "INDEX": {
+        "content": "$1"
+      }
+    }
+  },
+  "worldIsolated": {
+    "message": "ISOLATED",
+    "description": "ISOLATED world"
+  },
+  "prop_execFlow_inline": {
+    "message": "Inline execution (shared context variables)",
+    "description": "ExecuteFlow node: inline execution checkbox label"
+  },
+  "bld_valMissingAttributeName": {
+    "message": "An attribute name is required",
+    "description": "Node validation error: set attribute name"
+  },
+  "prop_fieldSelector_errPickFailed": {
+    "message": "Pick failed",
+    "description": "Field selector widget: pick failed error"
+  },
+  "prop_script_world": {
+    "message": "Execution Environment",
+    "description": "Script node: execution world label"
+  },
+  "side_selectorTypeLabel": {
+    "message": "Selector Type",
+    "description": "Selector type field label"
+  },
+  "bld_valMissingFlowToExecute": {
+    "message": "Select a workflow to execute",
+    "description": "Node validation error: execute flow id"
+  },
+  "prop_drag_endSelector": {
+    "message": "End selector",
+    "description": "Drag node: end selector editor title"
+  },
+  "side_loadingFlippingKnowledge": {
+    "message": "Frantically flipping through the knowledge base",
+    "description": "Random loading text"
+  },
+  "bld_nodeTypeDrag": {
+    "message": "Drag",
+    "description": "Node type label: drag"
+  },
+  "bld_emptyViewEditProps": {
+    "message": "to view and edit properties",
+    "description": "Property panel empty state line 2"
+  },
+  "prop_fieldKeySeq_placeholder": {
+    "message": "Backspace Enter or cmd+a",
+    "description": "Field key sequence widget: input placeholder"
+  },
+  "prop_screenshot_saveAs": {
+    "message": "Save as Variable",
+    "description": "Screenshot: save as variable label"
+  },
+  "side_noMatch": {
+    "message": "No matching annotations found",
+    "description": "Empty search result"
+  },
+  "prop_script_when": {
+    "message": "Execution Timing",
+    "description": "Script node: execution timing label"
+  },
+  "side_cancel": {
+    "message": "Cancel",
+    "description": "Cancel button"
+  },
+  "prop_extract_selectorPlaceholder": {
+    "message": "CSS selector",
+    "description": "Extract node: selector input placeholder"
+  },
+  "popup_markerCurrentPage": {
+    "message": "Current page",
+    "description": "Element marker current page label"
+  },
+  "popup_markerMatchHost": {
+    "message": "Domain",
+    "description": "Element marker match type: host"
+  },
+  "prop_foreach_newSubflow": {
+    "message": "New subflow",
+    "description": "Foreach node: create subflow button"
+  },
+  "prop_trigger_scheduleWhenPlaceholder": {
+    "message": "5 or 09:00 or 2025-01-01T10:00:00",
+    "description": "Trigger: schedule when placeholder"
+  },
+  "prop_closeTab_tabIds": {
+    "message": "Tab IDs (JSON array, optional)",
+    "description": "CloseTab node: tab IDs field label"
+  },
+  "side_unknownUrl": {
+    "message": "(unknown URL)",
+    "description": "Fallback URL label"
+  },
+  "createRunSectionTitle": {
+    "message": "Create / Run",
+    "description": "Create & run section title"
+  },
+  "side_loadingLastPuzzlePiece": {
+    "message": "The last piece of the puzzle",
+    "description": "Random loading text"
   }
 }

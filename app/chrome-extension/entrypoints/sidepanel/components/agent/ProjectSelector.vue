@@ -4,7 +4,7 @@
   >
     <!-- Project selection & workspace -->
     <div class="flex items-center gap-2">
-      <span class="whitespace-nowrap">Project</span>
+      <span class="whitespace-nowrap">{{ getMessage('side_psProjectLabel') }}</span>
       <select
         :value="selectedProjectId"
         class="flex-1 border border-slate-200 rounded px-2 py-1 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-slate-400"
@@ -18,16 +18,16 @@
         class="btn-secondary !px-2 !py-1 text-[11px]"
         type="button"
         :disabled="isPicking"
-        title="Create new project from a directory"
+        :title="getMessage('side_psNewProjectTitle')"
         @click="$emit('new-project')"
       >
-        {{ isPicking ? '...' : 'New' }}
+        {{ isPicking ? '...' : getMessage('side_psNewButton') }}
       </button>
     </div>
 
     <!-- Current workspace path -->
     <div v-if="selectedProject" class="flex items-center gap-2 text-[11px] text-slate-500">
-      <span class="whitespace-nowrap">Path</span>
+      <span class="whitespace-nowrap">{{ getMessage('side_psPathLabel') }}</span>
       <span class="flex-1 font-mono truncate" :title="selectedProject.rootPath">
         {{ selectedProject.rootPath }}
       </span>
@@ -61,6 +61,7 @@
 <script lang="ts" setup>
 import type { AgentProject, AgentEngineInfo } from 'chrome-mcp-shared';
 import CliSettings from './CliSettings.vue';
+import { getMessage } from '@/utils/i18n';
 
 defineProps<{
   projects: AgentProject[];

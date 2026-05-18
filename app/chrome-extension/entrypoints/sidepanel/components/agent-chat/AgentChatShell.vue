@@ -62,8 +62,8 @@
             color: 'var(--ac-danger)',
             borderRadius: 'var(--ac-radius-button)',
           }"
-          aria-label="Dismiss error"
-          title="Dismiss"
+          :aria-label="getMessage('side_acsDismissError')"
+          :title="getMessage('side_acsDismiss')"
           @click="emit('error:dismiss')"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -86,19 +86,33 @@
       >
         <template v-if="usage">
           <span
-            :title="`Input: ${usage.inputTokens.toLocaleString()}, Output: ${usage.outputTokens.toLocaleString()}`"
+            :title="
+              getMessage('side_acsTokensTooltip', [
+                usage.inputTokens.toLocaleString(),
+                usage.outputTokens.toLocaleString(),
+              ])
+            "
           >
-            {{ formatTokens(usage.inputTokens + usage.outputTokens) }} tokens
+            {{
+              getMessage('side_acsTokensCount', [
+                formatTokens(usage.inputTokens + usage.outputTokens),
+              ])
+            }}
           </span>
           <span class="opacity-50">·</span>
           <span
-            :title="`Duration: ${(usage.durationMs / 1000).toFixed(1)}s, Turns: ${usage.numTurns}`"
+            :title="
+              getMessage('side_acsDurationTooltip', [
+                (usage.durationMs / 1000).toFixed(1),
+                String(usage.numTurns),
+              ])
+            "
           >
             ${{ usage.totalCostUsd.toFixed(4) }}
           </span>
           <span class="opacity-50">·</span>
         </template>
-        <span>{{ footerLabel || 'Agent Preview' }}</span>
+        <span>{{ footerLabel || getMessage('side_acsAgentPreview') }}</span>
       </div>
     </footer>
   </div>
@@ -107,6 +121,7 @@
 <script lang="ts" setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import type { AgentUsageStats } from 'chrome-mcp-shared';
+import { getMessage } from '@/utils/i18n';
 
 defineProps<{
   errorMessage?: string | null;

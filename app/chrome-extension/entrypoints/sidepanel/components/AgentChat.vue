@@ -63,7 +63,7 @@
             :cancelling="chat.cancelling.value"
             :can-cancel="!!chat.currentRequestId.value"
             :can-send="chat.canSend.value"
-            placeholder="Ask Claude to write code..."
+            :placeholder="getMessage('side_agcComposerPlaceholder')"
             :engine-name="currentEngineName"
             :selected-model="currentSessionModel"
             :available-models="currentAvailableModels"
@@ -204,6 +204,7 @@ import {
 } from './agent-chat';
 import type { SessionSettings } from './agent-chat/AgentSessionSettingsPanel.vue';
 import AttachmentCachePanel from './agent-chat/AttachmentCachePanel.vue';
+import { getMessage } from '@/utils/i18n';
 
 // Model utilities
 import {
@@ -567,7 +568,7 @@ async function handleSessionOpenProject(sessionId: string): Promise<void> {
     // User has default preference, open directly
     const result = await openProjectPreference.openBySession(sessionId, defaultTarget);
     if (!result.success) {
-      alert(`Failed to open project: ${result.error}`);
+      alert(getMessage('side_agcOpenProjectFailed', [String(result.error)]));
     }
   } else {
     // No default, show menu
@@ -605,7 +606,7 @@ async function handleOpenProjectSelect(target: OpenProjectTarget): Promise<void>
   }
 
   if (!result.success) {
-    alert(`Failed to open project: ${result.error}`);
+    alert(getMessage('side_agcOpenProjectFailed', [String(result.error)]));
   }
 }
 

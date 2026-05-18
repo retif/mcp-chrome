@@ -21,7 +21,7 @@
         <button
           class="opacity-0 group-hover:opacity-100 transition-opacity p-1 cursor-pointer"
           :style="{ color: 'var(--ac-text-subtle)' }"
-          title="Edit (coming soon)"
+          :title="getMessage('side_artEditComingSoon')"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path
@@ -60,7 +60,7 @@
             v-else
             class="w-full h-full flex items-center justify-center"
             :style="{ color: 'var(--ac-text-subtle)' }"
-            title="Server not ready"
+            :title="getMessage('side_artServerNotReady')"
           >
             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
@@ -96,7 +96,7 @@
         class="fixed inset-0 z-50 flex items-center justify-center"
         role="dialog"
         aria-modal="true"
-        aria-label="Image preview"
+        :aria-label="getMessage('side_artImagePreview')"
       >
         <!-- Backdrop -->
         <div class="absolute inset-0 bg-black/60" @click="closeViewer" />
@@ -116,7 +116,7 @@
             type="button"
             class="absolute top-2 right-2 p-1 rounded-full transition-colors hover:bg-black/20 cursor-pointer"
             :style="{ color: 'white' }"
-            aria-label="Close image preview"
+            :aria-label="getMessage('side_artCloseImagePreview')"
             @click="closeViewer"
           >
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -152,6 +152,7 @@ import type { AgentThread } from '../../composables/useAgentThreads';
 import { AGENT_SERVER_PORT_KEY } from '../../composables';
 import AgentTimeline from './AgentTimeline.vue';
 import ApplyMessageChip from './ApplyMessageChip.vue';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   thread: AgentThread;

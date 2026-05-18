@@ -2,41 +2,43 @@
   <div class="flex flex-col gap-2">
     <!-- Project name input -->
     <div class="flex items-center gap-2">
-      <span class="whitespace-nowrap w-12">Name</span>
+      <span class="whitespace-nowrap w-12">{{ getMessage('side_pcfNameLabel') }}</span>
       <input
         :value="name"
         class="flex-1 border border-slate-200 rounded px-2 py-1 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-slate-400"
-        placeholder="Project name"
+        :placeholder="getMessage('side_pcfNamePlaceholder')"
         @input="handleNameInput"
       />
     </div>
 
     <!-- Root path selection -->
     <div class="flex items-center gap-2">
-      <span class="whitespace-nowrap w-12">Root</span>
+      <span class="whitespace-nowrap w-12">{{ getMessage('side_pcfRootLabel') }}</span>
       <input
         :value="rootPath"
         readonly
         class="flex-1 border border-slate-200 rounded px-2 py-1 text-xs bg-slate-50 text-slate-600 focus:outline-none cursor-default"
-        :placeholder="isLoadingDefault ? 'Loading...' : 'Select a directory'"
+        :placeholder="
+          isLoadingDefault ? getMessage('side_pcfLoading') : getMessage('side_pcfSelectDirectory')
+        "
       />
       <button
         class="btn-secondary !px-2 !py-1 text-[11px] whitespace-nowrap"
         type="button"
         :disabled="isPicking"
-        title="Use default directory (~/.chrome-mcp-agent/workspaces/...)"
+        :title="getMessage('side_pcfUseDefaultTitle')"
         @click="$emit('use-default')"
       >
-        Default
+        {{ getMessage('side_pcfDefault') }}
       </button>
       <button
         class="btn-secondary !px-2 !py-1 text-[11px] whitespace-nowrap"
         type="button"
         :disabled="isPicking"
-        title="Open system directory picker"
+        :title="getMessage('side_pcfPickerTitle')"
         @click="$emit('pick-directory')"
       >
-        {{ isPicking ? '...' : 'Browse' }}
+        {{ isPicking ? '...' : getMessage('side_pcfBrowse') }}
       </button>
       <button
         class="btn-primary !px-2 !py-1 text-[11px]"
@@ -44,7 +46,7 @@
         :disabled="isCreating || !canCreate"
         @click="$emit('create')"
       >
-        {{ isCreating ? 'Creating...' : 'Create' }}
+        {{ isCreating ? getMessage('side_pcfCreating') : getMessage('side_pcfCreate') }}
       </button>
     </div>
 
@@ -56,6 +58,8 @@
 </template>
 
 <script lang="ts" setup>
+import { getMessage } from '@/utils/i18n';
+
 defineProps<{
   name: string;
   rootPath: string;

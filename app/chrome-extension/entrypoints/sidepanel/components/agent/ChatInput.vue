@@ -11,7 +11,7 @@
       v-model="inputValue"
       class="w-full border border-slate-200 rounded-md px-3 py-2 text-sm resize-none focus:outline-none focus:ring-1 focus:ring-slate-400"
       rows="2"
-      placeholder="Ask the agent to work with your browser via MCP..."
+      :placeholder="getMessage('side_ciInputPlaceholder')"
       @input="$emit('update:modelValue', inputValue)"
     ></textarea>
 
@@ -30,13 +30,13 @@
         <button
           type="button"
           class="text-slate-500 hover:text-slate-700 text-xs px-2 py-1 border border-slate-200 rounded hover:bg-slate-50"
-          title="Attach images"
+          :title="getMessage('side_ciAttachImagesTitle')"
           @click="openFilePicker"
         >
-          Attach
+          {{ getMessage('side_ciAttach') }}
         </button>
         <div class="text-[11px] text-slate-500">
-          {{ isStreaming ? 'Agent is thinking...' : 'Ready' }}
+          {{ isStreaming ? getMessage('side_ciAgentThinking') : getMessage('side_ciReady') }}
         </div>
       </div>
       <div class="flex gap-2">
@@ -47,14 +47,14 @@
           :disabled="cancelling"
           @click="$emit('cancel')"
         >
-          {{ cancelling ? 'Cancelling...' : 'Stop' }}
+          {{ cancelling ? getMessage('side_ciCancelling') : getMessage('side_ciStop') }}
         </button>
         <button
           type="submit"
           class="btn-primary !px-4 !py-2 text-xs"
           :disabled="!canSend || sending"
         >
-          {{ sending ? 'Sending...' : 'Send' }}
+          {{ sending ? getMessage('side_ciSending') : getMessage('side_ciSend') }}
         </button>
       </div>
     </div>
@@ -65,6 +65,7 @@
 import { ref, watch } from 'vue';
 import type { AgentAttachment } from 'chrome-mcp-shared';
 import AttachmentPreview from './AttachmentPreview.vue';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   modelValue: string;

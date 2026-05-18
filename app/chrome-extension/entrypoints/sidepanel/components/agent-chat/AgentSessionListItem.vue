@@ -127,7 +127,7 @@
             v-if="!isEditing"
             class="p-1.5 rounded-md transition-colors cursor-pointer"
             :style="actionButtonStyle"
-            title="Open project"
+            :title="getMessage('side_sliOpenProject')"
             @click.stop="handleOpenProject"
           >
             <svg
@@ -151,7 +151,7 @@
             v-if="!isEditing"
             class="p-1.5 rounded-md transition-colors cursor-pointer"
             :style="actionButtonStyle"
-            title="Rename"
+            :title="getMessage('side_sliRename')"
             @click.stop="startRename"
           >
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -168,7 +168,7 @@
             v-if="!isEditing"
             class="p-1.5 rounded-md transition-colors cursor-pointer"
             :style="deleteButtonStyle"
-            title="Delete"
+            :title="getMessage('side_sliDelete')"
             @click.stop="handleDelete"
           >
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -189,6 +189,7 @@
 <script lang="ts" setup>
 import { ref, computed, nextTick, watch } from 'vue';
 import type { AgentSession } from 'chrome-mcp-shared';
+import { getMessage } from '@/utils/i18n';
 
 // =============================================================================
 // Props & Emits
@@ -412,8 +413,9 @@ function cancelRename(): void {
 
 function handleDelete(): void {
   // Simple confirmation to prevent accidental deletion
-  const sessionName = props.session.name || props.session.preview || 'this session';
-  if (confirm(`Delete "${sessionName}"?`)) {
+  const sessionName =
+    props.session.name || props.session.preview || getMessage('side_sliThisSession');
+  if (confirm(getMessage('side_sliDeleteConfirm', [sessionName]))) {
     emit('delete', props.session.id);
   }
 }

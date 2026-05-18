@@ -6,7 +6,7 @@
     >
       <div class="flex items-center gap-2 text-sm text-slate-700 min-w-0">
         <span :class="['inline-flex h-2 w-2 rounded-full shrink-0', connectionDotClass]" />
-        <span class="font-semibold shrink-0">RR V3 Debugger</span>
+        <span class="font-semibold shrink-0">{{ getMessage('side_dbgTitle') }}</span>
         <span class="text-slate-400 shrink-0">·</span>
         <span class="text-slate-600 truncate">{{ connectionText }}</span>
       </div>
@@ -16,17 +16,23 @@
         :disabled="rpc.connecting.value || rpc.reconnecting.value"
         @click="handleReconnect"
       >
-        {{ rpc.connecting.value || rpc.reconnecting.value ? 'Reconnecting…' : 'Reconnect' }}
+        {{
+          rpc.connecting.value || rpc.reconnecting.value
+            ? getMessage('side_dbgReconnecting')
+            : getMessage('side_dbgReconnect')
+        }}
       </button>
     </div>
 
     <!-- Debugger State -->
     <div class="bg-white rounded-lg border border-slate-200 p-4 space-y-3">
       <div class="flex items-center justify-between gap-3">
-        <div class="text-slate-800 font-semibold">State</div>
+        <div class="text-slate-800 font-semibold">{{ getMessage('side_dbgStateLabel') }}</div>
         <div class="text-xs text-slate-400">
-          <span v-if="debuggerClient.busy.value">Working…</span>
-          <span v-else-if="rpc.pendingCount.value > 0">Pending: {{ rpc.pendingCount.value }}</span>
+          <span v-if="debuggerClient.busy.value">{{ getMessage('side_dbgWorking') }}</span>
+          <span v-else-if="rpc.pendingCount.value > 0">{{
+            getMessage('side_dbgPendingCount', [String(rpc.pendingCount.value)])
+          }}</span>
         </div>
       </div>
 
@@ -89,7 +95,7 @@
           :disabled="!canAttach"
           @click="handleAttach"
         >
-          Attach
+          {{ getMessage('side_dbgAttach') }}
         </button>
         <button
           :class="[
@@ -101,7 +107,7 @@
           :disabled="!canDetach"
           @click="handleDetach"
         >
-          Detach
+          {{ getMessage('side_dbgDetach') }}
         </button>
         <button
           :class="[
@@ -113,7 +119,7 @@
           :disabled="!canPause"
           @click="handlePause"
         >
-          Pause
+          {{ getMessage('side_dbgPause') }}
         </button>
         <button
           :class="[
@@ -125,7 +131,7 @@
           :disabled="!canResume"
           @click="handleResume"
         >
-          Resume
+          {{ getMessage('side_dbgResume') }}
         </button>
         <button
           :class="[
@@ -137,7 +143,7 @@
           :disabled="!canStepOver"
           @click="handleStepOver"
         >
-          Step Over
+          {{ getMessage('side_dbgStepOver') }}
         </button>
       </div>
 
@@ -150,11 +156,15 @@
     <!-- Breakpoints -->
     <div class="bg-white rounded-lg border border-slate-200 p-4">
       <div class="flex items-center justify-between gap-3 mb-2">
-        <div class="text-slate-800 font-semibold">Breakpoints</div>
+        <div class="text-slate-800 font-semibold">
+          {{ getMessage('side_dbgBreakpointsLabel') }}
+        </div>
         <div class="text-xs text-slate-400">{{ breakpoints.length }} total</div>
       </div>
 
-      <div v-if="breakpoints.length === 0" class="text-sm text-slate-500">No breakpoints set.</div>
+      <div v-if="breakpoints.length === 0" class="text-sm text-slate-500">
+        {{ getMessage('side_dbgNoBreakpoints') }}
+      </div>
 
       <ul v-else class="divide-y divide-slate-100">
         <li
@@ -189,6 +199,7 @@ import type { PauseReason } from '@/entrypoints/background/record-replay-v3/doma
 import type { RunId } from '@/entrypoints/background/record-replay-v3/domain/ids';
 
 import { useRRV3Debugger, useRRV3Rpc } from '../../composables';
+import { getMessage } from '@/utils/i18n';
 
 // ==================== Props ====================
 

@@ -31,7 +31,7 @@
           d="M17.583 2L6.167 11.667 2 8.5v7l4.167-3.167L17.583 22 22 19.75V4.25L17.583 2zm0 3.5v13l-8-6.5 8-6.5z"
         />
       </svg>
-      <span class="flex-1">VS Code</span>
+      <span class="flex-1">{{ getMessage('side_aopVsCode') }}</span>
       <!-- Default indicator -->
       <svg
         v-if="defaultTarget === 'vscode'"
@@ -67,7 +67,7 @@
           d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
         />
       </svg>
-      <span class="flex-1">Terminal</span>
+      <span class="flex-1">{{ getMessage('side_aopTerminal') }}</span>
       <!-- Default indicator -->
       <svg
         v-if="defaultTarget === 'terminal'"
@@ -84,6 +84,7 @@
 
 <script lang="ts" setup>
 import type { OpenProjectTarget } from 'chrome-mcp-shared';
+import { getMessage } from '@/utils/i18n';
 
 defineProps<{
   open: boolean;

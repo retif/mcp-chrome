@@ -59,7 +59,7 @@
       :style="{ color: 'var(--ac-text, #1a1a1a)' }"
       @click="$emit('fakeCaret:toggle', !fakeCaretEnabled)"
     >
-      <span>Comet caret</span>
+      <span>{{ getMessage('side_asetCometCaret') }}</span>
       <svg
         v-if="fakeCaretEnabled"
         class="w-4 h-4"
@@ -116,6 +116,7 @@
 
 <script lang="ts" setup>
 import { type AgentThemeId, THEME_LABELS } from '../../composables';
+import { getMessage } from '@/utils/i18n';
 
 defineProps<{
   open: boolean;

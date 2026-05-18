@@ -104,8 +104,8 @@
       type="button"
       class="flex items-center justify-center w-4 h-4 -ml-1 mr-1 rounded-full transition-colors cursor-pointer"
       :style="revertButtonStyle"
-      :aria-label="`Revert changes to ${element.label}`"
-      :title="`Revert all changes to ${element.label}`"
+      :aria-label="getMessage('side_ecRevertChangesAria', [element.label])"
+      :title="getMessage('side_ecRevertChangesTitle', [element.label])"
       @click.stop.prevent="handleRevert"
     >
       <svg
@@ -152,7 +152,7 @@
           <!-- Style Changes -->
           <div v-if="element.changes.style" class="text-[10px] space-y-0.5">
             <div class="flex items-center gap-2">
-              <span class="font-medium">Style</span>
+              <span class="font-medium">{{ getMessage('side_ecStyleLabel') }}</span>
               <span :style="tooltipMutedMonoStyle">
                 <template v-if="element.changes.style.added > 0">
                   <span :style="{ color: 'var(--ac-success, #10b981)' }"
@@ -184,24 +184,28 @@
 
           <!-- Text Changes -->
           <div v-if="element.changes.text" class="text-[10px] space-y-0.5">
-            <div class="font-medium">Text</div>
+            <div class="font-medium">{{ getMessage('side_ecTextLabel') }}</div>
             <div class="flex items-start gap-2">
-              <span class="opacity-60 w-10 flex-shrink-0">before</span>
+              <span class="opacity-60 w-10 flex-shrink-0">{{
+                getMessage('side_ecBeforeLabel')
+              }}</span>
               <code class="truncate max-w-[260px]" :style="codeStyle">
-                {{ element.changes.text.beforePreview || '(empty)' }}
+                {{ element.changes.text.beforePreview || getMessage('side_ecEmptyValue') }}
               </code>
             </div>
             <div class="flex items-start gap-2">
-              <span class="opacity-60 w-10 flex-shrink-0">after</span>
+              <span class="opacity-60 w-10 flex-shrink-0">{{
+                getMessage('side_ecAfterLabel')
+              }}</span>
               <code class="truncate max-w-[260px]" :style="codeStyle">
-                {{ element.changes.text.afterPreview || '(empty)' }}
+                {{ element.changes.text.afterPreview || getMessage('side_ecEmptyValue') }}
               </code>
             </div>
           </div>
 
           <!-- Class Changes -->
           <div v-if="element.changes.class && hasClassChanges" class="text-[10px] space-y-0.5">
-            <div class="font-medium">Class</div>
+            <div class="font-medium">{{ getMessage('side_ecClassLabel') }}</div>
             <div v-if="classAddedText" :style="tooltipDetailsStyle">
               <span :style="{ color: 'var(--ac-success, #10b981)' }">+</span> {{ classAddedText }}
             </div>
@@ -218,6 +222,7 @@
 <script lang="ts" setup>
 import { computed, ref, onMounted, onUnmounted, inject, watch, type Ref } from 'vue';
 import type { ElementChangeSummary, WebEditorElementKey } from '@/common/web-editor-types';
+import { getMessage } from '@/utils/i18n';
 
 // =============================================================================
 // Props & Emits

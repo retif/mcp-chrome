@@ -12,10 +12,11 @@
 
 <script lang="ts" setup>
 import { ref, watchEffect } from 'vue';
+import { getMessage } from '@/utils/i18n';
 const props = defineProps<{ modelValue?: string; field?: any }>();
 const emit = defineEmits<{ (e: 'update:modelValue', v?: string): void }>();
 const text = ref<string>(props.modelValue ?? '');
-const placeholder = props.field?.placeholder || '/* code */';
+const placeholder = props.field?.placeholder || getMessage('bld_fieldCodePlaceholder');
 function onInput(ev: any) {
   const v = String(ev?.target?.value ?? '');
   text.value = v;

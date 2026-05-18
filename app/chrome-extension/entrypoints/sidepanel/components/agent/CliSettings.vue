@@ -2,11 +2,11 @@
   <div class="flex flex-col gap-2">
     <!-- Root override -->
     <div class="flex items-center gap-2">
-      <span class="whitespace-nowrap">Root override</span>
+      <span class="whitespace-nowrap">{{ getMessage('side_cliRootOverride') }}</span>
       <input
         :value="projectRoot"
         class="flex-1 border border-slate-200 rounded px-2 py-1 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-slate-400"
-        placeholder="Optional override path; defaults to selected project workspace"
+        :placeholder="getMessage('side_cliRootOverridePlaceholder')"
         @input="$emit('update:project-root', ($event.target as HTMLInputElement).value)"
         @change="$emit('save-root')"
       />
@@ -16,30 +16,30 @@
         :disabled="isSavingRoot"
         @click="$emit('save-root')"
       >
-        {{ isSavingRoot ? 'Saving...' : 'Save' }}
+        {{ isSavingRoot ? getMessage('side_savingStatus') : getMessage('side_save') }}
       </button>
     </div>
 
     <!-- CLI & Model selection -->
     <div class="flex items-center gap-2">
-      <span class="whitespace-nowrap">CLI</span>
+      <span class="whitespace-nowrap">{{ getMessage('side_cliLabel') }}</span>
       <select
         :value="selectedCli"
         class="border border-slate-200 rounded px-2 py-1 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-slate-400"
         @change="handleCliChange"
       >
-        <option value="">Auto (per project / server default)</option>
+        <option value="">{{ getMessage('side_cliAutoOption') }}</option>
         <option v-for="e in engines" :key="e.name" :value="e.name">
           {{ e.name }}
         </option>
       </select>
-      <span class="whitespace-nowrap">Model</span>
+      <span class="whitespace-nowrap">{{ getMessage('side_cliModelLabel') }}</span>
       <select
         :value="model"
         class="flex-1 border border-slate-200 rounded px-2 py-1 text-xs bg-white focus:outline-none focus:ring-1 focus:ring-slate-400"
         @change="$emit('update:model', ($event.target as HTMLSelectElement).value)"
       >
-        <option value="">Default</option>
+        <option value="">{{ getMessage('side_cliModelDefault') }}</option>
         <option v-for="m in availableModels" :key="m.id" :value="m.id">
           {{ m.name }}
         </option>
@@ -48,7 +48,7 @@
       <label
         v-if="showCcrOption"
         class="flex items-center gap-1 whitespace-nowrap cursor-pointer"
-        title="Use Claude Code Router for API routing"
+        :title="getMessage('side_cliCcrTitle')"
       >
         <input
           type="checkbox"
@@ -56,7 +56,7 @@
           class="w-3 h-3 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
           @change="$emit('update:use-ccr', ($event.target as HTMLInputElement).checked)"
         />
-        <span class="text-[11px] text-slate-600">CCR</span>
+        <span class="text-[11px] text-slate-600">{{ getMessage('side_cliCcrLabel') }}</span>
       </label>
       <button
         class="btn-secondary !px-2 !py-1 text-[11px]"
@@ -64,7 +64,7 @@
         :disabled="!selectedProject || isSavingPreference"
         @click="$emit('save-preference')"
       >
-        {{ isSavingPreference ? 'Saving...' : 'Save' }}
+        {{ isSavingPreference ? getMessage('side_savingStatus') : getMessage('side_save') }}
       </button>
     </div>
   </div>
@@ -78,6 +78,7 @@ import {
   getDefaultModelForCli,
   type ModelDefinition,
 } from '@/common/agent-models';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   projectRoot: string;

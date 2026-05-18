@@ -14,7 +14,7 @@
       class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider"
       :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
     >
-      Sessions
+      {{ getMessage('side_asmSessionsLabel') }}
     </div>
 
     <!-- Loading State -->
@@ -23,7 +23,7 @@
       class="px-3 py-4 text-center text-xs"
       :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }"
     >
-      Loading sessions...
+      {{ getMessage('side_asmLoadingSessions') }}
     </div>
 
     <!-- Empty State -->
@@ -32,7 +32,7 @@
       class="px-3 py-4 text-center text-xs"
       :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }"
     >
-      No sessions yet
+      {{ getMessage('side_asmNoSessions') }}
     </div>
 
     <!-- Session List -->
@@ -109,7 +109,7 @@
                 color: 'var(--ac-text-muted, #6e6e6e)',
                 borderRadius: 'var(--ac-radius-button)',
               }"
-              title="Rename session"
+              :title="getMessage('side_asmRenameSession')"
               @click.stop="startRename(session)"
             >
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -128,7 +128,7 @@
                 color: 'var(--ac-danger, #dc2626)',
                 borderRadius: 'var(--ac-radius-button)',
               }"
-              title="Delete session"
+              :title="getMessage('side_asmDeleteSession')"
               @click.stop="handleDeleteSession(session.id)"
             >
               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -181,6 +181,7 @@
 <script lang="ts" setup>
 import { ref, nextTick } from 'vue';
 import type { AgentSession } from 'chrome-mcp-shared';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   open: boolean;
@@ -256,7 +257,7 @@ function handleNewSession(): void {
 }
 
 function handleDeleteSession(sessionId: string): void {
-  if (confirm('Delete this session? This cannot be undone.')) {
+  if (confirm(getMessage('side_asmDeleteConfirm'))) {
     emit('session:delete', sessionId);
   }
 }

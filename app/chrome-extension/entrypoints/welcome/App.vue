@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { LINKS, NATIVE_HOST } from '@/common/constants';
+import { getMessage } from '@/utils/i18n';
 
 import '../sidepanel/styles/agent-chat.css';
 
@@ -24,12 +25,12 @@ const ALT_INSTALL = [
 ] as const satisfies ReadonlyArray<{ label: string; key: CommandKey }>;
 
 const DIAGNOSTICS = [
-  { label: 'Doctor', key: 'doctor' },
-  { label: 'Auto-fix', key: 'fix' },
+  { label: getMessage('welcomeDiagDoctor'), key: 'doctor' },
+  { label: getMessage('welcomeDiagAutoFix'), key: 'fix' },
 ] as const satisfies ReadonlyArray<{ label: string; key: CommandKey }>;
 
 function copyLabel(key: CommandKey): string {
-  return copiedKey.value === key ? 'Copied' : 'Copy';
+  return copiedKey.value === key ? getMessage('welcomeCopied') : getMessage('welcomeCopy');
 }
 
 function copyColor(key: CommandKey): string {
@@ -85,10 +86,10 @@ async function openDocs(): Promise<void> {
             </div>
             <div class="min-w-0">
               <h1 class="welcome-title text-lg font-medium tracking-tight truncate">
-                Chrome MCP Server
+                {{ getMessage('welcomeAppTitle') }}
               </h1>
               <p class="welcome-muted text-sm truncate">
-                After the extension is installed, this is the only required step.
+                {{ getMessage('welcomeAppSubtitle') }}
               </p>
             </div>
           </div>
@@ -97,7 +98,7 @@ async function openDocs(): Promise<void> {
             class="welcome-button px-3 py-2 text-xs font-medium ac-btn flex-shrink-0"
             @click="openDocs"
           >
-            Troubleshooting Docs
+            {{ getMessage('welcomeTroubleshootingDocs') }}
           </button>
         </div>
       </header>
@@ -106,10 +107,11 @@ async function openDocs(): Promise<void> {
         <div class="max-w-3xl mx-auto space-y-6">
           <section class="welcome-card welcome-card--primary p-6">
             <h2 class="welcome-title text-xl font-medium">
-              Install <code class="welcome-code">mcp-chrome-bridge</code>
+              {{ getMessage('welcomeInstallHeadingPrefix') }}
+              <code class="welcome-code">mcp-chrome-bridge</code>
             </h2>
             <p class="welcome-muted text-sm mt-2">
-              The Chrome extension uses this local bridge to expose MCP tools to your client.
+              {{ getMessage('welcomeInstallDescription') }}
             </p>
 
             <div class="mt-4 space-y-3">
@@ -149,8 +151,9 @@ async function openDocs(): Promise<void> {
               </div>
 
               <div class="welcome-alt-row welcome-muted px-4 py-3 text-xs">
-                Requires Node.js 20+. Check your version with
-                <code class="welcome-code welcome-code-inline px-1 py-0.5">node -v</code>.
+                {{ getMessage('welcomeNodeVersionPrefix') }}
+                <code class="welcome-code welcome-code-inline px-1 py-0.5">node -v</code
+                >{{ getMessage('welcomeNodeVersionSuffix') }}
               </div>
             </div>
 
@@ -158,9 +161,11 @@ async function openDocs(): Promise<void> {
               class="mt-6 pt-5"
               :style="{ borderTop: 'var(--ac-border-width) solid var(--ac-border)' }"
             >
-              <h3 class="welcome-title text-sm font-medium">MCP client URL (streamable HTTP)</h3>
+              <h3 class="welcome-title text-sm font-medium">
+                {{ getMessage('welcomeMcpUrlHeading') }}
+              </h3>
               <p class="welcome-muted text-sm mt-1">
-                Use this URL in your MCP client (e.g., Claude Desktop, CherryStudio).
+                {{ getMessage('welcomeMcpUrlDescription') }}
               </p>
 
               <div
@@ -177,8 +182,7 @@ async function openDocs(): Promise<void> {
               </div>
 
               <p class="welcome-subtle text-xs mt-3">
-                Tip: You can also open the extension popup and click "Connect" to copy a full client
-                config snippet.
+                {{ getMessage('welcomeConnectTip') }}
               </p>
             </div>
           </section>
@@ -188,9 +192,11 @@ async function openDocs(): Promise<void> {
               class="px-6 py-4 cursor-pointer select-none flex items-center justify-between gap-4"
             >
               <div class="min-w-0">
-                <div class="welcome-title text-sm font-medium">Troubleshooting</div>
+                <div class="welcome-title text-sm font-medium">
+                  {{ getMessage('welcomeTroubleshootingTitle') }}
+                </div>
                 <div class="welcome-muted text-xs truncate">
-                  Use these only if the bridge fails to register or connect.
+                  {{ getMessage('welcomeTroubleshootingSubtitle') }}
                 </div>
               </div>
               <span class="welcome-mono welcome-subtle text-xs flex-shrink-0">doctor · report</span>
@@ -198,10 +204,11 @@ async function openDocs(): Promise<void> {
 
             <div class="px-6 pb-6 space-y-4">
               <div class="welcome-alt-row p-4">
-                <div class="text-sm font-medium">Diagnostics</div>
+                <div class="text-sm font-medium">{{ getMessage('welcomeDiagnosticsTitle') }}</div>
                 <p class="welcome-muted text-sm mt-1">
-                  Run <code class="welcome-code">doctor</code> to check installation status. If it
-                  reports an error, run the auto-fix command.
+                  {{ getMessage('welcomeDiagnosticsDescPrefix') }}
+                  <code class="welcome-code">doctor</code>
+                  {{ getMessage('welcomeDiagnosticsDescSuffix') }}
                 </p>
 
                 <div class="mt-3 space-y-2">
@@ -231,10 +238,10 @@ async function openDocs(): Promise<void> {
 
               <div class="welcome-report-card p-4">
                 <div class="text-sm font-medium" :style="{ color: 'var(--ac-danger)' }">
-                  Report an issue
+                  {{ getMessage('welcomeReportIssueTitle') }}
                 </div>
                 <p class="welcome-muted text-sm mt-1">
-                  Generate a diagnostic report and paste it into a GitHub issue.
+                  {{ getMessage('welcomeReportIssueDescription') }}
                 </p>
 
                 <div
@@ -251,8 +258,7 @@ async function openDocs(): Promise<void> {
                 </div>
 
                 <p class="welcome-subtle text-xs mt-2">
-                  This copies the report to your clipboard (sensitive info is automatically
-                  redacted).
+                  {{ getMessage('welcomeReportClipboardNote') }}
                 </p>
               </div>
 
@@ -261,7 +267,7 @@ async function openDocs(): Promise<void> {
                   class="welcome-button px-3 py-2 text-xs font-medium ac-btn"
                   @click="openDocs"
                 >
-                  Open troubleshooting docs
+                  {{ getMessage('welcomeOpenDocsButton') }}
                 </button>
               </div>
             </div>

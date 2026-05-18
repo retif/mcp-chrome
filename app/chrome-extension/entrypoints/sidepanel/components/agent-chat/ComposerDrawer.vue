@@ -6,7 +6,7 @@
         class="fixed inset-0 z-50"
         role="dialog"
         aria-modal="true"
-        aria-label="Expanded editor"
+        :aria-label="getMessage('side_cdExpandedEditor')"
         @keydown.esc="emit('close')"
       >
         <!-- Backdrop -->
@@ -33,7 +33,7 @@
               type="button"
               class="p-1.5 transition-colors hover:opacity-80 cursor-pointer"
               :style="closeButtonStyle"
-              aria-label="Close expanded editor"
+              :aria-label="getMessage('side_cdCloseExpandedEditor')"
               @click="emit('close')"
             >
               <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -79,7 +79,7 @@
                 <button
                   class="absolute -top-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                   :style="removeButtonStyle"
-                  title="Remove image"
+                  :title="getMessage('side_cdRemoveImage')"
                   @click="emit('attachment:remove', index)"
                 >
                   <svg class="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -169,6 +169,7 @@ import { ref, computed, watch, nextTick, onMounted } from 'vue';
 import type { AttachmentWithPreview } from '../../composables/useAttachments';
 import type { RequestState } from '../../composables/useAgentChat';
 import FakeCaretOverlay from './FakeCaretOverlay.vue';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   /** Whether the drawer is open */

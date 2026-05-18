@@ -79,12 +79,14 @@
       class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider"
       :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }"
     >
-      Settings
+      {{ getMessage('side_apmSettingsLabel') }}
     </div>
 
     <!-- CLI Selection -->
     <div class="px-3 py-2 flex items-center gap-2">
-      <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }"> CLI </span>
+      <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">
+        {{ getMessage('side_apmCliLabel') }}
+      </span>
       <select
         :value="selectedCli"
         class="flex-1 px-2 py-1 text-xs rounded"
@@ -96,7 +98,7 @@
         }"
         @change="handleCliChange"
       >
-        <option value="">Auto</option>
+        <option value="">{{ getMessage('side_apmCliAuto') }}</option>
         <option v-for="e in engines" :key="e.name" :value="e.name">
           {{ e.name }}
         </option>
@@ -105,7 +107,9 @@
 
     <!-- Model Selection -->
     <div class="px-3 py-2 flex items-center gap-2">
-      <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }"> Model </span>
+      <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">
+        {{ getMessage('side_apmModelLabel') }}
+      </span>
       <select
         :value="normalizedModel"
         class="flex-1 px-2 py-1 text-xs rounded"
@@ -118,7 +122,7 @@
         :disabled="isModelDisabled"
         @change="handleModelChange"
       >
-        <option value="">Default</option>
+        <option value="">{{ getMessage('side_apmModelDefault') }}</option>
         <option v-for="m in availableModels" :key="m.id" :value="m.id">
           {{ m.name }}
         </option>
@@ -129,7 +133,7 @@
     <div v-if="showReasoningEffortOption" class="px-3 py-2">
       <div class="flex items-center gap-2">
         <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">
-          Effort
+          {{ getMessage('side_apmEffortLabel') }}
         </span>
         <select
           :value="normalizedReasoningEffort"
@@ -148,17 +152,16 @@
         </select>
       </div>
       <p class="text-[10px] mt-1 ml-14" :style="{ color: 'var(--ac-text-subtle, #a8a29e)' }">
-        Applies to new sessions. Edit existing session in Session Settings.
+        {{ getMessage('side_apmReasoningEffortHelp') }}
       </p>
     </div>
 
     <!-- CCR Option (Claude Code Router) - only shown when Claude CLI is selected -->
     <div v-if="showCcrOption" class="px-3 py-2 flex items-center gap-2">
-      <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }"> CCR </span>
-      <label
-        class="flex items-center gap-2 cursor-pointer"
-        title="Use Claude Code Router for API routing"
-      >
+      <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">
+        {{ getMessage('side_apmCcrLabel') }}
+      </span>
+      <label class="flex items-center gap-2 cursor-pointer" :title="getMessage('side_apmCcrTitle')">
         <input
           type="checkbox"
           :checked="useCcr"
@@ -169,18 +172,17 @@
           @change="handleCcrChange"
         />
         <span class="text-xs" :style="{ color: 'var(--ac-text, #1a1a1a)' }">
-          Use Claude Code Router
+          {{ getMessage('side_apmUseCcr') }}
         </span>
       </label>
     </div>
 
     <!-- Chrome MCP Option - only shown when Claude or Codex CLI is selected -->
     <div v-if="showChromeMcpOption" class="px-3 py-2 flex items-center gap-2">
-      <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }"> MCP </span>
-      <label
-        class="flex items-center gap-2 cursor-pointer"
-        title="Enable local Chrome MCP server integration"
-      >
+      <span class="text-xs w-12" :style="{ color: 'var(--ac-text-muted, #6e6e6e)' }">
+        {{ getMessage('side_apmMcpLabel') }}
+      </span>
+      <label class="flex items-center gap-2 cursor-pointer" :title="getMessage('side_apmMcpTitle')">
         <input
           type="checkbox"
           :checked="enableChromeMcp"
@@ -191,7 +193,7 @@
           @change="handleChromeMcpChange"
         />
         <span class="text-xs" :style="{ color: 'var(--ac-text, #1a1a1a)' }">
-          Enable Chrome MCP Server
+          {{ getMessage('side_apmEnableChromeMcp') }}
         </span>
       </label>
     </div>
@@ -208,7 +210,7 @@
         :disabled="isSaving"
         @click="handleSave"
       >
-        {{ isSaving ? 'Saving...' : 'Save Settings' }}
+        {{ isSaving ? getMessage('side_savingStatus') : getMessage('side_apmSaveSettings') }}
       </button>
     </div>
 
@@ -228,6 +230,7 @@ import {
   getCodexReasoningEfforts,
   type ModelDefinition,
 } from '@/common/agent-models';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   open: boolean;

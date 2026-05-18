@@ -54,7 +54,7 @@
             backgroundColor: 'var(--ac-error)',
             color: 'white',
           }"
-          title="Remove image"
+          :title="getMessage('side_acmRemoveImage')"
           @click="$emit('attachment:remove', index)"
         >
           <svg class="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -135,7 +135,7 @@
             type="button"
             class="absolute top-2 right-2 p-1.5 transition-all hover:scale-105 cursor-pointer"
             :style="expandButtonStyle"
-            title="Expand editor"
+            :title="getMessage('side_acmExpandEditor')"
             @click="openDrawer"
           >
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -286,8 +286,12 @@
             class="p-1 transition-colors cursor-pointer"
             :style="primaryActionButtonStyle"
             :disabled="primaryActionDisabled"
-            :title="isRequestActive ? 'Stop' : 'Send'"
-            :aria-label="isRequestActive ? 'Stop request' : 'Send message'"
+            :title="isRequestActive ? getMessage('side_acmStop') : getMessage('side_acmSend')"
+            :aria-label="
+              isRequestActive
+                ? getMessage('side_acmStopRequest')
+                : getMessage('side_acmSendMessage')
+            "
             @click="handlePrimaryAction"
           >
             <!-- Stop icon (square) when request is active -->
@@ -404,6 +408,7 @@ import type { RequestState } from '../../composables/useAgentChat';
 import { useTextareaAutoResize } from '../../composables/useTextareaAutoResize';
 import ComposerDrawer from './ComposerDrawer.vue';
 import FakeCaretOverlay from './FakeCaretOverlay.vue';
+import { getMessage } from '@/utils/i18n';
 
 const props = defineProps<{
   modelValue: string;
@@ -652,11 +657,7 @@ function handleReasoningEffortChange(event: Event): void {
 }
 
 function handleReset(): void {
-  if (
-    confirm(
-      'Reset this conversation? All messages will be deleted and the session will start fresh.',
-    )
-  ) {
+  if (confirm(getMessage('side_acmResetConfirm'))) {
     emit('session:reset');
   }
 }
