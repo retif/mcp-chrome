@@ -10,6 +10,7 @@ export const TOOL_NAMES = {
     SWITCH_TAB: 'chrome_switch_tab',
     MOVE_TAB: 'chrome_move_tab',
     TAB_GROUPS: 'chrome_tab_groups',
+    CSP: 'chrome_csp',
     WEB_FETCHER: 'chrome_get_web_content',
     CLICK: 'chrome_click_element',
     FILL: 'chrome_fill_or_select',
@@ -1677,6 +1678,38 @@ export const TOOL_SCHEMAS: Tool[] = [
           enum: ['stats', 'clear', 'rebuild'],
           description:
             'stats: summarize the index without raw vectors; clear: reset the index; rebuild: kick off a re-index and return immediately.',
+        },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.CSP,
+    description:
+      "Enable/disable Content-Security-Policy for ONE tab. WHEN TO USE: only when injecting code that runs in the page's own context is blocked by the site's CSP — i.e. MAIN-world userscripts (chrome_userscripts) or page-context script injection on a strict-CSP site. You do NOT need this for chrome_javascript (its CDP/ISOLATED paths already bypass page CSP) or for normal reads/clicks/nav. A (re)load is unavoidable: CSP is fixed at page load, so disabling it always reloads the tab (it can't retroactively un-enforce the current document). Typical flow: chrome_csp{action:'disable',tabId} -> (tab reloads) -> inject -> chrome_csp{action:'enable',tabId} when done. Default method 'dnr' handles header-based CSP (the common case); use method 'cdp' only if the page sets CSP via an in-HTML <meta http-equiv> tag.",
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['disable', 'enable', 'status'],
+          description:
+            'disable: remove CSP response headers for this tab on subsequent loads; enable: restore CSP for this tab (idempotent); status: report whether CSP is currently disabled for this tab.',
+        },
+        tabId: {
+          type: 'number',
+          description: 'Target tab ID. Omit to use the active tab in the current window.',
+        },
+        reload: {
+          type: 'boolean',
+          description:
+            'Reload the tab so the change takes effect (default true, applies to BOTH methods — CSP is bound at page load and cannot be changed for the already-rendered document). Pass false only if you will navigate this tab yourself right after (the new navigation then carries the change).',
+        },
+        method: {
+          type: 'string',
+          enum: ['dnr', 'cdp', 'auto'],
+          description:
+            "Default 'dnr' — strips CSP *response headers* via a per-tab declarativeNetRequest session rule; no debugger infobar; persists for the browser session; does NOT affect in-HTML <meta http-equiv> CSP. 'cdp' — CDP Page.setBypassCSP; ALSO removes <meta> CSP (use only when the site sets CSP via a <meta> tag); attaches chrome.debugger (shows the 'being debugged' infobar) and is ephemeral (lost on service-worker restart). 'auto' — try cdp, fall back to dnr if the debugger can't attach (e.g. chrome:// page). Both methods reload by default. The response's `method` field reports which was actually used.",
         },
       },
       required: ['action'],

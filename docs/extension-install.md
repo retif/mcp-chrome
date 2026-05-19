@@ -170,9 +170,32 @@ collapse the previously-manual Chrome steps into MCP calls:
   activate and the `USERSCRIPTS_DISABLED` kill-switch is honoured). Treat
   the `browser` MCP endpoint's trust boundary accordingly.
 
-The other four added tools are page/tab/bookmark automation:
-`chrome_move_tab`, `chrome_tab_groups`, `chrome_bookmark_update`,
-`chrome_bookmark_move`.
+Page/tab/bookmark automation: `chrome_move_tab`, `chrome_tab_groups`,
+`chrome_bookmark_update`, `chrome_bookmark_move`.
+
+- **`chrome_csp`** `{action:disable|enable|status, tabId?, reload?, method?}`
+  — per-tab CSP toggle, replacing the third-party _global_ "Disable
+  Content-Security-Policy" extension (scoped to one tab; no new manifest
+  permission — `declarativeNetRequest` + `debugger` + `<all_urls>` already
+  present). **When needed:** only for page-context (MAIN-world) injection on
+  a strict-CSP site — `chrome_userscripts` MAIN, or page-context script
+  injection. **Not** needed for `chrome_javascript` (its CDP/ISOLATED paths
+  are already CSP-exempt — proven), nor for reads/clicks/nav.
+  - **A (re)load is intrinsic** (proven empirically): CSP is bound at
+    document commit; neither mechanism un-enforces the already-rendered
+    page. `disable`/`enable` reload by default (both methods);
+    `reload:false` only if you'll navigate the tab yourself next.
+  - `method:"dnr"` (**default**): `declarativeNetRequest` session rule,
+    strips CSP _response headers_ (`content-security-policy` /
+    `-report-only` / `x-webkit-csp`), per-tab, no debugger infobar,
+    session-persistent; does **not** affect `<meta http-equiv>` CSP.
+  - `method:"cdp"`: CDP `Page.setBypassCSP` — also kills `<meta>` CSP (use
+    only for `<meta>`-delivered CSP); attaches `chrome.debugger` ("being
+    debugged" infobar), ephemeral (lost on SW restart), shares the
+    ref-counted CDP session with `chrome_javascript`.
+  - `method:"auto"`: cdp, falling back to dnr if the debugger can't attach.
+    Verified 1.0.x: dnr disable→reload→inline `<script>` runs on github;
+    cdp works when bypass precedes the commit.
 
 Deploy-loop consequence: after the **one** version bump
 (`nix run .#bump-version`, which beats the §5.1 gate) + build/pack/policy,

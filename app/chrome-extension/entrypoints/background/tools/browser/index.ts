@@ -1,5 +1,6 @@
 export { navigateTool, closeTabsTool, switchTabTool, moveTabTool } from './common';
 export { tabGroupsTool } from './tab-groups';
+export { cspTool } from './csp';
 export {
   extensionStatusTool,
   extensionUpdateTool,
