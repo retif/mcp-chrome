@@ -163,15 +163,25 @@
                    len(m.get("content_scripts",[]))))
         '';
 
+        # Consistent self-built identity: this is mcp-chrome-dev.pem's
+        # public key (SPKI DER, base64). manifest.key = this -> runtime ID
+        # == the CRX signing key's ID == the policy appid. ID:
+        # nokaicgfnekfgoaapmgpnnblfahienoh. The .pem (private) stays
+        # gitignored; this public key is safe to commit.
+        devChromeExtensionKey =
+          "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxkwHKE+1sYIoSzFN7Y7nw29+wGRIiGzXRzkYz6MgK8KapG/X2PQcUXnaUGg6j0HNvwspZvLxONPr/OcY2ooB58EbWdYyz4NS3NXgSSdqeHOW8NI5GgC+Ela2xypiY8bW3XPyK26CSG3TEj3zzzzvk690MNqsN+Z5sRBVgKoUpGP7lro970JqCkFjMIxAtJQKG1ZaoUPs4auASr5gFSLjuzZcC/PTB5vnSkrvU6v70k1N78we9rUmBU1gH2vANrNqSjEHOBlXWTMgd6dQ8ljljknwRq5077nL7MTO5jWGpmi38CisBQltTdRdotog9j7Q6AwLaBUEqQ4gKCsiAncofwIDAQAB";
+
         mkExtension =
           {
-            # base64 SPKI public key -> stable, path-independent extension ID.
-            # When set it is exported so every per-entrypoint wxt build emits
-            # `key`; the merge preserves it.
-            chromeExtensionKey ? null,
-            # When no explicit key: inject the `key` from the committed
-            # releases/ zip post-merge so the built extension's ID matches the
-            # already-registered native-messaging host out of the box.
+            # base64 SPKI public key -> stable, path-independent ID, exported
+            # so every per-entrypoint wxt build emits manifest.key; the merge
+            # preserves it. Defaults to the dev-signing-key pubkey so the
+            # built ID == the CRX signing-key ID == the policy appid
+            # (consistent self-built identity). null = path-derived.
+            chromeExtensionKey ? devChromeExtensionKey,
+            # Legacy: inject the releases/-zip key post-merge instead. Off by
+            # default now (chromeExtensionKey is non-null) — kept for the
+            # historical upstream-ID variant.
             pinKeyFromReleasesZip ? (chromeExtensionKey == null),
             # Entrypoints to NOT build from source: take the whole pinned
             # releases/ zip as baseline and overlay only the source-built
@@ -376,6 +386,62 @@
                 echo "runtime ext ID:     $ID  (from manifest.key)" >&2
                 echo "dev-load (works):   chrome://extensions → Developer mode → Load unpacked → $EXT" >&2
                 echo "crx-install (may be blocked by Chrome policy): drag $OUT_CRX onto chrome://extensions" >&2
+              '';
+            }
+          );
+        };
+
+        # `nix run .#gen-policy` — regenerate the Chrome enterprise-policy
+        # update manifest + managed-policy JSON for the packed .crx. Run after
+        # every `pack-crx` (the `version` must track the manifest, or Chrome
+        # won't pick up changes). Env:
+        #   EXT  built extension dir (default /tmp/mcp-chrome-built/chrome-mv3)
+        #   CRX  packed crx path     (default $PWD/mcp-chrome.crx)
+        #   OUT  output dir          (default $PWD/policy)
+        # Writes OUT/update.xml (codebase=file://CRX, appid+version from the
+        # built manifest) and OUT/managed.json (ExtensionInstallForcelist).
+        apps.gen-policy = {
+          type = "app";
+          program = lib.getExe (
+            pkgs.writeShellApplication {
+              name = "mcp-chrome-gen-policy";
+              runtimeInputs = [
+                pkgs.python3
+                pkgs.coreutils
+              ];
+              text = ''
+                EXT="''${EXT:-/tmp/mcp-chrome-built/chrome-mv3}"
+                CRX="''${CRX:-$PWD/mcp-chrome.crx}"
+                OUT="''${OUT:-$PWD/policy}"
+                test -f "$EXT/manifest.json" || { echo "no manifest at $EXT" >&2; exit 1; }
+                test -f "$CRX" || { echo "no crx at $CRX (run pack-crx first)" >&2; exit 1; }
+                mkdir -p "$OUT"
+                read -r ID VER < <(python3 - "$EXT/manifest.json" <<'PY'
+                import json,sys,base64,hashlib
+                m=json.load(open(sys.argv[1]))
+                k=m.get("key")
+                if not k: sys.exit("manifest has no key -> ID is path-derived, not policy-installable")
+                d=base64.b64decode(k); h=hashlib.sha256(d).hexdigest()[:32]
+                print("".join(chr(ord('a')+int(c,16)) for c in h), m.get("version","0.0.0"))
+                PY
+                )
+                cat > "$OUT/update.xml" <<XML
+                <?xml version="1.0" encoding="UTF-8"?>
+                <gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
+                  <app appid="$ID">
+                    <updatecheck codebase="file://$CRX" version="$VER"/>
+                  </app>
+                </gupdate>
+                XML
+                python3 - "$OUT/managed.json" "$ID" "$OUT/update.xml" <<'PY'
+                import json,sys
+                out,eid,upd=sys.argv[1:4]
+                json.dump({"ExtensionInstallForcelist":[f"{eid};file://{upd}"]},
+                          open(out,"w"),indent=2)
+                PY
+                echo "ID=$ID VER=$VER"
+                echo "wrote $OUT/update.xml  $OUT/managed.json"
+                echo "emmett declarative policy already points file://$OUT/update.xml"
               '';
             }
           );

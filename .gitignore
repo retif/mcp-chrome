@@ -47,3 +47,9 @@ CLAUDE.md
 
 .docs/
 .claude/
+# local build artifacts (do not commit; .pem is a private signing key)
+mcp-chrome.crx
+mcp-chrome-dev.pem
+result-ext
+result
+policy/
