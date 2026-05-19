@@ -55,6 +55,8 @@ export default defineConfig({
       'alarms',
       // Allow programmatic control of Chrome Side Panel
       'sidePanel',
+      // Tab group management (chrome_tab_groups tool)
+      'tabGroups',
     ],
     host_permissions: ['<all_urls>'],
     options_ui: {

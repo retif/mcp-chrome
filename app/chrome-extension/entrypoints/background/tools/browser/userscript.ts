@@ -37,7 +37,7 @@ interface CreateArgs {
 
 type UpdateArgs = Partial<Omit<CreateArgs, 'script'>> & { id: string; script?: string };
 
-interface UserscriptRecord {
+export interface UserscriptRecord {
   id: string;
   name?: string;
   description?: string;
@@ -66,17 +66,17 @@ interface UserscriptRecord {
 type ActiveInjection = { kind: 'css' | 'js'; world?: 'ISOLATED' | 'MAIN' };
 const activeInjections: Map<number, Map<string, ActiveInjection>> = new Map();
 
-async function loadAllRecords(): Promise<Record<string, UserscriptRecord>> {
+export async function loadAllRecords(): Promise<Record<string, UserscriptRecord>> {
   const res = await chrome.storage.local.get([STORAGE_KEYS.USERSCRIPTS]);
   return (res[STORAGE_KEYS.USERSCRIPTS] as Record<string, UserscriptRecord>) || {};
 }
 
-async function saveAllRecords(records: Record<string, UserscriptRecord>): Promise<void> {
+export async function saveAllRecords(records: Record<string, UserscriptRecord>): Promise<void> {
   await chrome.storage.local.set({ [STORAGE_KEYS.USERSCRIPTS]: records });
 }
 
 // Simple FNV-1a hash for deterministic IDs
-function fnv1a(str: string): string {
+export function fnv1a(str: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) {
     h ^= str.charCodeAt(i);
@@ -220,7 +220,7 @@ function matchUrl(patterns: string[], url?: string): boolean {
   return false;
 }
 
-async function getActiveTab(): Promise<chrome.tabs.Tab | null> {
+export async function getActiveTab(): Promise<chrome.tabs.Tab | null> {
   const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
   return tabs[0] || null;
 }
@@ -335,7 +335,7 @@ function clearActiveInjection(tabId: number, id: string) {
   if (m) m.delete(id);
 }
 
-async function reinjectForTab(tabId: number, url?: string) {
+export async function reinjectForTab(tabId: number, url?: string) {
   // Emergency global switch
   const flag = (await chrome.storage.local.get([STORAGE_KEYS.USERSCRIPTS_DISABLED]))[
     STORAGE_KEYS.USERSCRIPTS_DISABLED

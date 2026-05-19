@@ -5,6 +5,7 @@
       <div class="header">
         <div class="header-content">
           <h1 class="header-title">Chrome MCP Server</h1>
+          <span class="header-version">v{{ extensionVersion }}</span>
         </div>
       </div>
       <div class="content">
@@ -511,6 +512,8 @@ const runFlow = async (flowId: string) => {
 };
 
 // The old "clone/publish/schedule/override items" are handled in the sidebar or editor
+
+const extensionVersion = chrome.runtime.getManifest().version;
 
 const nativeConnectionStatus = ref<'unknown' | 'connected' | 'disconnected'>('unknown');
 const isConnecting = ref(false);
@@ -1589,6 +1592,12 @@ onUnmounted(() => {
   font-weight: 700;
   color: #1e293b;
   margin: 0;
+}
+
+.header-version {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-right: 20px;
 }
 
 .settings-button {

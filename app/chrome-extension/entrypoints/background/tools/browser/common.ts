@@ -677,3 +677,70 @@ class SwitchTabTool extends BaseBrowserToolExecutor {
 }
 
 export const switchTabTool = new SwitchTabTool();
+
+interface MoveTabToolParams {
+  tabIds?: number[];
+  windowId?: number;
+  index?: number;
+}
+
+/**
+ * Tool for moving tabs between windows and/or reordering them
+ */
+class MoveTabTool extends BaseBrowserToolExecutor {
+  name = TOOL_NAMES.BROWSER.MOVE_TAB;
+
+  async execute(args: MoveTabToolParams): Promise<ToolResult> {
+    const { tabIds, windowId, index = -1 } = args;
+
+    console.log(`Attempting to move tabs with options:`, args);
+
+    try {
+      let ids = tabIds;
+      if (!ids || ids.length === 0) {
+        const [activeTab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (!activeTab?.id) {
+          return createErrorResponse('No active tab found to move');
+        }
+        ids = [activeTab.id];
+      }
+
+      const moveProps: chrome.tabs.MoveProperties = { index };
+      if (typeof windowId === 'number') {
+        moveProps.windowId = windowId;
+      }
+
+      const moved = await chrome.tabs.move(ids, moveProps);
+      const movedArr = Array.isArray(moved) ? moved : [moved];
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({
+              success: true,
+              message: `Moved ${movedArr.length} tab(s)`,
+              tabs: movedArr.map((t) => ({
+                tabId: t.id,
+                windowId: t.windowId,
+                index: t.index,
+              })),
+            }),
+          },
+        ],
+        isError: false,
+      };
+    } catch (error) {
+      if (chrome.runtime.lastError) {
+        console.error(`Chrome API Error: ${chrome.runtime.lastError.message}`, error);
+        return createErrorResponse(`Chrome API Error: ${chrome.runtime.lastError.message}`);
+      }
+      console.error('Error in MoveTabTool.execute:', error);
+      return createErrorResponse(
+        `Error moving tab(s): ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
+}
+
+export const moveTabTool = new MoveTabTool();

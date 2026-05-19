@@ -8,6 +8,8 @@ export const TOOL_NAMES = {
     SCREENSHOT: 'chrome_screenshot',
     CLOSE_TABS: 'chrome_close_tabs',
     SWITCH_TAB: 'chrome_switch_tab',
+    MOVE_TAB: 'chrome_move_tab',
+    TAB_GROUPS: 'chrome_tab_groups',
     WEB_FETCHER: 'chrome_get_web_content',
     CLICK: 'chrome_click_element',
     FILL: 'chrome_fill_or_select',
@@ -25,6 +27,8 @@ export const TOOL_NAMES = {
     BOOKMARK_SEARCH: 'chrome_bookmark_search',
     BOOKMARK_ADD: 'chrome_bookmark_add',
     BOOKMARK_DELETE: 'chrome_bookmark_delete',
+    BOOKMARK_UPDATE: 'chrome_bookmark_update',
+    BOOKMARK_MOVE: 'chrome_bookmark_move',
     INJECT_SCRIPT: 'chrome_inject_script',
     SEND_COMMAND_TO_INJECT_SCRIPT: 'chrome_send_command_to_inject_script',
     JAVASCRIPT: 'chrome_javascript',
@@ -35,10 +39,17 @@ export const TOOL_NAMES = {
     HANDLE_DIALOG: 'chrome_handle_dialog',
     HANDLE_DOWNLOAD: 'chrome_handle_download',
     USERSCRIPT: 'chrome_userscript',
+    USERSCRIPTS_MGMT: 'chrome_userscripts',
+    RR_MGMT: 'chrome_rr',
+    VECTOR_INDEX_MGMT: 'chrome_vector_index',
     PERFORMANCE_START_TRACE: 'performance_start_trace',
     PERFORMANCE_STOP_TRACE: 'performance_stop_trace',
     PERFORMANCE_ANALYZE_INSIGHT: 'performance_analyze_insight',
     GIF_RECORDER: 'chrome_gif_recorder',
+    EXTENSION_STATUS: 'chrome_extension_status',
+    EXTENSION_UPDATE: 'chrome_extension_update',
+    EXTENSION_RELOAD: 'chrome_extension_reload',
+    EXTENSION_CONFIG: 'chrome_extension_config',
   },
   RECORD_REPLAY: {
     FLOW_RUN: 'record_replay_flow_run',
@@ -755,21 +766,21 @@ export const TOOL_SCHEMAS: Tool[] = [
       required: [],
     },
   },
-  // {
-  //   name: TOOL_NAMES.BROWSER.SEARCH_TABS_CONTENT,
-  //   description:
-  //     'search for related content from the currently open tab and return the corresponding web pages.',
-  //   inputSchema: {
-  //     type: 'object',
-  //     properties: {
-  //       query: {
-  //         type: 'string',
-  //         description: 'the query to search for related content.',
-  //       },
-  //     },
-  //     required: ['query'],
-  //   },
-  // },
+  {
+    name: TOOL_NAMES.BROWSER.SEARCH_TABS_CONTENT,
+    description:
+      'Semantic search over the locally-indexed content of visited pages (vector DB). Returns the most relevant pages for a natural-language query. Requires the embedding model to be initialized and pages to have been indexed — check chrome_vector_index {action:stats} if results are empty.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: {
+          type: 'string',
+          description: 'Natural-language query to semantically match against indexed page content.',
+        },
+      },
+      required: ['query'],
+    },
+  },
   // {
   //   name: TOOL_NAMES.BROWSER.INJECT_SCRIPT,
   //   description:
@@ -1392,6 +1403,280 @@ export const TOOL_SCHEMAS: Tool[] = [
               description: 'How long overlays remain visible in ms (default: 1500).',
             },
           },
+        },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.MOVE_TAB,
+    description:
+      'Move one or more tabs to a different window and/or position. Use this to relocate a tab into another window or reorder it within a window.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tabIds: {
+          type: 'array',
+          items: { type: 'number' },
+          description: 'IDs of the tabs to move. If omitted, the active tab is moved.',
+        },
+        windowId: {
+          type: 'number',
+          description:
+            'Target window ID to move the tab(s) into. If omitted, tabs stay in their current window (reorder only).',
+        },
+        index: {
+          type: 'number',
+          description:
+            'Position within the target window (0-based). -1 (default) appends to the end.',
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.TAB_GROUPS,
+    description:
+      'Manage Chrome tab groups: create a group from tabs, update its title/color/collapsed state, move it, ungroup tabs, or list existing groups.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['create', 'update', 'ungroup', 'list', 'move'],
+          description:
+            'create: group tabIds (optionally into existing groupId); update: set title/color/collapsed on groupId; ungroup: remove tabIds from their group; list: return all groups; move: relocate groupId to windowId/index.',
+        },
+        tabIds: {
+          type: 'array',
+          items: { type: 'number' },
+          description: 'Tab IDs — required for action=create and action=ungroup.',
+        },
+        groupId: {
+          type: 'number',
+          description:
+            'Existing group ID — required for update/move; optional for create (adds tabs to this group).',
+        },
+        title: { type: 'string', description: 'Group title (action=create/update).' },
+        color: {
+          type: 'string',
+          enum: ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange'],
+          description: 'Group color (action=create/update).',
+        },
+        collapsed: {
+          type: 'boolean',
+          description: 'Collapse (true) or expand (false) the group (action=create/update).',
+        },
+        windowId: {
+          type: 'number',
+          description: 'Target window for action=move, or the window to create the group in.',
+        },
+        index: {
+          type: 'number',
+          description: 'Position for action=move (-1 appends to the end).',
+        },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.BOOKMARK_UPDATE,
+    description: 'Update a bookmark or folder: change its title and/or URL',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        bookmarkId: {
+          type: 'string',
+          description:
+            'ID of the bookmark/folder to update. Either bookmarkId or url must be provided.',
+        },
+        url: {
+          type: 'string',
+          description: 'Current URL of the bookmark, used to locate it when bookmarkId is omitted.',
+        },
+        title: { type: 'string', description: 'New title.' },
+        newUrl: { type: 'string', description: 'New URL (bookmarks only, not folders).' },
+      },
+      required: [],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.BOOKMARK_MOVE,
+    description: 'Move a bookmark or folder to a different parent folder and/or position',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        bookmarkId: {
+          type: 'string',
+          description:
+            'ID of the bookmark/folder to move. Either bookmarkId or url must be provided.',
+        },
+        url: {
+          type: 'string',
+          description: 'URL of the bookmark to move, used to locate it when bookmarkId is omitted.',
+        },
+        parentId: {
+          type: 'string',
+          description: 'Destination folder path (e.g. "Work/Projects") or folder ID. Required.',
+        },
+        index: {
+          type: 'number',
+          description: 'Position within the destination folder (0-based). Omit to append.',
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.EXTENSION_STATUS,
+    description:
+      'Report the *running* mcp-chrome extension itself: its actual loaded manifest version, id, name, enabled/installType, declared and currently-granted permissions, and native-bridge connectivity. Authoritative source of "which version is live" — read this instead of trusting the chrome://extensions number.',
+    inputSchema: {
+      type: 'object',
+      properties: {},
+      required: [],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.EXTENSION_UPDATE,
+    description:
+      'Check for an available update of the running extension via the update server, and optionally apply it. Applying reloads the extension (terminates the service worker; the native bridge connection drops and the response may not return). Chrome throttles update checks (~hourly) — a throttled result is reported, not an error.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        apply: {
+          type: 'boolean',
+          description:
+            'After a check, if an update is available, apply it via runtime.reload() (terminates the extension; the response may not return). Default false.',
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.EXTENSION_RELOAD,
+    description:
+      'Reload the running extension via runtime.reload(). This terminates the service worker; the native messaging bridge drops and Chrome respawns the extension on reconnect. The response is returned before the reload fires.',
+    inputSchema: {
+      type: 'object',
+      properties: {},
+      required: [],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.EXTENSION_CONFIG,
+    description:
+      'Get or set whitelisted extension configuration stored in chrome.storage.local. action=get returns a single key (or all whitelisted keys when key is omitted); action=set writes a writable key. Only a safe subset of settings is exposed.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['get', 'set'],
+          description:
+            'get: read a whitelisted config value (or all when key omitted); set: write a writable config value.',
+        },
+        key: {
+          type: 'string',
+          description:
+            'Config key. One of: nativeServerPort, nativeAutoConnectEnabled, selectedModel, userPreferences (writable), serverStatus (read-only). Omit for action=get to return all whitelisted values.',
+        },
+        value: {
+          description:
+            'New value for action=set. Type depends on the key (number for nativeServerPort, boolean for nativeAutoConnectEnabled, etc.).',
+        },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.USERSCRIPTS_MGMT,
+    description:
+      'Manage persisted user scripts (full CRUD). Persists/injects user scripts that run on matching pages; a write is persistent code injection. Actions: list (stored scripts: id/name/matches/enabled; bodies only with includeCode), get (full code by id), set (create/update by id?/name/matches/code/world?/enabled? — persisted and registered so it activates), delete (by id), enable/disable (toggle by id).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['list', 'get', 'set', 'delete', 'enable', 'disable'],
+          description:
+            'list: stored scripts (no bodies unless includeCode); get: full code by id; set: persistent code injection (create/update); delete: remove by id; enable/disable: toggle by id.',
+        },
+        id: {
+          type: 'string',
+          description:
+            'Userscript id. Required for get/delete/enable/disable; optional for set (omit to create, provide to update).',
+        },
+        name: { type: 'string', description: 'Userscript name (action=set).' },
+        matches: {
+          type: 'array',
+          items: { type: 'string' },
+          description:
+            'Match patterns the script applies to (e.g. https://*.example.com/*). action=set; defaults to <all_urls>.',
+        },
+        code: {
+          type: 'string',
+          description:
+            'Script source. Required for action=set — this is persistent code injection that runs on matching pages.',
+        },
+        world: {
+          type: 'string',
+          enum: ['ISOLATED', 'MAIN'],
+          description: 'Execution world for action=set (default: ISOLATED).',
+        },
+        enabled: {
+          type: 'boolean',
+          description: 'Initial enabled state for action=set (default: true).',
+        },
+        includeCode: {
+          type: 'boolean',
+          description: 'action=list: include full script bodies (default: false).',
+        },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.RR_MGMT,
+    description:
+      'Record/Replay management (read-mostly). list: flows + published + schedules + triggers (summaries); get: full flow definition by id or slug; delete: a flow by id (also keeps published/schedules/triggers consistent); runs: recent run history (summarized). Does not start/stop recording and never mutates internal recording state.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['list', 'get', 'delete', 'runs'],
+          description:
+            'list: summaries of flows/published/schedules/triggers; get: full flow by id/slug; delete: remove a flow by id; runs: recent run history.',
+        },
+        id: {
+          type: 'string',
+          description: 'Flow id. Required for delete; used by get and to filter runs.',
+        },
+        slug: {
+          type: 'string',
+          description: 'Flow slug (alternative to id for action=get).',
+        },
+        limit: {
+          type: 'number',
+          description: 'action=runs: max number of recent runs to return (default: 20).',
+        },
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: TOOL_NAMES.BROWSER.VECTOR_INDEX_MGMT,
+    description:
+      'Manage the semantic content vector index. stats: entry/doc count, approx size in bytes, model name, lastUpdated (never returns raw vectors); clear: reset the index; rebuild: trigger a re-index (long-running; returns immediately with started:true).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['stats', 'clear', 'rebuild'],
+          description:
+            'stats: summarize the index without raw vectors; clear: reset the index; rebuild: kick off a re-index and return immediately.',
         },
       },
       required: ['action'],

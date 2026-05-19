@@ -1,4 +1,11 @@
-export { navigateTool, closeTabsTool, switchTabTool } from './common';
+export { navigateTool, closeTabsTool, switchTabTool, moveTabTool } from './common';
+export { tabGroupsTool } from './tab-groups';
+export {
+  extensionStatusTool,
+  extensionUpdateTool,
+  extensionReloadTool,
+  extensionConfigTool,
+} from './extension';
 export { windowTool } from './window';
 export { vectorSearchTabsContentTool as searchTabsContentTool } from './vector-search';
 export { screenshotTool } from './screenshot';
@@ -12,7 +19,13 @@ export { networkDebuggerStartTool, networkDebuggerStopTool } from './network-cap
 export { networkCaptureStartTool, networkCaptureStopTool } from './network-capture-web-request';
 export { keyboardTool } from './keyboard';
 export { historyTool } from './history';
-export { bookmarkSearchTool, bookmarkAddTool, bookmarkDeleteTool } from './bookmark';
+export {
+  bookmarkSearchTool,
+  bookmarkAddTool,
+  bookmarkDeleteTool,
+  bookmarkUpdateTool,
+  bookmarkMoveTool,
+} from './bookmark';
 export { injectScriptTool, sendCommandToInjectScriptTool } from './inject-script';
 export { javascriptTool } from './javascript';
 export { consoleTool } from './console';
@@ -22,6 +35,9 @@ export { computerTool } from './computer';
 export { handleDialogTool } from './dialog';
 export { handleDownloadTool } from './download';
 export { userscriptTool } from './userscript';
+export { userscriptsMgmtTool } from './userscripts-mgmt';
+export { rrMgmtTool } from './record-replay-mgmt';
+export { vectorIndexTool } from './vector-index';
 export {
   performanceStartTraceTool,
   performanceStopTraceTool,

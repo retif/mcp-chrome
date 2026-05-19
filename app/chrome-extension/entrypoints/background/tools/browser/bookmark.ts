@@ -597,6 +597,160 @@ class BookmarkDeleteTool extends BaseBrowserToolExecutor {
   }
 }
 
+interface BookmarkUpdateToolParams {
+  bookmarkId?: string;
+  url?: string;
+  title?: string;
+  newUrl?: string;
+}
+
+/**
+ * Resolve a single bookmark/folder node from an explicit id or a URL match.
+ */
+async function resolveBookmarkNode(
+  bookmarkId?: string,
+  url?: string,
+): Promise<chrome.bookmarks.BookmarkTreeNode | null> {
+  if (bookmarkId) {
+    try {
+      const nodes = await chrome.bookmarks.get(bookmarkId);
+      if (nodes && nodes.length > 0) return nodes[0];
+    } catch {
+      // fall through to URL match
+    }
+  }
+  if (url) {
+    const matches = await findBookmarksByUrl(url);
+    if (matches.length > 0) return matches[0];
+  }
+  return null;
+}
+
+/**
+ * Bookmark update tool — change a bookmark's title and/or URL
+ */
+class BookmarkUpdateTool extends BaseBrowserToolExecutor {
+  name = TOOL_NAMES.BROWSER.BOOKMARK_UPDATE;
+
+  async execute(args: BookmarkUpdateToolParams): Promise<ToolResult> {
+    const { bookmarkId, url, title, newUrl } = args;
+
+    try {
+      if (title === undefined && newUrl === undefined) {
+        return createErrorResponse('Provide at least one of title or newUrl to update');
+      }
+
+      const node = await resolveBookmarkNode(bookmarkId, url);
+      if (!node) {
+        return createErrorResponse('Bookmark not found (specify a valid bookmarkId or url)');
+      }
+      if (newUrl !== undefined && !node.url) {
+        return createErrorResponse('Cannot set a URL on a folder');
+      }
+
+      const changes: chrome.bookmarks.UpdateChanges = {};
+      if (title !== undefined) changes.title = title;
+      if (newUrl !== undefined) changes.url = newUrl;
+
+      const updated = await chrome.bookmarks.update(node.id, changes);
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({
+              success: true,
+              message: `Updated bookmark ${node.id}`,
+              bookmark: {
+                id: updated.id,
+                title: updated.title,
+                url: updated.url,
+                parentId: updated.parentId,
+              },
+            }),
+          },
+        ],
+        isError: false,
+      };
+    } catch (error) {
+      console.error('Error updating bookmark:', error);
+      return createErrorResponse(
+        `Error updating bookmark: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
+}
+
+interface BookmarkMoveToolParams {
+  bookmarkId?: string;
+  url?: string;
+  parentId?: string;
+  index?: number;
+}
+
+/**
+ * Bookmark move tool — reparent and/or reorder a bookmark or folder
+ */
+class BookmarkMoveTool extends BaseBrowserToolExecutor {
+  name = TOOL_NAMES.BROWSER.BOOKMARK_MOVE;
+
+  async execute(args: BookmarkMoveToolParams): Promise<ToolResult> {
+    const { bookmarkId, url, parentId, index } = args;
+
+    try {
+      if (!parentId && index === undefined) {
+        return createErrorResponse('Provide parentId and/or index to move the bookmark');
+      }
+
+      const node = await resolveBookmarkNode(bookmarkId, url);
+      if (!node) {
+        return createErrorResponse('Bookmark not found (specify a valid bookmarkId or url)');
+      }
+
+      const destination: chrome.bookmarks.MoveDestination = {};
+      if (parentId) {
+        const folder = await findFolderByPathOrId(parentId);
+        if (!folder) {
+          return createErrorResponse(
+            `Destination folder not found: "${parentId}" (use chrome_bookmark_add with createFolder to create it first)`,
+          );
+        }
+        destination.parentId = folder.id;
+      }
+      if (typeof index === 'number') destination.index = index;
+
+      const moved = await chrome.bookmarks.move(node.id, destination);
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({
+              success: true,
+              message: `Moved bookmark ${node.id}`,
+              bookmark: {
+                id: moved.id,
+                title: moved.title,
+                url: moved.url,
+                parentId: moved.parentId,
+                index: moved.index,
+              },
+            }),
+          },
+        ],
+        isError: false,
+      };
+    } catch (error) {
+      console.error('Error moving bookmark:', error);
+      return createErrorResponse(
+        `Error moving bookmark: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
+}
+
 export const bookmarkSearchTool = new BookmarkSearchTool();
 export const bookmarkAddTool = new BookmarkAddTool();
 export const bookmarkDeleteTool = new BookmarkDeleteTool();
+export const bookmarkUpdateTool = new BookmarkUpdateTool();
+export const bookmarkMoveTool = new BookmarkMoveTool();
