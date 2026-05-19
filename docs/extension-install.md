@@ -1,81 +1,301 @@
-# Self-built extension: install & maintenance (oleks fork)
+# Self-built extension: build, ship, run (oleks fork)
 
-How the self-built extension is packaged, signed, force-installed, and the
-**operational caveats** that bite if forgotten. Background/why: the Gitea wiki
-page *Flake Build Problem* + `problems/extension-build/GROUNDING.md`.
+The authoritative operational doc: how the self-built extension + native
+bridge are built, signed, force-installed, wired to Claude Code, and the
+**paths that work vs. the ones that don't**. Background/why:
+`problems/extension-build/GROUNDING.md` + the Gitea wiki _Flake Build
+Problem_.
 
-## Identity (consistent self-signed)
+---
+
+## 1. Identity (consistent self-signed — do not break)
 
 Everything derives from `mcp-chrome-dev.pem` (gitignored — **private signing
-key**, do not commit/lose):
+key**, never commit/lose):
 
 - `flake.nix` `devChromeExtensionKey` = that key's SPKI pubkey → injected as
   `manifest.key` → runtime extension ID **`nokaicgfnekfgoaapmgpnnblfahienoh`**.
-- `.crx` is signed by the same `.pem`.
+- `mcp-chrome.crx` is signed by the same `.pem`.
 - emmett policy `appid` and the native-messaging host `allowed_origins` both
   use that same ID.
 
 CRX-key == manifest-key == policy appid == native origin → no
-`CRX_REQUIRED_PROOF_MISSING` / id-mismatch. **Do not** change one without the
-others.
+`CRX_REQUIRED_PROOF_MISSING` / id-mismatch. **Change one ⇒ change all.**
+`policy/`, `mcp-chrome.crx`, `mcp-chrome-dev.pem` are gitignored
+(generated / private); the repo carries only the flake + the _public_
+`devChromeExtensionKey`.
 
-## Rebuild → ship workflow
+---
 
-The pure `nix build .#default` is intrinsically slow under nix-daemon (see
-GROUNDING.md). Use the fast un-sandboxed path:
+## 2. Build paths — what works / what does not
 
-1. Edit source. **If anything compiled (`.vue`/`.ts`) changed, bump
-   `app/chrome-extension/wxt.config.ts` / package `version`** — see caveat 2.
-   (Pure `_locales` JSON / `default_locale` changes need **no rebuild** — just
-   re-zip; that path is unaffected by all of this.)
-2. Rebuild the merged dir un-sandboxed with the dev key
-   (`CHROME_EXTENSION_KEY=$(openssl rsa -in mcp-chrome-dev.pem -pubout -outform DER | base64 -w0)`),
-   per-entrypoint loop + merge → `/tmp/mcp-chrome-built/chrome-mv3`.
-3. `nix run .#pack-crx` (or the chromium `--pack-extension` step) → signed
-   `mcp-chrome.crx`.
-4. `nix run .#gen-policy` → regenerates `policy/update.xml` +
-   `policy/managed.json` (appid from `manifest.key`, `<updatecheck version>`
-   from the manifest, `codebase=file://` the `.crx`).
-5. No emmett redeploy needed unless the **ID** changed (policy is declarative
-   in `oleks/emmett:nixos/desktop.nix`, pointing at the stable
-   `policy/update.xml` path). Restart Chrome to pick up the new `.crx`.
+The extension build graph is **pathologically slow under `nix-daemon`**
+(GROUNDING.md, terminal: ~30–80×, hours — intrinsic to the daemon's build
+execution machinery, not fixable in a derivation). The working path is the
+**same per-entrypoint build run _outside_ the daemon**.
 
-`policy/`, `mcp-chrome.crx`, `mcp-chrome-dev.pem` are **gitignored**
-(generated / private). The repo carries the flake + `devChromeExtensionKey`
-(public) only.
+| Path                                              | Command                                                                                                | Verdict                                                                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Fast extension build                              | `nix run .#build-ext-fast`                                                                             | ✅ **USE THIS** — flake's `mkExtension` buildPhase run outside the daemon, ~10–60 s → `/tmp/mcp-chrome-built/chrome-mv3` |
+| Pack signed CRX                                   | `EXT=/tmp/mcp-chrome-built/chrome-mv3 nix run .#pack-crx`                                              | ✅ **USE THIS** — `EXT=` skips the internal `nix build`                                                                  |
+| Regenerate policy (http — required)               | `EXT=/tmp/mcp-chrome-built/chrome-mv3 CODEBASE=http://127.0.0.1:12015 nix run .#gen-policy`            | ✅ the working path; `file://` (no `CODEBASE`) does NOT update — see §5.3                                                |
+| Bridge (native-server) build                      | `pnpm --filter mcp-chrome-bridge build` (repo root)                                                    | ✅ works — ~5 s, plain pnpm                                                                                              |
+| Translations only (`_locales`)                    | re-zip `_locales` / `default_locale` into the existing build                                           | ✅ **no rebuild needed** — the dominant translation need; unaffected by all the above                                    |
+| Pure nix extension build                          | `nix build .#default` / `.#chrome-mcp-extension` / `nix run .#build` / `.#pack-crx` **without `EXT=`** | ❌ **DO NOT USE** — nix-daemon-intrinsic, hours (GROUNDING.md)                                                           |
+| `.#chrome-mcp-extension-fast` (prebuilt baseline) | `nix build .#chrome-mcp-extension-fast`                                                                | ⚠️ still under nix-daemon → still slow; superseded by `.#build-ext-fast`                                                 |
 
-## Caveats (the ones that bite)
+`.#build-ext-fast` env: `OUT` (default `/tmp/mcp-chrome-built/chrome-mv3`),
+`CHROME_EXTENSION_KEY` (default `devChromeExtensionKey` → the `nokai…` ID).
+Run **from the repo root** (needs the working tree's `node_modules`).
 
-1. **Native-host `allowed_origins` is a local mutable file.**
-   `~/.config/google-chrome/NativeMessagingHosts/com.chromemcp.nativehost.json`
-   was hand-patched to `chrome-extension://nokaicgfnekfgoaapmgpnnblfahienoh/`
-   (`.bak` saved). It is **not declarative** and the upstream
-   `mcp-chrome-bridge register` **overwrites it back to the old upstream ID
-   (`hbdgbg…`)**. If you re-register the bridge, re-apply the `nokai…` origin
-   (or make this declarative via home-manager — TODO).
+---
 
-2. **The policy is version-gated.** Chrome only re-installs/updates when
-   `update.xml`'s `<updatecheck version>` is **greater** than the installed
-   version. `gen-policy` copies it from the manifest, so if you rebuild
-   without bumping the manifest `version`, Chrome **silently keeps the old
-   extension**. Always bump `version` before `pack-crx`/`gen-policy` for
-   compiled changes.
+## 3. Full ship sequence (compiled `.vue`/`.ts` changes)
 
-3. **`file://` codebase in an enterprise forcelist is fragile.** It is
-   accepted at the policy layer (`chrome://policy` shows **OK**) but some
-   Chrome builds refuse to *fetch/install* extensions over `file://` — that
-   failure shows only in `chrome://extensions` (extension absent / "failed to
-   fetch update manifest"), not on the policy page. **`chrome://policy` = OK
-   does NOT mean installed.** Always verify in `chrome://extensions`.
-   Fallback if it won't install: serve `update.xml` + `.crx` over local
-   `http://` (a tiny declarative static server on emmett) and repoint
-   `gen-policy` + the emmett policy at `http://127.0.0.1:<port>/update.xml`.
-   (Not yet wired — flip to it only if `file://` is rejected.)
+```bash
+cd ~/projects/mcp-chrome
 
-## Verify a deploy
+# (a) MANDATORY: bump version or Chrome silently keeps the old extension
+#     (caveat 2). Manifest version derives from package.json.
+#     edit app/chrome-extension/package.json  "version": "1.0.N+1"
 
-`chrome://policy` → Reload → `ExtensionInstallForcelist` Status **OK** (policy
-accepted) **then** `chrome://extensions` → extension present, ID
-`nokaicgfnekfgoaapmgpnnblfahienoh`, "Installed by enterprise policy" → only
-*then* is it actually installed. Confirm popup UI is English and native
-messaging connects.
+# (b) extension: fast build (outside nix-daemon)
+nix run .#build-ext-fast                       # -> /tmp/mcp-chrome-built/chrome-mv3
+
+# (c) bridge: only if app/native-server/** changed
+pnpm --filter mcp-chrome-bridge build          # -> app/native-server/dist
+
+# (d) sign + policy
+EXT=/tmp/mcp-chrome-built/chrome-mv3 nix run .#pack-crx     # -> mcp-chrome.crx
+EXT=/tmp/mcp-chrome-built/chrome-mv3 CODEBASE=http://127.0.0.1:12015 \
+  nix run .#gen-policy   # -> policy/{update.xml,mcp-chrome.crx,managed.json} (http codebase)
+
+# (e) restart the bridge so it serves the new shared TOOL_SCHEMAS:
+#     kill the running native host; Chrome respawns it from the
+#     declarative manifest path on the next extension (re)connect.
+pkill -f 'native-server/dist/index.js'
+
+# (f) if the bridge was restarted, re-pin the Claude Code proxy (§5):
+sudo systemctl restart metamcp-session-proxy-browser
+
+# (g) CHROME-SIDE, MANUAL (only a human can): chrome://extensions ->
+#     Developer mode -> Update   (or restart Chrome) to pull v1.0.N+1.
+```
+
+- **No emmett redeploy** unless the **ID** changed or the native-host
+  manifest path changed — policy (`oleks/emmett:nixos/desktop.nix`) and
+  native-host (`oleks/emmett:nixos/mcp-chrome-nativehost.nix`) are
+  declarative and point at _stable paths_.
+- Tools/schemas come from the **bridge** (the `chrome-mcp-shared`
+  `TOOL_SCHEMAS` it bundles). New tools therefore **list** as soon as the
+  bridge restarts — but **execute** only after step (g) (the handler lives
+  in the _extension_; a new tool also needs its manifest permission, which
+  ships in the new version).
+
+---
+
+## 4. Runtime topology (the working chain)
+
+```
+Claude Code  ──HTTP──>  127.0.0.1:12014  ──>  127.0.0.1:12009          ──>  127.0.0.1:12306        ──>  Chrome
+("browser"               metamcp-session-       metamcp /metamcp/             mcp-chrome-bridge          extension
+ user MCP server)        proxy-browser          browser/mcp                   (fork: app/native-server)  (force-installed)
+                         (single-session pin)   (namespace aggregate)         per-session MCP Server fix
+```
+
+- **Bridge** = the fork's `app/native-server` (`mcp-chrome-bridge`), run as
+  the Chrome native-messaging host. Carries the **per-session MCP `Server`
+  fix** (`createMcpServer`, commit f2a95ef) — concurrent clients / unclean
+  disconnects no longer wedge it. ✅
+- **Native-host manifest** is **declarative**
+  (`oleks/emmett:nixos/mcp-chrome-nativehost.nix`, home-manager store
+  symlink) — `path` → the fork build's `dist/run_host.sh`,
+  `allowed_origins` pinned to the `nokai…` ID. Survives
+  `mcp-chrome-bridge register` (which would otherwise clobber it back to the
+  upstream `hbdgbg…` ID). ✅ (was caveat 1 — now fixed)
+- **metamcp `browser` namespace** aggregates the bridge; recovers on its own
+  after a bridge restart. ✅
+- **Pin-proxy `:12014`** = `services.metamcp-session-proxy.instances.browser`
+  (emmett `configuration.nix`), mirrors cluster/corp. Claude Code registers
+  it as the **user-scope `browser` MCP server** (`~/.claude.json`; not a
+  plugin — no mcp-chrome plugin exists). ✅
+- Profiles: the bridge/extension are bound to **one Chrome profile**. Two
+  agents can drive different tabs/windows concurrently (pass explicit
+  `tabId`, `background:true`); not isolated parallelism. A second profile =
+  a second Chrome + second bridge (different `CHROME_MCP_PORT`) + second
+  pin-proxy instance + second MCP server.
+
+---
+
+## 4b. Self-management & control tools (oleks-fork additions)
+
+Eleven tools were added on top of upstream. The **extension-control** ones
+collapse the previously-manual Chrome steps into MCP calls:
+
+| Manual step (before)                    | MCP tool (now)                                                                                                                                                                                                       |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "which version is _really_ live?"       | `chrome_extension_status` — reads `chrome.runtime.getManifest()` (the loaded code), not the chrome://extensions label; also reports granted perms, install type, native-bridge connectivity, and `vectorIndex` stats |
+| `chrome://extensions` → Update          | `chrome_extension_update` (`apply:true` → `requestUpdateCheck` then `runtime.reload()`; honours Chrome's ~hourly throttle)                                                                                           |
+| popup disconnect/connect                | `chrome_extension_config {action:set,key:nativeAutoConnectEnabled}`                                                                                                                                                  |
+| recover wedged SW / re-handshake bridge | `chrome_extension_reload`                                                                                                                                                                                            |
+
+`chrome_extension_config` is **whitelisted** to real settings only
+(`nativeServerPort`, `nativeAutoConnectEnabled`, `selectedModel`,
+`userPreferences`; `serverStatus` read-only). It **cannot** reach
+`vectorIndex`, `rr_*`, `userscripts*` — those have dedicated tools:
+
+- **`chrome_vector_index`** `{stats|clear|rebuild}` — goes through the live
+  `ContentIndexer`/`VectorDatabase` singleton (`clearAllIndexes` /
+  `reinitialize`), never raw vectors. Same stats helper feeds
+  `chrome_extension_status`.
+- **`search_tabs_content`** — semantic _query_ over the same index
+  (`ContentIndexer.searchContent`). The handler always existed; its
+  `TOOL_SCHEMAS` entry was block-commented (parked upstream) and is now
+  **re-enabled** so it's discoverable via metamcp / the pin-proxy / Claude
+  Code. Caveat: returns results only once the embedding model is
+  initialized **and** pages have been auto-indexed — check
+  `chrome_vector_index {action:stats}` if it comes back empty (that's the
+  expected cold state, not a bug).
+- **`chrome_rr`** `{list|get|delete|runs}` — record/replay management via
+  `record-replay/flow-store` + `trigger-store` (delete cascades
+  flow→published→schedule→trigger). **Never reads or writes
+  `RR_RECORDING_STATE`** (the resume-coherence guard) — by construction, no
+  generic set.
+- **`chrome_userscripts`** `{list|get|set|delete|enable|disable}` —
+  ⚠️ **`set` is persistent code injection** into matching pages. This is a
+  **deliberate, owner-approved capability**, not an oversight: an MCP client
+  (or a prompt-injected one) calling `set` plants page-context code that
+  survives restarts. It routes through the existing
+  `userscript.ts` persist+`reinjectForTab` path (so scripts genuinely
+  activate and the `USERSCRIPTS_DISABLED` kill-switch is honoured). Treat
+  the `browser` MCP endpoint's trust boundary accordingly.
+
+The other four added tools are page/tab/bookmark automation:
+`chrome_move_tab`, `chrome_tab_groups`, `chrome_bookmark_update`,
+`chrome_bookmark_move`.
+
+Deploy-loop consequence: after the **one** version bump
+(`nix run .#bump-version`, which beats the §5.1 gate) + build/pack/policy,
+the _apply_ step no longer needs a human in Chrome — `chrome_extension_update
+{apply:true}` does it. The version-gate itself still applies; `bump-version`
+is what satisfies it.
+
+---
+
+## 5. Caveats (the ones that bite)
+
+1. **Version-gate (the subtle one).** Chrome only re-installs when
+   `update.xml` `<updatecheck version>` is **strictly greater than the
+   currently-installed** version — **not** "greater than the last repo
+   value". `app/chrome-extension/package.json` can (and did) **lag the
+   installed manifest**: repo said `1.0.0` while Chrome already ran a
+   prior-session `1.0.1`. Bumping `1.0.0→1.0.1` then equals the installed
+   `1.0.1` ⇒ Chrome **silently keeps the old extension**; new tools _list_
+   (served by the bridge) but `tools/call` returns _"Tool … not found"_
+   (old extension code), and `chrome://extensions` shows the **old** version
+   number — looking unchanged.
+   - **Before bumping, read the actually-installed version**:
+     `chrome://extensions` with **Developer mode ON** (the version is under
+     the name on the card). The **Details modal does NOT show the version** —
+     don't rely on it.
+   - Set `package.json` `version` **strictly above that installed number**,
+     not merely `+1` from the repo value. Then `build-ext-fast` →
+     `pack-crx` → `gen-policy` and re-Update in Chrome.
+   - Definitive check is **functional** (§6.3), never the displayed number:
+     `chrome_tab_groups`→`"success":true` = new code live; `not found` =
+     still old regardless of what the card says.
+
+2. **Pin-proxy goes stale on bridge restart.** Killing/restarting the
+   bridge (`:12306`) leaves `metamcp-session-proxy-browser` holding a dead
+   pinned session → `:12014` returns **0 tools** while `:12306` and `:12009`
+   are already healthy. Fix: `sudo systemctl restart
+metamcp-session-proxy-browser`, then re-probe. metamcp itself recovers
+   unaided; only the pin-proxy needs the kick.
+
+3. **Install/update needs `ExtensionSettings` + `override_update_url` over
+   `http://` — NOT `ExtensionInstallForcelist`, NOT `file://`.** Three
+   failure modes were hit and proven empirically (2026-05-19):
+   1. `ExtensionInstallForcelist` + `file://` codebase — `chrome://policy`
+      shows **OK**, but Chrome **refuses to fetch/install the CRX over
+      `file://`**; stays at the old version forever. `chrome://policy` OK
+      **≠ installed**.
+   2. `ExtensionInstallForcelist` + `http://` — a **fresh** profile
+      installs immediately, but a profile that **already has the extension**
+      never re-checks the `update_url` (manual _Update_, full restart,
+      `chrome://policy` Reload all do nothing — Chrome treats a present
+      forced extension as settled). Stuck at the old version.
+   3. **`ExtensionSettings` + `override_update_url:true` + `http://` —
+      WORKS, in place.** Different policy key ⇒ on `chrome://policy` Reload
+      Chrome re-evaluates the extension and re-fetches from our
+      `update_url`; `override_update_url` forces our URL over any
+      manifest/Web-Store path. Verified: default profile went
+      `0.0.0 → 1.0.4` on a policy reload, no reinstall, no separate
+      instance, no forcelist toggle.
+   - Declarative policy (`oleks/emmett:nixos/desktop.nix`):
+     ```json
+     {
+       "ExtensionSettings": {
+         "nokaicgfnekfgoaapmgpnnblfahienoh": {
+           "installation_mode": "force_installed",
+           "update_url": "http://127.0.0.1:12015/update.xml",
+           "override_update_url": true
+         }
+       }
+     }
+     ```
+   - `gen-policy` (`CODEBASE=http://127.0.0.1:12015`) copies the CRX next to
+     `update.xml` in `policy/` and emits an `http://` codebase + an
+     `ExtensionSettings` `managed.json`. emmett serves it via the hardened
+     **127.0.0.1-only** `mcp-chrome-policy-http.service`
+     (`python3 -m http.server 12015` rooted at `~/projects/mcp-chrome/
+policy`). localhost-only ⇒ never touches the public Caddy/oci-auth
+     gate; CRX/update.xml are self-signed _public_ artifacts anyway.
+   - Apply an update: ship (`bump-version` → `build-ext-fast` →
+     `pack-crx` → `CODEBASE=… gen-policy`) then **`chrome://policy` →
+     Reload policies** in the target profile (a full restart also works).
+     The bumped `<updatecheck version>` must exceed the installed one
+     (`bump-version` guarantees this).
+
+4. **Tool prefix.** Through metamcp/the pin-proxy, tool names are prefixed
+   `chrome__` (e.g. `chrome__chrome_tab_groups`). Direct on the bridge
+   (`:12306`) they are bare (`chrome_tab_groups`). Match accordingly when
+   scripting verification.
+
+5. **New session to pick up new tools in Claude Code.** MCP servers load at
+   session start; a running Claude Code session won't see newly added
+   `browser` tools until restarted.
+
+---
+
+## 6. Verify a deploy
+
+1. `chrome://policy` → Reload → `ExtensionInstallForcelist` Status **OK**
+   (policy accepted) — necessary, **not** sufficient.
+2. `chrome://extensions` → extension present, ID
+   `nokaicgfnekfgoaapmgpnnblfahienoh`, version = the bumped one, "Installed
+   by enterprise policy", popup UI English, native messaging connected —
+   _then_ it is actually installed.
+3. Functional, end-to-end (bare name on the bridge):
+
+   ```bash
+   SID=$(curl -s -D- -o /dev/null -XPOST 127.0.0.1:12306/mcp \
+     -H 'content-type: application/json' \
+     -H 'accept: application/json, text/event-stream' \
+     -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"v","version":"1"}}}' \
+     | tr -d '\r' | awk -F': ' 'tolower($1)=="mcp-session-id"{print $2}')
+   curl -s -XPOST 127.0.0.1:12306/mcp -H 'content-type: application/json' \
+     -H 'accept: application/json, text/event-stream' -H "mcp-session-id: $SID" \
+     -d '{"jsonrpc":"2.0","method":"notifications/initialized"}' >/dev/null
+   curl -s -XPOST 127.0.0.1:12306/mcp -H 'content-type: application/json' \
+     -H 'accept: application/json, text/event-stream' -H "mcp-session-id: $SID" \
+     -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"chrome_tab_groups","arguments":{"action":"list"}}}' \
+     | sed 's/^data: //' | grep -o '"success":true\|not found'
+   ```
+
+   `"success":true` = handlers live (extension updated). `not found` = the
+   extension is still the old version → redo step 3(g)/§3.
+
+4. Claude Code: `claude mcp list` → `browser … ✓ Connected`; in a **new**
+   session the `chrome__*` tools (incl. `chrome__chrome_tab_groups`,
+   `chrome__chrome_move_tab`, `chrome__chrome_bookmark_update`,
+   `chrome__chrome_bookmark_move`) are callable.

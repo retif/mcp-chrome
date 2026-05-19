@@ -287,8 +287,129 @@
           wasm-bindgen-cli = wasmBindgenCli; # 0.2.121, matches the locked crate
         };
 
+        # `nix run .#bump-version [-- X.Y.Z]` — single source of the
+        # extension version, bumped as the FIRST step of every ship (caveat
+        # 1). Chrome's force-install only updates when update.xml's version
+        # is strictly greater than the *installed* one, and the repo
+        # package.json has drifted below the installed manifest before — so
+        # this bumps strictly above the max of every place a version is
+        # currently asserted: app/chrome-extension/package.json (the
+        # authoritative manifest source), policy/update.xml's
+        # <updatecheck version> (what Chrome was last pointed at), and the
+        # last built manifest. No arg = patch+1 over that max; an explicit
+        # X.Y.Z must be strictly greater than that max.
+        apps.bump-version = {
+          type = "app";
+          program = lib.getExe (
+            pkgs.writeShellApplication {
+              name = "mcp-chrome-bump-version";
+              runtimeInputs = [
+                pkgs.python3
+                pkgs.coreutils
+              ];
+              text = ''
+                set -euo pipefail
+                test -f app/chrome-extension/package.json || {
+                  echo "run from the mcp-chrome repo root" >&2; exit 1; }
+                python3 - "''${1:-}" <<'PY'
+                import json, os, re, sys, xml.etree.ElementTree as ET
+                want = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else None
+                pkg = "app/chrome-extension/package.json"
+                d = json.load(open(pkg)); cur = d["version"]
+
+                def sv(s):
+                    try: return tuple(int(x) for x in str(s).split("."))
+                    except Exception: return (0, 0, 0)
+
+                cands = [cur]
+                if os.path.exists("policy/update.xml"):
+                    m = re.search(r'version="([0-9.]+)"', open("policy/update.xml").read())
+                    if m: cands.append(m.group(1))
+                bm = "/tmp/mcp-chrome-built/chrome-mv3/manifest.json"
+                if os.path.exists(bm):
+                    cands.append(json.load(open(bm)).get("version", "0.0.0"))
+                base = max(cands, key=sv)
+
+                if want:
+                    if sv(want) <= sv(base):
+                        sys.exit(f"refusing: {want} is not > current max {base} "
+                                 f"(installed/last-shipped). Pick a higher version.")
+                    new = want
+                else:
+                    p = list(sv(base)); p += [0] * (3 - len(p)); p[2] += 1
+                    new = ".".join(map(str, p))
+
+                d["version"] = new
+                json.dump(d, open(pkg, "w"), indent=2); open(pkg, "a").write("\n")
+                print(f"version: {cur}  ->  {new}   (max-asserted was {base}; "
+                      f"sources: pkg/policy/built)")
+                print("next: nix run .#build-ext-fast && "
+                      "EXT=/tmp/mcp-chrome-built/chrome-mv3 nix run .#pack-crx && "
+                      "EXT=/tmp/mcp-chrome-built/chrome-mv3 nix run .#gen-policy")
+                PY
+              '';
+            }
+          );
+        };
+
+        # `nix run .#build-ext-fast` — THE working fast build. This is the
+        # exact `mkExtension` buildPhase (per-entrypoint wxt loop + the same
+        # mergeScript) run *outside* nix-daemon, which GROUNDING.md proved is
+        # the only non-pathological way to build this graph (~10–60 s vs the
+        # nix-daemon-intrinsic 30–80× / hours of `.#build` / `.#pack-crx`).
+        # Run from the repo root (needs the working tree's node_modules).
+        # Env:
+        #   OUT                 output dir (default /tmp/mcp-chrome-built/chrome-mv3)
+        #   CHROME_EXTENSION_KEY base64 SPKI pubkey -> manifest.key
+        #                       (default devChromeExtensionKey -> the
+        #                        nokai… ID == policy appid == native origin)
+        # Follow with:  EXT=$OUT nix run .#pack-crx  &&  nix run .#gen-policy
+        apps.build-ext-fast = {
+          type = "app";
+          program = lib.getExe (
+            pkgs.writeShellApplication {
+              name = "mcp-chrome-build-ext-fast";
+              runtimeInputs = [
+                pkgs.nodejs_22
+                pkgs.pnpm_10
+                pkgs.python3
+                pkgs.coreutils
+              ];
+              text = ''
+                set -euo pipefail
+                OUT="''${OUT:-/tmp/mcp-chrome-built/chrome-mv3}"
+                export NODE_ENV=production MODE=production
+                export CHROME_EXTENSION_KEY="''${CHROME_EXTENSION_KEY:-${devChromeExtensionKey}}"
+
+                test -f app/chrome-extension/wxt.config.ts || {
+                  echo "run from the mcp-chrome repo root" >&2; exit 1; }
+
+                cp ${wasmSimd}/simd_math.js ${wasmSimd}/simd_math_bg.wasm \
+                   app/chrome-extension/workers/
+
+                pnpm --filter chrome-mcp-shared build
+                pnpm --filter chrome-mcp-server exec wxt prepare
+
+                stage=$(mktemp -d)
+                for e in ${lib.concatStringsSep " " allEntrypoints}; do
+                  echo ">> building entrypoint: $e" >&2
+                  ( cd app/chrome-extension && rm -rf .output \
+                    && pnpm exec wxt build --filter-entrypoint "$e" -m production )
+                  mv app/chrome-extension/.output/chrome-mv3 "$stage/$e"
+                done
+
+                rm -rf "$OUT"
+                export STAGE="$stage" OUTDIR="$OUT"
+                python3 ${mergeScript}
+                echo "built (fast, outside nix-daemon): $OUT" >&2
+              '';
+            }
+          );
+        };
+
         # `nix run .#build` — nom-governed build in its own terminal.
-        # Honors env overrides:
+        # NOTE: this is the SLOW nix-daemon path (GROUNDING.md: ~30–80×,
+        # hours). Prefer `.#build-ext-fast`. Honors env overrides:
         #   TARGET   (default .#default = full from-source extension;
         #             .#chrome-mcp-extension-fast = prebuilt-baseline variant)
         #   OUT_LINK (default ./result-ext)
@@ -354,8 +475,15 @@
                 CRX_KEY="''${CRX_KEY:-$PWD/mcp-chrome-dev.pem}"
                 OUT_CRX="''${OUT_CRX:-$PWD/mcp-chrome.crx}"
 
-                echo "building $TARGET ..." >&2
-                EXT=$(nix build "$TARGET" --no-link --print-out-paths | tail -1)
+                # EXT override: skip the (pathologically slow, per
+                # GROUNDING.md) `nix build` and pack a prebuilt dir, e.g.
+                # the one from `nix run .#build-ext-fast`
+                # (/tmp/mcp-chrome-built/chrome-mv3).
+                EXT="''${EXT:-}"
+                if [ -z "$EXT" ]; then
+                  echo "building $TARGET via nix build (slow — see GROUNDING.md; set EXT= to skip) ..." >&2
+                  EXT=$(nix build "$TARGET" --no-link --print-out-paths | tail -1)
+                fi
                 echo "unpacked extension (Load unpacked THIS in chrome://extensions): $EXT" >&2
 
                 # persistent dev signing key (CRX3 validity only; not the ID)
@@ -413,6 +541,15 @@
                 EXT="''${EXT:-/tmp/mcp-chrome-built/chrome-mv3}"
                 CRX="''${CRX:-$PWD/mcp-chrome.crx}"
                 OUT="''${OUT:-$PWD/policy}"
+                # CODEBASE: when set (e.g. http://127.0.0.1:12015) emit an
+                # http:// update path instead of file://. Chrome's
+                # force-install accepts a file:// forcelist at the POLICY
+                # layer but refuses to *fetch/install* the CRX over file://
+                # (docs/extension-install.md caveat 3, confirmed
+                # empirically). The http:// served-from-localhost path is
+                # the working remedy: the CRX is copied into $OUT next to
+                # update.xml so one static server roots at $OUT.
+                CODEBASE="''${CODEBASE:-}"
                 test -f "$EXT/manifest.json" || { echo "no manifest at $EXT" >&2; exit 1; }
                 test -f "$CRX" || { echo "no crx at $CRX (run pack-crx first)" >&2; exit 1; }
                 mkdir -p "$OUT"
@@ -425,23 +562,40 @@
                 print("".join(chr(ord('a')+int(c,16)) for c in h), m.get("version","0.0.0"))
                 PY
                 )
+                if [ -n "$CODEBASE" ]; then
+                  # web-serve update.xml + the crx from $OUT
+                  install -Dm644 "$CRX" "$OUT/mcp-chrome.crx"
+                  CRX_URL="$CODEBASE/mcp-chrome.crx"
+                  UPD_URL="$CODEBASE/update.xml"
+                else
+                  CRX_URL="file://$CRX"
+                  UPD_URL="file://$OUT/update.xml"
+                fi
                 cat > "$OUT/update.xml" <<XML
                 <?xml version="1.0" encoding="UTF-8"?>
                 <gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
                   <app appid="$ID">
-                    <updatecheck codebase="file://$CRX" version="$VER"/>
+                    <updatecheck codebase="$CRX_URL" version="$VER"/>
                   </app>
                 </gupdate>
                 XML
-                python3 - "$OUT/managed.json" "$ID" "$OUT/update.xml" <<'PY'
+                python3 - "$OUT/managed.json" "$ID" "$UPD_URL" <<'PY'
                 import json,sys
                 out,eid,upd=sys.argv[1:4]
-                json.dump({"ExtensionInstallForcelist":[f"{eid};file://{upd}"]},
+                # ExtensionSettings + override_update_url is the only policy
+                # that updates an already-installed self-hosted extension in
+                # place (ExtensionInstallForcelist does not — see
+                # docs/extension-install.md §5.3). This managed.json mirrors
+                # the authoritative oleks/emmett:nixos/desktop.nix block.
+                json.dump({"ExtensionSettings":{eid:{
+                            "installation_mode":"force_installed",
+                            "update_url":upd,
+                            "override_update_url":True}}},
                           open(out,"w"),indent=2)
                 PY
                 echo "ID=$ID VER=$VER"
-                echo "wrote $OUT/update.xml  $OUT/managed.json"
-                echo "emmett declarative policy already points file://$OUT/update.xml"
+                echo "wrote $OUT/update.xml  $OUT/managed.json  (codebase=$CRX_URL)"
+                echo "emmett forcelist must point at: $ID;$UPD_URL"
               '';
             }
           );
